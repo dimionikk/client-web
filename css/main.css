@@ -416,17 +416,26 @@
   /* --- Каталог і картка пристрою --- */
 
   .device-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-l);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .device-list__item + .device-list__item {
-    margin-block-start: var(--space-l);
+  .device-list__item {
+    flex: 1 1 20rem;
+    min-inline-size: 0;
+    max-inline-size: none;
+    margin: 0;
   }
 
   .device-card {
-    max-inline-size: 26rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+    block-size: 100%;
     padding: var(--space-l);
     border: var(--border-width) solid var(--color-border-subtle);
     border-radius: var(--radius-m);
@@ -435,8 +444,9 @@
   }
 
   .device-card__title {
-    margin-block: 0 var(--space-m);
+    margin: 0;
     font-size: var(--font-size-l);
+    overflow-wrap: anywhere;
   }
 
   .device-card__link {
@@ -455,7 +465,7 @@
   }
 
   .device-card__specs {
-    margin-block: var(--space-m);
+    margin: 0;
   }
 
   .device-card__specs > dt {
@@ -474,6 +484,27 @@
   .device-card__description {
     margin: 0;
     color: var(--color-text-muted);
+  }
+
+  .device-card__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+    margin-block-start: auto;
+    padding-block-start: var(--space-m);
+    border-block-start: var(--border-width) solid var(--color-border-subtle);
+  }
+
+  .device-card__badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    margin: 0;
+  }
+
+  .device-card__price {
+    margin: 0;
   }
 
   .device-card:has([data-in-stock="false"]) {
