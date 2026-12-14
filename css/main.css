@@ -670,6 +670,96 @@
     flex: 1 1 8rem;
     min-inline-size: 0;
   }
+
+  /* --- Панель фільтрів --- */
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--space-m);
+    max-inline-size: none;
+    padding: var(--space-l);
+    border: var(--border-width) solid var(--color-border-subtle);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .filters__search,
+  .filters__sort,
+  .filters__actions {
+    margin: 0;
+  }
+
+  .filters__search {
+    flex: 2 1 16rem;
+  }
+
+  .filters__sort {
+    flex: 1 1 12rem;
+  }
+
+  .filters__field {
+    max-inline-size: none;
+  }
+
+  .filters__categories {
+    flex-basis: 100%;
+  }
+
+  /* --- Чипи --- */
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .chips__legend {
+    margin-block-end: var(--space-s);
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .chip {
+    position: relative;
+    padding: var(--space-xs) var(--space-m);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .chip:hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-alt);
+  }
+
+  .chip:has(.chip__input:checked) {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .chip:has(.chip__input:checked):hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+  }
+
+  .chip:has(.chip__input:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .chip__input {
+    position: absolute;
+    opacity: 0;
+  }
 }
 
 /* ===== Утиліти ===== */

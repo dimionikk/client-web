@@ -34,40 +34,32 @@
 
         <section id="filters" aria-labelledby="filters-title">
             <h2 id="filters-title">Фільтри</h2>
-            <form id="filter-form" class="form">
-                <p class="form__item">
+            <form id="filter-form" class="form filters">
+                <p class="form__item filters__search">
                     <label class="form__label" for="search">Пошук за назвою</label>
-                    <input class="form__field" type="search" id="search" name="q">
+                    <input class="form__field filters__field" type="search" id="search" name="q">
                 </p>
 
-                <fieldset class="form__group">
-                    <legend class="form__legend">Тип пристрою</legend>
-                    <p class="form__item">
-                        <input type="checkbox" id="category-phone" name="category" value="phone">
-                        <label for="category-phone">Телефон</label>
-                    </p>
-                    <p class="form__item">
-                        <input type="checkbox" id="category-laptop" name="category" value="laptop">
-                        <label for="category-laptop">Ноутбук</label>
-                    </p>
-                    <p class="form__item">
-                        <input type="checkbox" id="category-headphones" name="category" value="headphones">
-                        <label for="category-headphones">Навушники</label>
-                    </p>
-                </fieldset>
-
-                <p class="form__item">
+                <p class="form__item filters__sort">
                     <label class="form__label" for="sort">Сортувати</label>
-                    <select class="form__field" id="sort" name="sort">
+                    <select class="form__field filters__field" id="sort" name="sort">
                         <option value="name">за назвою</option>
                         <option value="price">за ціною</option>
                         <option value="year">за роком випуску</option>
                     </select>
                 </p>
 
-                <p class="form__actions">
+                <p class="form__actions filters__actions">
                     <button class="button" type="submit">Застосувати</button>
                 </p>
+
+                <fieldset class="chips filters__categories">
+                    <legend class="chips__legend">Тип пристрою</legend>
+                    <label class="chip"><input class="chip__input" type="radio" name="category" value="" checked> Усі</label>
+                    <label class="chip"><input class="chip__input" type="radio" name="category" value="phone"> Телефон</label>
+                    <label class="chip"><input class="chip__input" type="radio" name="category" value="laptop"> Ноутбук</label>
+                    <label class="chip"><input class="chip__input" type="radio" name="category" value="headphones"> Навушники</label>
+                </fieldset>
             </form>
         </section>
 
