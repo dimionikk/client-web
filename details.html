@@ -145,7 +145,7 @@
         <section id="review" aria-labelledby="review-title">
             <h2 id="review-title">Відгук</h2>
             <p>Поділіться враженнями про Samsung Galaxy S24.</p>
-            <form id="review-form" class="form" method="get">
+            <form id="review-form" class="form form--grid" method="get">
                 <p class="form__item">
                     <label class="form__label" for="review-name">Ім'я</label>
                     <input class="form__field" type="text" id="review-name" name="name" autocomplete="name" maxlength="50">
@@ -157,19 +157,19 @@
 
                 <fieldset class="form__group">
                     <legend class="form__legend">Консультація телефоном</legend>
-                    <p>Заповніть, якщо хочете, щоб вам зателефонували.</p>
-                    <p class="form__item">
+                    <p class="form__note">Заповніть, якщо хочете, щоб вам зателефонували.</p>
+                    <div class="form__item">
                         <label class="form__label" for="review-phone">Телефон</label>
                         <input class="form__field" type="tel" id="review-phone" name="phone" autocomplete="tel" pattern="\+380[0-9]{9}"
                             aria-describedby="review-phone-hint">
-                    </p>
-                    <p id="review-phone-hint" class="form__hint">Формат: +380 і 9 цифр, наприклад +380501112233.</p>
-                    <p class="form__item">
+                        <p id="review-phone-hint" class="form__hint">Формат: +380 і 9 цифр, наприклад +380501112233.</p>
+                    </div>
+                    <div class="form__item">
                         <label class="form__label" for="review-call-time">Зручний час дзвінка</label>
                         <input class="form__field" type="time" id="review-call-time" name="callTime" min="09:00" max="20:00"
                             aria-describedby="review-call-time-hint">
-                    </p>
-                    <p id="review-call-time-hint" class="form__hint">З 09:00 до 20:00.</p>
+                        <p id="review-call-time-hint" class="form__hint">З 09:00 до 20:00.</p>
+                    </div>
                 </fieldset>
 
                 <fieldset class="form__group form__group--row">
@@ -181,7 +181,7 @@
                     <label class="form__option"><input type="radio" name="rating" value="5"> 5</label>
                 </fieldset>
 
-                <p class="form__item">
+                <div class="form__item">
                     <label class="form__label" for="review-compare">З чим порівнювали</label>
                     <input class="form__field" type="text" id="review-compare" name="compareWith" list="review-compare-list"
                         maxlength="80" aria-describedby="review-compare-hint">
@@ -190,14 +190,14 @@
                         <option value="Samsung Galaxy S24 Ultra"></option>
                         <option value="Google Pixel 8"></option>
                     </datalist>
-                </p>
-                <p id="review-compare-hint" class="form__hint">Оберіть зі списку або впишіть свій варіант.</p>
-                <p class="form__item">
+                    <p id="review-compare-hint" class="form__hint">Оберіть зі списку або впишіть свій варіант.</p>
+                </div>
+                <div class="form__item">
                     <label class="form__label" for="review-comment">Коментар</label>
                     <textarea class="form__field" id="review-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="500"
                         aria-describedby="review-comment-hint"></textarea>
-                </p>
-                <p id="review-comment-hint" class="form__hint">Необов'язково. Якщо пишете коментар, від 10 до 500 символів.</p>
+                    <p id="review-comment-hint" class="form__hint">Необов'язково. Якщо пишете коментар, від 10 до 500 символів.</p>
+                </div>
                 <p class="form__item form__item--check">
                     <input type="checkbox" id="review-consent" name="consent" required>
                     <label for="review-consent">Погоджуюся з правилами публікації відгуку</label>

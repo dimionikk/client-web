@@ -39,7 +39,7 @@
 
         <h1>Редагування: Samsung Galaxy S24</h1>
 
-        <form id="item-form" class="form" method="get">
+        <form id="item-form" class="form form--grid" method="get">
             <input type="hidden" name="id" value="2">
 
             <fieldset class="form__group">
@@ -49,13 +49,13 @@
                     <input class="form__field" type="text" id="item-title" name="title" required minlength="2" maxlength="80"
                         value="Samsung Galaxy S24">
                 </p>
-                <p class="form__item">
+                <div class="form__item">
                     <label class="form__label" for="item-model">Код моделі</label>
                     <input class="form__field" type="text" id="item-model" name="model" required
                         pattern="[A-Z0-9]{2,10}(-[A-Z0-9]{2,10})?" aria-describedby="item-model-hint"
                         value="SM-S921B">
-                </p>
-                <p id="item-model-hint" class="form__hint">Великі латинські літери й цифри, можна один дефіс, наприклад SM-S921B.</p>
+                    <p id="item-model-hint" class="form__hint">Великі латинські літери й цифри, можна один дефіс, наприклад SM-S921B.</p>
+                </div>
                 <p class="form__item">
                     <label class="form__label" for="item-category">Категорія</label>
                     <select class="form__field" id="item-category" name="category" required>
@@ -65,50 +65,50 @@
                         <option value="headphones">Навушники</option>
                     </select>
                 </p>
-                <p class="form__item">
+                <div class="form__item">
                     <label class="form__label" for="item-price">Ціна, ₴</label>
                     <input class="form__field" type="number" id="item-price" name="price" required min="1" max="200000" step="0.01"
                         aria-describedby="item-price-hint" value="30000">
-                </p>
-                <p id="item-price-hint" class="form__hint">Від 1 до 200 000 ₴, до двох знаків після коми.</p>
-                <p class="form__item">
+                    <p id="item-price-hint" class="form__hint">Від 1 до 200 000 ₴, до двох знаків після коми.</p>
+                </div>
+                <div class="form__item">
                     <label class="form__label" for="item-release-year">Рік випуску</label>
                     <input class="form__field" type="number" id="item-release-year" name="releaseYear" required min="2000" max="2026"
                         step="1" aria-describedby="item-release-year-hint" value="2024">
-                </p>
-                <p id="item-release-year-hint" class="form__hint">Рік від 2000 до 2026.</p>
-                <p class="form__item">
+                    <p id="item-release-year-hint" class="form__hint">Рік від 2000 до 2026.</p>
+                </div>
+                <div class="form__item">
                     <label class="form__label" for="item-added-at">Дата додавання</label>
                     <input class="form__field" type="date" id="item-added-at" name="addedAt" required min="2024-01-01" max="2027-12-31"
                         aria-describedby="item-added-at-hint" value="2024-01-31">
-                </p>
-                <p id="item-added-at-hint" class="form__hint">Дата від 1 січня 2024 до 31 грудня 2027.</p>
+                    <p id="item-added-at-hint" class="form__hint">Дата від 1 січня 2024 до 31 грудня 2027.</p>
+                </div>
             </fieldset>
 
             <fieldset class="form__group">
                 <legend class="form__legend">Опис і наявність</legend>
-                <p class="form__item">
+                <div class="form__item">
                     <label class="form__label" for="item-image">Зображення</label>
                     <input class="form__field" type="file" id="item-image" name="image" accept="image/avif,image/webp,image/jpeg"
                         aria-describedby="item-image-hint">
-                </p>
-                <p id="item-image-hint" class="form__hint">Поточне зображення: samsung-galaxy-s24-800.jpg. Залиште поле порожнім, щоб
-                    не змінювати його. Файл AVIF, WebP або JPEG.</p>
-                <p class="form__item">
+                    <p id="item-image-hint" class="form__hint">Поточне зображення: samsung-galaxy-s24-800.jpg. Залиште поле порожнім, щоб
+                        не змінювати його. Файл AVIF, WebP або JPEG.</p>
+                </div>
+                <div class="form__item">
                     <label class="form__label" for="item-specs">Характеристики</label>
                     <textarea class="form__field" id="item-specs" name="specs" rows="4" cols="40" maxlength="300"
                         aria-describedby="item-specs-hint">Екран 6,2" AMOLED 120 Гц
 Процесор Exynos 2400
 Камера 50 Мп
 Пам'ять 8/256 ГБ</textarea>
-                </p>
-                <p id="item-specs-hint" class="form__hint">Кожна характеристика з нового рядка, до 300 символів.</p>
-                <p class="form__item">
+                    <p id="item-specs-hint" class="form__hint">Кожна характеристика з нового рядка, до 300 символів.</p>
+                </div>
+                <div class="form__item">
                     <label class="form__label" for="item-description">Опис</label>
                     <textarea class="form__field" id="item-description" name="description" rows="4" cols="40" maxlength="300"
                         aria-describedby="item-description-hint">Компактний флагман із яскравим екраном і сімома роками оновлень системи.</textarea>
-                </p>
-                <p id="item-description-hint" class="form__hint">До 300 символів.</p>
+                    <p id="item-description-hint" class="form__hint">До 300 символів.</p>
+                </div>
                 <p class="form__item form__item--check">
                     <input type="checkbox" id="item-in-stock" name="inStock" checked>
                     <label for="item-in-stock">Є в наявності</label>

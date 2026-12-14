@@ -731,9 +731,19 @@
     accent-color: var(--color-accent);
   }
 
+  .form--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-l);
+    max-inline-size: 48rem;
+  }
+
   .form__group {
-    margin: var(--space-l) 0 0;
-    padding: var(--space-s) var(--space-l) var(--space-l);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-m) var(--space-l);
+    margin: 0;
+    padding: var(--space-m) var(--space-l) var(--space-l);
     border: var(--border-width) solid var(--color-border-subtle);
     border-radius: var(--radius-m);
     background-color: var(--color-surface);
@@ -746,7 +756,19 @@
   }
 
   .form__item {
-    margin-block: var(--space-m) 0;
+    margin: 0;
+  }
+
+  .form__group,
+  .form__note,
+  .form__item:has(textarea),
+  .form__item--check,
+  .form__actions {
+    grid-column: 1 / -1;
+  }
+
+  .form__note {
+    margin: 0;
   }
 
   .form__item--check {
@@ -776,7 +798,6 @@
   .form__field {
     display: block;
     inline-size: 100%;
-    max-inline-size: 26rem;
     padding: var(--space-s);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-s);
@@ -804,7 +825,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: var(--space-s) var(--space-m);
-    margin-block: var(--space-l) 0;
+    margin: 0;
   }
 
   /* --- Кнопки --- */
