@@ -625,11 +625,15 @@
     grid-column: 1 / -1;
     grid-template-columns: subgrid;
     align-items: baseline;
-    padding-block: var(--space-s);
+    padding: var(--space-s);
   }
 
   .specs__row + .specs__row {
     border-block-start: var(--border-width) solid var(--color-border-subtle);
+  }
+
+  .specs__row:nth-child(even) {
+    background-color: var(--color-surface-alt);
   }
 
   .specs__value {
