@@ -37,63 +37,95 @@
 
         <section id="items" aria-labelledby="items-title">
             <h2 id="items-title">Пристрої каталогу</h2>
-            <p>Поки що кожне посилання «Редагувати» відкриває одну навчальну форму – для Samsung Galaxy S24.</p>
-            <table>
-                <caption>Пристрої каталогу GadgetHub</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Назва</th>
-                        <th scope="col">Категорія</th>
-                        <th scope="col" class="u-numeric">Ціна, ₴</th>
-                        <th scope="col">Наявність</th>
-                        <th scope="col">Дії</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row">Sony WH-1000XM5</th>
-                        <td>Навушники</td>
-                        <td class="u-numeric"><data value="13000">13 000</data></td>
-                        <td>Є в наявності</td>
-                        <td><a href="admin-edit.html">Редагувати Sony WH-1000XM5</a></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Samsung Galaxy S24</th>
-                        <td>Телефон</td>
-                        <td class="u-numeric"><data value="30000">30 000</data></td>
-                        <td>Є в наявності</td>
-                        <td><a href="admin-edit.html">Редагувати Samsung Galaxy S24</a></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Apple MacBook Air 13 M3</th>
-                        <td>Ноутбук</td>
-                        <td class="u-numeric"><data value="45000">45 000</data></td>
-                        <td>Є в наявності</td>
-                        <td><a href="admin-edit.html">Редагувати Apple MacBook Air 13 M3</a></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Apple AirPods Pro 2</th>
-                        <td>Навушники</td>
-                        <td class="u-numeric"><data value="10000">10 000</data></td>
-                        <td>Немає в наявності</td>
-                        <td><a href="admin-edit.html">Редагувати Apple AirPods Pro 2</a></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Google Pixel 8</th>
-                        <td>Телефон</td>
-                        <td class="u-numeric"><data value="22000">22 000</data></td>
-                        <td>Є в наявності</td>
-                        <td><a href="admin-edit.html">Редагувати Google Pixel 8</a></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">ASUS Zenbook 14 OLED</th>
-                        <td>Ноутбук</td>
-                        <td class="u-numeric"><data value="50000">50 000</data></td>
-                        <td>Є в наявності</td>
-                        <td><a href="admin-edit.html">Редагувати ASUS Zenbook 14 OLED</a></td>
-                    </tr>
-                </tbody>
-            </table>
+            <p>Поки що посилання «Переглянути» й «Редагувати» в кожному рядку відкривають сторінки Samsung Galaxy S24.</p>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="items-caption">
+                <table>
+                    <caption id="items-caption">Пристрої каталогу GadgetHub</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Назва</th>
+                            <th scope="col">Категорія</th>
+                            <th scope="col" class="u-numeric">Ціна, ₴</th>
+                            <th scope="col">Наявність</th>
+                            <th scope="col">Дії</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Sony WH-1000XM5</th>
+                            <td>Навушники</td>
+                            <td class="u-numeric"><data value="13000">13 000</data></td>
+                            <td>Є в наявності</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="details.html">Переглянути Sony WH-1000XM5</a>
+                                    <a href="admin-edit.html">Редагувати Sony WH-1000XM5</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Samsung Galaxy S24</th>
+                            <td>Телефон</td>
+                            <td class="u-numeric"><data value="30000">30 000</data></td>
+                            <td>Є в наявності</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="details.html">Переглянути Samsung Galaxy S24</a>
+                                    <a href="admin-edit.html">Редагувати Samsung Galaxy S24</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Apple MacBook Air 13 M3</th>
+                            <td>Ноутбук</td>
+                            <td class="u-numeric"><data value="45000">45 000</data></td>
+                            <td>Є в наявності</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="details.html">Переглянути Apple MacBook Air 13 M3</a>
+                                    <a href="admin-edit.html">Редагувати Apple MacBook Air 13 M3</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Apple AirPods Pro 2</th>
+                            <td>Навушники</td>
+                            <td class="u-numeric"><data value="10000">10 000</data></td>
+                            <td>Немає в наявності</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="details.html">Переглянути Apple AirPods Pro 2</a>
+                                    <a href="admin-edit.html">Редагувати Apple AirPods Pro 2</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Google Pixel 8</th>
+                            <td>Телефон</td>
+                            <td class="u-numeric"><data value="22000">22 000</data></td>
+                            <td>Є в наявності</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="details.html">Переглянути Google Pixel 8</a>
+                                    <a href="admin-edit.html">Редагувати Google Pixel 8</a>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">ASUS Zenbook 14 OLED</th>
+                            <td>Ноутбук</td>
+                            <td class="u-numeric"><data value="50000">50 000</data></td>
+                            <td>Є в наявності</td>
+                            <td>
+                                <div class="table-actions">
+                                    <a href="details.html">Переглянути ASUS Zenbook 14 OLED</a>
+                                    <a href="admin-edit.html">Редагувати ASUS Zenbook 14 OLED</a>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section id="add-item" aria-labelledby="add-item-title">
@@ -160,7 +192,7 @@
                             aria-describedby="item-description-hint"></textarea>
                     </p>
                     <p id="item-description-hint" class="form__hint">До 300 символів.</p>
-                    <p class="form__item">
+                    <p class="form__item form__item--check">
                         <input type="checkbox" id="item-in-stock" name="inStock">
                         <label for="item-in-stock">Є в наявності</label>
                     </p>
