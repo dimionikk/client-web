@@ -47,6 +47,7 @@
     --color-focus: #c2410c;
     --color-error: #c62828;
     --color-success: #23743b;
+    --color-image-bg: #ffffff;
 
     --font-body: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -443,8 +444,8 @@
   /* --- Каталог і картка пристрою --- */
 
   .device-list {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
     gap: var(--space-l);
     margin: 0;
     padding: 0;
@@ -452,10 +453,19 @@
   }
 
   .device-list__item {
-    flex: 1 1 20rem;
-    min-inline-size: 0;
     max-inline-size: none;
     margin: 0;
+  }
+
+  .device-list__empty {
+    grid-column: 1 / -1;
+    max-inline-size: none;
+    margin: 0;
+    padding: var(--space-xl) var(--space-l);
+    border: var(--border-width) dashed var(--color-border);
+    border-radius: var(--radius-m);
+    color: var(--color-text-muted);
+    text-align: center;
   }
 
   .device-card {
@@ -488,7 +498,10 @@
 
   .device-card__image {
     inline-size: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
     border-radius: var(--radius-s);
+    background-color: var(--color-image-bg);
   }
 
   .device-card__specs {
