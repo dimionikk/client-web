@@ -46,6 +46,10 @@ export function formatStock(inStock) {
   return inStock ? 'Є в наявності' : 'Немає в наявності';
 }
 
+export function formatPageTitle(name) {
+  return `${name} – GadgetHub`;
+}
+
 export function buildDetailsUrl(id, baseUrl) {
   const url = new URL('details.html', baseUrl);
   url.searchParams.set('id', id);
