@@ -58,6 +58,7 @@
     --line-height: 1.5;
     --line-height-tight: 1.2;
     --measure: 65ch;
+    --page-width: 75rem;
 
     --space-xs: 0.25rem;
     --space-s: 0.5rem;
@@ -265,6 +266,29 @@
 @layer components {
   /* --- Каркас сторінки --- */
 
+  .page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    min-block-size: 100dvh;
+  }
+
+  .site-header {
+    grid-area: header;
+  }
+
+  .site-main {
+    grid-area: main;
+  }
+
+  .site-footer {
+    grid-area: footer;
+  }
+
   .site-header,
   .site-main,
   .site-footer {
@@ -272,6 +296,9 @@
   }
 
   .site-main {
+    inline-size: 100%;
+    max-inline-size: var(--page-width);
+    margin-inline: auto;
     padding-block: var(--space-l) var(--space-xl);
   }
 
