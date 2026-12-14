@@ -9,6 +9,7 @@
     <title>Каталог – GadgetHub</title>
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="css/main.css">
+    <script type="module" src="js/main.js"></script>
 </head>
 
 <body class="page">
@@ -65,176 +66,33 @@
 
         <section id="catalog" aria-labelledby="catalog-title">
             <h2 id="catalog-title">Пристрої</h2>
-            <ul id="device-list" class="device-list">
+            <noscript>
+                <p>Каталог формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити пристрої.</p>
+            </noscript>
+            <ul id="device-list" class="device-list"></ul>
+            <template id="device-card-template">
                 <li class="device-list__item">
-                    <article class="device-card" id="device-1">
-                        <h3 class="device-card__title"><a class="device-card__link" href="details.html">Sony WH-1000XM5</a></h3>
-                        <img class="device-card__image" src="images/sony-wh1000xm5-400.jpg"
-                            srcset="images/sony-wh1000xm5-400.jpg 400w, images/sony-wh1000xm5-800.jpg 800w"
-                            sizes="(max-width: 600px) 100vw, 400px"
-                            alt="Повнорозмірні бездротові навушники Sony WH-1000XM5 чорного кольору"
-                            title="Sony WH-1000XM5" width="400" height="300" fetchpriority="high">
+                    <article class="device-card">
+                        <h3 class="device-card__title"><a class="device-card__link" href="details.html"></a></h3>
+                        <img class="device-card__image" alt="" width="800" height="600" loading="lazy">
                         <dl class="device-card__specs">
                             <dt>Рік випуску</dt>
-                            <dd><time datetime="2022">2022</time></dd>
+                            <dd><time class="device-card__year" datetime=""></time></dd>
+                            <dt>Додано</dt>
+                            <dd><time class="device-card__added" datetime=""></time></dd>
                             <dt>Характеристики</dt>
-                            <dd>Bluetooth 5.2</dd>
-                            <dd>Активне шумозаглушення</dd>
-                            <dd>До 30 годин роботи</dd>
-                            <dd>Вага 250 г</dd>
                         </dl>
-                        <p class="device-card__description">Повнорозмірні бездротові навушники з одним із найкращих шумозаглушень у класі.</p>
+                        <p class="device-card__description"></p>
                         <div class="device-card__footer">
                             <p class="device-card__badges">
-                                <span class="badge">Навушники</span>
-                                <span class="badge" data-in-stock="true">Є в наявності</span>
+                                <span class="badge device-card__category"></span>
+                                <span class="badge device-card__stock"></span>
                             </p>
-                            <p class="price device-card__price"><data value="13000">13 000 ₴</data></p>
+                            <p class="price device-card__price"><data value=""></data></p>
                         </div>
                     </article>
                 </li>
-                <li class="device-list__item">
-                    <article class="device-card" id="device-2">
-                        <h3 class="device-card__title"><a class="device-card__link" href="details.html">Samsung Galaxy S24</a></h3>
-                        <img class="device-card__image" src="images/samsung-galaxy-s24-400.jpg"
-                            srcset="images/samsung-galaxy-s24-400.jpg 400w, images/samsung-galaxy-s24-800.jpg 800w"
-                            sizes="(max-width: 600px) 100vw, 400px"
-                            alt="Смартфон Samsung Galaxy S24 спереду, з екраном блокування" title="Samsung Galaxy S24"
-                            width="400" height="300" loading="lazy">
-                        <dl class="device-card__specs">
-                            <dt>Рік випуску</dt>
-                            <dd><time datetime="2024">2024</time></dd>
-                            <dt>Характеристики</dt>
-                            <dd>Екран 6,2" AMOLED 120 Гц</dd>
-                            <dd>Процесор Exynos 2400</dd>
-                            <dd>Камера 50 Мп</dd>
-                            <dd>Пам'ять 8/256 ГБ</dd>
-                        </dl>
-                        <p class="device-card__description">Компактний флагман із яскравим екраном і сімома роками оновлень системи.</p>
-                        <div class="device-card__footer">
-                            <p class="device-card__badges">
-                                <span class="badge">Телефон</span>
-                                <span class="badge" data-in-stock="true">Є в наявності</span>
-                            </p>
-                            <p class="price device-card__price"><data value="30000">30 000 ₴</data></p>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="device-list__item">
-                    <article class="device-card" id="device-3">
-                        <h3 class="device-card__title"><a class="device-card__link" href="details.html">Apple MacBook Air 13 M3</a></h3>
-                        <img class="device-card__image" src="images/macbook-air-m3-400.jpg"
-                            srcset="images/macbook-air-m3-400.jpg 400w, images/macbook-air-m3-800.jpg 800w"
-                            sizes="(max-width: 600px) 100vw, 400px"
-                            alt="Ноутбук Apple MacBook Air 13 з відкритою кришкою" title="Apple MacBook Air 13 M3"
-                            width="400" height="300" loading="lazy">
-                        <dl class="device-card__specs">
-                            <dt>Рік випуску</dt>
-                            <dd><time datetime="2024">2024</time></dd>
-                            <dt>Характеристики</dt>
-                            <dd>Екран 13,6" Liquid Retina</dd>
-                            <dd>Процесор Apple M3</dd>
-                            <dd>Пам'ять 8/256 ГБ</dd>
-                            <dd>Вага 1,24 кг</dd>
-                        </dl>
-                        <p class="device-card__description">Тонкий і тихий ноутбук без вентилятора, якого вистачає на цілий день роботи від батареї.</p>
-                        <div class="device-card__footer">
-                            <p class="device-card__badges">
-                                <span class="badge">Ноутбук</span>
-                                <span class="badge" data-in-stock="true">Є в наявності</span>
-                            </p>
-                            <p class="price device-card__price"><data value="45000">45 000 ₴</data></p>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="device-list__item">
-                    <article class="device-card" id="device-4">
-                        <h3 class="device-card__title"><a class="device-card__link" href="details.html">Apple AirPods Pro 2</a></h3>
-                        <img class="device-card__image" src="images/airpods-pro-2-400.jpg"
-                            srcset="images/airpods-pro-2-400.jpg 400w, images/airpods-pro-2-800.jpg 800w"
-                            sizes="(max-width: 600px) 100vw, 400px"
-                            alt="Бездротові навушники-вкладки Apple AirPods Pro 2 із зарядним кейсом"
-                            title="Apple AirPods Pro 2" width="400" height="300" loading="lazy">
-                        <dl class="device-card__specs">
-                            <dt>Рік випуску</dt>
-                            <dd><time datetime="2022">2022</time></dd>
-                            <dt>Характеристики</dt>
-                            <dd>Bluetooth 5.3</dd>
-                            <dd>Активне шумозаглушення</dd>
-                            <dd>До 6 годин роботи, до 30 з кейсом</dd>
-                            <dd>Вага навушника 5,3 г</dd>
-                        </dl>
-                        <p class="device-card__description">Компактні вкладки з шумозаглушенням і режимом прозорості для розмов без знімання навушників.
-                        </p>
-                        <div class="device-card__footer">
-                            <p class="device-card__badges">
-                                <span class="badge">Навушники</span>
-                                <span class="badge" data-in-stock="false">Немає в наявності</span>
-                            </p>
-                            <p class="price device-card__price"><data value="10000">10 000 ₴</data></p>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="device-list__item">
-                    <article class="device-card" id="device-5">
-                        <h3 class="device-card__title"><a class="device-card__link" href="details.html">Google Pixel 8</a></h3>
-                        <img class="device-card__image" src="images/google-pixel-8-400.jpg"
-                            srcset="images/google-pixel-8-400.jpg 400w, images/google-pixel-8-800.jpg 800w"
-                            sizes="(max-width: 600px) 100vw, 400px"
-                            alt="Смартфон Google Pixel 8, вигляд спереду і ззаду"
-                            title="Google Pixel 8" width="400" height="300" loading="lazy">
-                        <dl class="device-card__specs">
-                            <dt>Рік випуску</dt>
-                            <dd><time datetime="2023">2023</time></dd>
-                            <dt>Характеристики</dt>
-                            <dd>Екран 6,2" OLED 120 Гц</dd>
-                            <dd>Процесор Google Tensor G3</dd>
-                            <dd>Камера 50 Мп</dd>
-                            <dd>Пам'ять 8/128 ГБ</dd>
-                        </dl>
-                        <p class="device-card__description">Смартфон із чистим Android і камерою, що робить ставку на програмну обробку знімків.</p>
-                        <div class="device-card__footer">
-                            <p class="device-card__badges">
-                                <span class="badge">Телефон</span>
-                                <span class="badge" data-in-stock="true">Є в наявності</span>
-                            </p>
-                            <p class="price device-card__price"><data value="22000">22 000 ₴</data></p>
-                        </div>
-                    </article>
-                </li>
-
-                <li class="device-list__item">
-                    <article class="device-card" id="device-6">
-                        <h3 class="device-card__title"><a class="device-card__link" href="details.html">ASUS Zenbook 14 OLED</a></h3>
-                        <img class="device-card__image" src="images/asus-zenbook-14-400.jpg"
-                            srcset="images/asus-zenbook-14-400.jpg 400w, images/asus-zenbook-14-800.jpg 800w"
-                            sizes="(max-width: 600px) 100vw, 400px"
-                            alt="Ноутбук ASUS Zenbook 14 OLED з відкритою кришкою" title="ASUS Zenbook 14 OLED"
-                            width="400" height="300" loading="lazy">
-                        <dl class="device-card__specs">
-                            <dt>Рік випуску</dt>
-                            <dd><time datetime="2024">2024</time></dd>
-                            <dt>Характеристики</dt>
-                            <dd>Екран 14" OLED</dd>
-                            <dd>Процесор Intel Core Ultra 7 155H</dd>
-                            <dd>Пам'ять 16 ГБ / 1 ТБ</dd>
-                            <dd>Вага 1,2 кг</dd>
-                        </dl>
-                        <p class="device-card__description">Легкий ультрабук з OLED-екраном для роботи з текстом, кодом і фото в дорозі.</p>
-                        <div class="device-card__footer">
-                            <p class="device-card__badges">
-                                <span class="badge">Ноутбук</span>
-                                <span class="badge" data-in-stock="true">Є в наявності</span>
-                            </p>
-                            <p class="price device-card__price"><data value="50000">50 000 ₴</data></p>
-                        </div>
-                    </article>
-                </li>
-
-            </ul>
+            </template>
         </section>
     </main>
 
