@@ -534,8 +534,63 @@
     border-radius: var(--radius-m);
   }
 
+  .product {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-xl);
+    margin-block-end: var(--space-xl);
+  }
+
+  .product__figure {
+    flex: 1 1 22rem;
+    margin: 0;
+  }
+
+  .product__specs {
+    flex: 1 1 18rem;
+  }
+
+  .product__title {
+    margin-block-start: 0;
+  }
+
+  .specs {
+    margin: 0;
+  }
+
+  .specs__row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-m);
+    padding-block: var(--space-s);
+  }
+
+  .specs__row + .specs__row {
+    border-block-start: var(--border-width) solid var(--color-border-subtle);
+  }
+
+  .specs__term {
+    flex: 0 0 8rem;
+  }
+
+  .specs__value {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .specs__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .toc {
-    max-inline-size: 24rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-s) var(--space-l);
     margin-block-end: var(--space-xl);
     padding: var(--space-m) var(--space-l);
     border: var(--border-width) solid var(--color-border-subtle);
@@ -544,12 +599,27 @@
   }
 
   .toc__title {
-    margin-block: 0 var(--space-s);
+    margin: 0;
     font-size: var(--font-size-m);
   }
 
   .toc__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
     margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .toc__item {
+    margin: 0;
+  }
+
+  /* --- Таблиця з прокруткою --- */
+
+  .table-wrap {
+    overflow-x: auto;
   }
 
   /* --- Часті запитання --- */
@@ -799,5 +869,6 @@
   .u-numeric {
     text-align: end;
     font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
 }

@@ -39,25 +39,60 @@
 
         <h1>Samsung Galaxy S24</h1>
 
-        <figure class="figure">
-            <picture>
-                <source type="image/avif" srcset="images/samsung-galaxy-s24-800.avif">
-                <source type="image/webp" srcset="images/samsung-galaxy-s24-800.webp">
-                <img class="figure__image" src="images/samsung-galaxy-s24-800.jpg" alt="Смартфон Samsung Galaxy S24 спереду, з екраном блокування"
-                    width="800" height="600" fetchpriority="high">
-            </picture>
-            <figcaption>Galaxy S24 – базова модель флагманської лінійки Samsung 2024 року</figcaption>
-        </figure>
-
         <nav class="toc" aria-labelledby="toc-title">
             <h2 id="toc-title" class="toc__title">На цій сторінці</h2>
             <ul class="toc__list">
-                <li><a href="#description">Опис</a></li>
-                <li><a href="#characteristics">Характеристики</a></li>
-                <li><a href="#modifications">Модифікації</a></li>
-                <li><a href="#review">Відгук</a></li>
+                <li class="toc__item"><a href="#characteristics">Характеристики</a></li>
+                <li class="toc__item"><a href="#description">Опис</a></li>
+                <li class="toc__item"><a href="#modifications">Модифікації</a></li>
+                <li class="toc__item"><a href="#review">Відгук</a></li>
             </ul>
         </nav>
+
+        <div class="product">
+            <figure class="figure product__figure">
+                <picture>
+                    <source type="image/avif" srcset="images/samsung-galaxy-s24-800.avif">
+                    <source type="image/webp" srcset="images/samsung-galaxy-s24-800.webp">
+                    <img class="figure__image" src="images/samsung-galaxy-s24-800.jpg" alt="Смартфон Samsung Galaxy S24 спереду, з екраном блокування"
+                        width="800" height="600" fetchpriority="high">
+                </picture>
+                <figcaption>Galaxy S24 – базова модель флагманської лінійки Samsung 2024 року</figcaption>
+            </figure>
+
+            <section id="characteristics" class="product__specs" aria-labelledby="characteristics-title">
+                <h2 id="characteristics-title" class="product__title">Характеристики</h2>
+                <dl class="specs">
+                    <div class="specs__row">
+                        <dt class="specs__term">Тип</dt>
+                        <dd class="specs__value"><span class="badge">Телефон</span></dd>
+                    </div>
+                    <div class="specs__row">
+                        <dt class="specs__term">Ціна</dt>
+                        <dd class="specs__value price"><data value="30000">30 000 ₴</data></dd>
+                    </div>
+                    <div class="specs__row">
+                        <dt class="specs__term">Рік випуску</dt>
+                        <dd class="specs__value"><time datetime="2024">2024</time></dd>
+                    </div>
+                    <div class="specs__row">
+                        <dt class="specs__term">Параметри</dt>
+                        <dd class="specs__value">
+                            <ul class="specs__list">
+                                <li>Екран 6,2" AMOLED 120 Гц</li>
+                                <li>Процесор Exynos 2400</li>
+                                <li>Камера 50 Мп</li>
+                                <li>Пам'ять 8/256 ГБ</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div class="specs__row">
+                        <dt class="specs__term">Наявність</dt>
+                        <dd class="specs__value"><span class="badge" data-in-stock="true">Є в наявності</span></dd>
+                    </div>
+                </dl>
+            </section>
+        </div>
 
         <section id="description" aria-labelledby="description-title">
             <h2 id="description-title">Опис</h2>
@@ -70,58 +105,41 @@
                 смартфон залишиться актуальним довше за більшість конкурентів.</p>
         </section>
 
-        <section id="characteristics" aria-labelledby="characteristics-title">
-            <h2 id="characteristics-title">Характеристики</h2>
-            <dl>
-                <dt>Тип</dt>
-                <dd class="badge">Телефон</dd>
-                <dt>Ціна</dt>
-                <dd class="price"><data value="30000">30 000 ₴</data></dd>
-                <dt>Рік випуску</dt>
-                <dd><time datetime="2024">2024</time></dd>
-                <dt>Параметри</dt>
-                <dd>Екран 6,2" AMOLED 120 Гц</dd>
-                <dd>Процесор Exynos 2400</dd>
-                <dd>Камера 50 Мп</dd>
-                <dd>Пам'ять 8/256 ГБ</dd>
-                <dt>Наявність</dt>
-                <dd class="badge" data-in-stock="true">Є в наявності</dd>
-            </dl>
-        </section>
-
         <section id="modifications" aria-labelledby="modifications-title">
             <h2 id="modifications-title">Модифікації</h2>
-            <table>
-                <caption>Порівняння модифікацій лінійки Galaxy S24</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Модифікація</th>
-                        <th scope="col">Екран</th>
-                        <th scope="col" class="u-numeric">Акумулятор</th>
-                        <th scope="col" class="u-numeric">Ціна</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row">Galaxy S24</th>
-                        <td>6,2" AMOLED</td>
-                        <td class="u-numeric">4000 мА·год</td>
-                        <td class="u-numeric"><data value="30000">30 000 ₴</data></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Galaxy S24+</th>
-                        <td>6,7" AMOLED</td>
-                        <td class="u-numeric">4900 мА·год</td>
-                        <td class="u-numeric"><data value="38000">38 000 ₴</data></td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Galaxy S24 Ultra</th>
-                        <td>6,8" AMOLED</td>
-                        <td class="u-numeric">5000 мА·год</td>
-                        <td class="u-numeric"><data value="50000">50 000 ₴</data></td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="table-wrap" tabindex="0" role="region" aria-labelledby="modifications-caption">
+                <table>
+                    <caption id="modifications-caption">Порівняння модифікацій лінійки Galaxy S24</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Модифікація</th>
+                            <th scope="col">Екран</th>
+                            <th scope="col" class="u-numeric">Акумулятор</th>
+                            <th scope="col" class="u-numeric">Ціна</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">Galaxy S24</th>
+                            <td>6,2" AMOLED</td>
+                            <td class="u-numeric">4000 мА·год</td>
+                            <td class="u-numeric"><data value="30000">30 000 ₴</data></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Galaxy S24+</th>
+                            <td>6,7" AMOLED</td>
+                            <td class="u-numeric">4900 мА·год</td>
+                            <td class="u-numeric"><data value="38000">38 000 ₴</data></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Galaxy S24 Ultra</th>
+                            <td>6,8" AMOLED</td>
+                            <td class="u-numeric">5000 мА·год</td>
+                            <td class="u-numeric"><data value="50000">50 000 ₴</data></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </section>
 
         <section id="review" aria-labelledby="review-title">
