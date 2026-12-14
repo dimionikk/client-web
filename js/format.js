@@ -1,0 +1,42 @@
+const priceFormat = new Intl.NumberFormat('uk-UA', {
+  style: 'currency',
+  currency: 'UAH',
+  currencyDisplay: 'narrowSymbol',
+  trailingZeroDisplay: 'stripIfInteger',
+});
+
+const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' });
+
+const pluralRules = new Intl.PluralRules('uk-UA');
+
+const categoryLabels = {
+  phone: 'Телефон',
+  laptop: 'Ноутбук',
+  headphones: 'Навушники',
+};
+
+export function formatPrice(value) {
+  return priceFormat.format(value);
+}
+
+export function formatDate(isoDate) {
+  return dateFormat.format(new Date(isoDate));
+}
+
+export function pluralize(count, forms) {
+  return forms[pluralRules.select(count)];
+}
+
+export function formatCategory(category) {
+  return categoryLabels[category] ?? category;
+}
+
+export function formatStock(inStock) {
+  return inStock ? 'Є в наявності' : 'Немає в наявності';
+}
+
+export function buildDetailsUrl(id, baseUrl) {
+  const url = new URL('details.html', baseUrl);
+  url.searchParams.set('id', id);
+  return url.href;
+}

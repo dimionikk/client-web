@@ -1,4 +1,11 @@
 import { requireElement } from './dom.js';
+import {
+  buildDetailsUrl,
+  formatCategory,
+  formatDate,
+  formatPrice,
+  formatStock,
+} from './format.js';
 
 export function createCard(item, template) {
   const fragment = template.content.cloneNode(true);
@@ -6,7 +13,9 @@ export function createCard(item, template) {
 
   card.dataset.id = item.id;
 
-  requireElement('.device-card__link', card).textContent = item.title;
+  const link = requireElement('.device-card__link', card);
+  link.textContent = item.title;
+  link.href = buildDetailsUrl(item.id, document.baseURI);
 
   const image = requireElement('.device-card__image', card);
   image.src = item.image;
@@ -18,7 +27,7 @@ export function createCard(item, template) {
 
   const added = requireElement('.device-card__added', card);
   added.dateTime = item.addedAt;
-  added.textContent = item.addedAt;
+  added.textContent = formatDate(item.addedAt);
 
   const specs = requireElement('.device-card__specs', card);
   for (const spec of item.specs) {
@@ -28,15 +37,15 @@ export function createCard(item, template) {
   }
 
   requireElement('.device-card__description', card).textContent = item.description;
-  requireElement('.device-card__category', card).textContent = item.category;
+  requireElement('.device-card__category', card).textContent = formatCategory(item.category);
 
   const stock = requireElement('.device-card__stock', card);
   stock.dataset.inStock = item.inStock;
-  stock.textContent = item.inStock ? 'Є в наявності' : 'Немає в наявності';
+  stock.textContent = formatStock(item.inStock);
 
   const price = requireElement('.device-card__price data', card);
   price.value = item.price;
-  price.textContent = item.price;
+  price.textContent = formatPrice(item.price);
 
   return fragment.firstElementChild;
 }
