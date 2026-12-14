@@ -36,7 +36,11 @@ export function createCard(item, template) {
     specs.append(value);
   }
 
-  requireElement('.device-card__description', card).textContent = item.description;
+  const description = requireElement('.device-card__description', card);
+  description.id = `description-${item.id}`;
+  description.textContent = item.description;
+  requireElement('.device-card__toggle', card).setAttribute('aria-controls', description.id);
+
   requireElement('.device-card__category', card).textContent = formatCategory(item.category);
 
   const stock = requireElement('.device-card__stock', card);

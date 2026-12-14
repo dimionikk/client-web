@@ -28,6 +28,7 @@
                 <button class="button" type="submit">Знайти</button>
             </form>
         </search>
+        <p id="favorites-counter" class="site-header__favorites" aria-live="polite">У вибраному 0 пристроїв</p>
     </header>
 
     <main id="main" class="site-main">
@@ -82,13 +83,19 @@
                             <dd><time class="device-card__added" datetime=""></time></dd>
                             <dt>Характеристики</dt>
                         </dl>
-                        <p class="device-card__description"></p>
+                        <div class="device-card__about">
+                            <button class="button button--secondary device-card__toggle" type="button"
+                                data-action="toggle-description" aria-expanded="false" aria-controls="">Показати опис</button>
+                            <p class="device-card__description" hidden></p>
+                        </div>
                         <div class="device-card__footer">
                             <p class="device-card__badges">
                                 <span class="badge device-card__category"></span>
                                 <span class="badge device-card__stock"></span>
                             </p>
                             <p class="price device-card__price"><data value=""></data></p>
+                            <button class="button button--secondary device-card__favorite" type="button"
+                                data-action="favorite" aria-pressed="false">У вибране</button>
                         </div>
                     </article>
                 </li>

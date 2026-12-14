@@ -322,6 +322,12 @@
     line-height: var(--line-height-tight);
   }
 
+  .site-header__favorites {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+  }
+
   .site-header__search {
     flex: 0 1 22rem;
     margin-inline-start: auto;
@@ -535,9 +541,46 @@
     margin-inline-start: 0;
   }
 
+  .device-card__about {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-s);
+  }
+
+  .device-card__toggle::after {
+    content: "";
+    display: inline-block;
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    margin-inline-start: var(--space-s);
+    border-inline-end: var(--border-width-strong) solid currentColor;
+    border-block-end: var(--border-width-strong) solid currentColor;
+    transform: translateY(-0.2em) rotate(45deg);
+  }
+
+  .device-card__toggle[aria-expanded="true"]::after {
+    transform: translateY(0.1em) rotate(-135deg);
+  }
+
   .device-card__description {
     margin: 0;
     color: var(--color-text-muted);
+  }
+
+  .device-card__favorite {
+    align-self: start;
+  }
+
+  .device-card__favorite[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+
+  .device-card__favorite[aria-pressed="true"]:hover {
+    border-color: var(--color-accent-hover);
+    background-color: var(--color-accent-hover);
+    color: var(--color-on-accent);
   }
 
   .device-card__footer {
@@ -972,6 +1015,10 @@
 /* ===== Утиліти ===== */
 
 @layer utilities {
+  [hidden] {
+    display: none;
+  }
+
   .u-numeric {
     text-align: end;
     font-variant-numeric: tabular-nums;

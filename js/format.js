@@ -9,6 +9,13 @@ const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZon
 
 const pluralRules = new Intl.PluralRules('uk-UA');
 
+const deviceForms = {
+  one: 'пристрій',
+  few: 'пристрої',
+  many: 'пристроїв',
+  other: 'пристрою',
+};
+
 const categoryLabels = {
   phone: 'Телефон',
   laptop: 'Ноутбук',
@@ -25,6 +32,10 @@ export function formatDate(isoDate) {
 
 export function pluralize(count, forms) {
   return forms[pluralRules.select(count)];
+}
+
+export function formatFavoritesCount(count) {
+  return `У вибраному ${count} ${pluralize(count, deviceForms)}`;
 }
 
 export function formatCategory(category) {
