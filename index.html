@@ -16,10 +16,17 @@
         <p class="site-header__name">GadgetHub</p>
         <nav class="site-nav" aria-label="Основна навігація">
             <ul class="site-nav__list">
-                <li><a class="site-nav__link" href="index.html" aria-current="page">Каталог</a></li>
-                <li><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html" aria-current="page">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
             </ul>
         </nav>
+        <search class="site-header__search">
+            <form class="form site-search" action="index.html">
+                <label class="form__label site-search__label" for="site-search">Пошук пристрою</label>
+                <input class="form__field site-search__field" type="search" id="site-search" name="q">
+                <button class="button" type="submit">Знайти</button>
+            </form>
+        </search>
     </header>
 
     <main id="main" class="site-main">

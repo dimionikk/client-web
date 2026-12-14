@@ -278,22 +278,38 @@
   /* --- Шапка й навігація --- */
 
   .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-m) var(--space-l);
     padding-block: var(--space-m);
     border-block-end: var(--border-width) solid var(--color-border-subtle);
     background-color: var(--color-surface);
   }
 
   .site-header__name {
-    margin-block: 0 var(--space-s);
+    margin: 0;
     font-size: var(--font-size-l);
     font-weight: 700;
     line-height: var(--line-height-tight);
   }
 
+  .site-header__search {
+    flex: 0 1 22rem;
+    margin-inline-start: auto;
+  }
+
   .site-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-l);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  .site-nav__item {
+    margin: 0;
   }
 
   .site-nav__link {
@@ -318,6 +334,11 @@
   /* --- Підвал --- */
 
   .site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
     padding-block: var(--space-l);
     border-block-start: var(--border-width) solid var(--color-border-subtle);
     background-color: var(--color-surface);
@@ -326,7 +347,7 @@
   }
 
   .site-footer__text {
-    margin-block: 0 var(--space-xs);
+    margin: 0;
   }
 
   .site-footer__link[aria-current="page"] {
@@ -338,6 +359,9 @@
   /* --- Хлібні крихти --- */
 
   .breadcrumbs__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-s);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -345,12 +369,12 @@
   }
 
   .breadcrumbs__item {
-    display: inline;
+    margin: 0;
   }
 
   .breadcrumbs__item + .breadcrumbs__item::before {
     content: "/";
-    margin-inline: var(--space-xs) var(--space-s);
+    margin-inline-end: var(--space-s);
     color: var(--color-text-muted);
   }
 
@@ -626,6 +650,25 @@
 
   .button + .button {
     margin-inline-start: var(--space-s);
+  }
+
+  /* --- Пошук у шапці --- */
+
+  .site-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-s);
+  }
+
+  .site-search__label {
+    flex-basis: 100%;
+    margin: 0;
+  }
+
+  .site-search__field {
+    flex: 1 1 8rem;
+    min-inline-size: 0;
   }
 }
 
