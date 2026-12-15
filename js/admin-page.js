@@ -1,16 +1,21 @@
 import { devices } from './data.js';
 import { requireElement } from './dom.js';
 import { toIsoDate } from './format.js';
+import { formDataToItem } from './form-data.js';
+import { handlePreviewClick, renderPreview } from './preview.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
 import {
   clearFormErrors,
   handleChange,
   handleFocusOut,
   handleInput,
+  renderErrorSummary,
   validateForm,
 } from './form-validation.js';
 
 const form = requireElement('#item-form');
+const summary = requireElement('#item-form-summary');
+const preview = requireElement('#item-preview');
 
 function getContext() {
   return {
@@ -36,7 +41,22 @@ form.addEventListener('change', (event) => handleChange(event.target, validation
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  validateForm(form, validation.rules, getContext());
+  const errors = validateForm(form, validation.rules, getContext());
+  renderErrorSummary(summary, errors);
+  if (errors.length > 0) {
+    preview.hidden = true;
+    summary.focus();
+    return;
+  }
+  const item = formDataToItem(new FormData(form));
+  renderPreview(preview, item, form.elements.image.files[0] ?? null);
+  preview.focus();
 });
 
-form.addEventListener('reset', () => clearFormErrors(form));
+preview.addEventListener('click', handlePreviewClick);
+
+form.addEventListener('reset', () => {
+  clearFormErrors(form);
+  renderErrorSummary(summary, []);
+  preview.hidden = true;
+});

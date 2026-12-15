@@ -22,8 +22,12 @@ export function createCard(item, template, view) {
   link.href = buildDetailsUrl(item.id, document.baseURI);
 
   const image = requireElement('.device-card__image', card);
-  image.src = item.image;
-  image.alt = item.imageAlt;
+  if (item.image === null) {
+    image.remove();
+  } else {
+    image.src = item.image;
+    image.alt = item.imageAlt;
+  }
 
   const year = requireElement('.device-card__year', card);
   year.dateTime = String(item.releaseYear);

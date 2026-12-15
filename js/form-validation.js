@@ -77,6 +77,25 @@ export function clearFormErrors(form) {
   getFields(form).forEach(clearFieldError);
 }
 
+function getFieldLabel(field) {
+  return field.labels[0].textContent.trim();
+}
+
+function createSummaryItem({ field, message }) {
+  const link = document.createElement('a');
+  link.href = `#${field.id}`;
+  link.textContent = `${getFieldLabel(field)}: ${message}`;
+  const item = document.createElement('li');
+  item.append(link);
+  return item;
+}
+
+export function renderErrorSummary(summary, errors) {
+  requireElement('.error-summary__title', summary).textContent = `У формі є помилки: ${errors.length}`;
+  requireElement('.error-summary__list', summary).replaceChildren(...errors.map(createSummaryItem));
+  summary.hidden = errors.length === 0;
+}
+
 function recheckDependents(field, validation, context) {
   for (const name of validation.dependents[field.name] ?? []) {
     const dependent = field.form.elements[name];

@@ -131,6 +131,10 @@
 
         <section id="add-item" aria-labelledby="add-item-title">
             <h2 id="add-item-title">Додати пристрій</h2>
+            <section id="item-form-summary" class="error-summary" tabindex="-1" aria-labelledby="item-form-summary-title" hidden>
+                <h3 id="item-form-summary-title" class="error-summary__title">У формі є помилки</h3>
+                <ul class="error-summary__list"></ul>
+            </section>
             <form id="item-form" class="form form--grid" method="get">
                 <fieldset class="form__group">
                     <legend class="form__legend">Основні дані</legend>
@@ -224,6 +228,42 @@
                     <button class="button button--secondary" type="reset">Очистити</button>
                 </p>
             </form>
+
+            <section id="item-preview" class="preview" tabindex="-1" aria-labelledby="item-preview-title" hidden>
+                <h3 id="item-preview-title">Попередній перегляд</h3>
+                <p>Позицію ще не збережено: так вона виглядатиме в каталозі, а нижче – дані, які буде надіслано на сервер.</p>
+                <ul class="device-list preview__card"></ul>
+                <pre class="preview__json"></pre>
+                <template id="device-card-template">
+                    <li class="device-list__item">
+                        <article class="device-card">
+                            <h4 class="device-card__title"><a class="device-card__link" href="details.html"></a></h4>
+                            <img class="device-card__image" alt="" width="800" height="600" loading="lazy">
+                            <dl class="device-card__specs">
+                                <dt>Рік випуску</dt>
+                                <dd><time class="device-card__year" datetime=""></time></dd>
+                                <dt>Додано</dt>
+                                <dd><time class="device-card__added" datetime=""></time></dd>
+                                <dt>Характеристики</dt>
+                            </dl>
+                            <div class="device-card__about">
+                                <button class="button button--secondary device-card__toggle" type="button"
+                                    data-action="toggle-description" aria-expanded="false" aria-controls="">Показати опис</button>
+                                <p class="device-card__description" hidden></p>
+                            </div>
+                            <div class="device-card__footer">
+                                <p class="device-card__badges">
+                                    <span class="badge device-card__category"></span>
+                                    <span class="badge device-card__stock"></span>
+                                </p>
+                                <p class="price device-card__price"><data value=""></data></p>
+                                <button class="button button--secondary device-card__favorite" type="button"
+                                    data-action="favorite" aria-pressed="false">У вибране</button>
+                            </div>
+                        </article>
+                    </li>
+                </template>
+            </section>
         </section>
     </main>
 
