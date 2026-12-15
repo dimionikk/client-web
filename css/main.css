@@ -916,8 +916,25 @@
     display: none;
   }
 
-  .form__item--check .form__error {
+  .form__item--check .form__error,
+  .form__group--row .form__error {
     flex-basis: 100%;
+  }
+
+  .form__group:has([type="radio"][aria-invalid="true"]) {
+    border-width: var(--border-width-strong);
+    border-color: var(--color-error);
+  }
+
+  .review-status:not(:empty) {
+    max-inline-size: 48rem;
+    margin-block-start: var(--space-l);
+    padding: var(--space-m) var(--space-l);
+    border: var(--border-width) solid var(--color-success);
+    border-inline-start-width: var(--space-s);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    font-weight: 600;
   }
 
   .error-summary {

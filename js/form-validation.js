@@ -18,18 +18,30 @@ export function validateField(field, rules, context) {
   return '';
 }
 
+function isGroupField(field) {
+  return field.type === 'radio';
+}
+
+function getErrorOwner(field) {
+  return isGroupField(field) ? field.closest('fieldset') : field;
+}
+
+function getGroupControls(field) {
+  return isGroupField(field) ? Array.from(field.form.elements.namedItem(field.name)) : [field];
+}
+
 function findErrorElement(field) {
-  return requireElement(`#${field.id}-error`, field.form);
+  return requireElement(`#${getErrorOwner(field).id}-error`, field.form);
 }
 
 export function showFieldError(field, message) {
   findErrorElement(field).textContent = message;
-  field.setAttribute('aria-invalid', 'true');
+  getGroupControls(field).forEach((control) => control.setAttribute('aria-invalid', 'true'));
 }
 
 export function clearFieldError(field) {
   findErrorElement(field).textContent = '';
-  field.removeAttribute('aria-invalid');
+  getGroupControls(field).forEach((control) => control.removeAttribute('aria-invalid'));
 }
 
 export function checkField(field, rules, context) {
@@ -78,7 +90,8 @@ export function clearFormErrors(form) {
 }
 
 function getFieldLabel(field) {
-  return field.labels[0].textContent.trim();
+  const label = isGroupField(field) ? requireElement('legend', getErrorOwner(field)) : field.labels[0];
+  return label.textContent.trim();
 }
 
 function createSummaryItem({ field, message }) {

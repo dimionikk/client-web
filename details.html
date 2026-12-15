@@ -10,6 +10,7 @@
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="css/main.css">
     <script type="module" src="js/details-page.js"></script>
+    <script type="module" src="js/feedback.js"></script>
 </head>
 
 <body class="page">
@@ -124,15 +125,23 @@
             <section id="review" aria-labelledby="review-title">
                 <h2 id="review-title">Відгук</h2>
                 <p>Поділіться враженнями про <span class="details__review-name"></span>.</p>
+                <section id="review-form-summary" class="error-summary" tabindex="-1" aria-labelledby="review-form-summary-title" hidden>
+                    <h3 id="review-form-summary-title" class="error-summary__title">У формі є помилки</h3>
+                    <ul class="error-summary__list"></ul>
+                </section>
                 <form id="review-form" class="form form--grid" method="get">
-                    <p class="form__item">
+                    <div class="form__item">
                         <label class="form__label" for="review-name">Ім'я</label>
-                        <input class="form__field" type="text" id="review-name" name="name" autocomplete="name" maxlength="50">
-                    </p>
-                    <p class="form__item">
+                        <input class="form__field" type="text" id="review-name" name="name" autocomplete="name" maxlength="50"
+                            aria-describedby="review-name-error">
+                        <p id="review-name-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item">
                         <label class="form__label" for="review-email">Електронна пошта</label>
-                        <input class="form__field" type="email" id="review-email" name="email" autocomplete="email" required>
-                    </p>
+                        <input class="form__field" type="email" id="review-email" name="email" autocomplete="email" required
+                            aria-describedby="review-email-error" data-missing-message="Вкажіть електронну пошту, на яку можна відповісти">
+                        <p id="review-email-error" class="form__error"></p>
+                    </div>
 
                     <fieldset class="form__group">
                         <legend class="form__legend">Консультація телефоном</legend>
@@ -140,48 +149,58 @@
                         <div class="form__item">
                             <label class="form__label" for="review-phone">Телефон</label>
                             <input class="form__field" type="tel" id="review-phone" name="phone" autocomplete="tel" pattern="\+380[0-9]{9}"
-                                aria-describedby="review-phone-hint">
+                                aria-describedby="review-phone-hint review-phone-error"
+                                data-pattern-message="Введіть номер у форматі +380 і 9 цифр без пробілів, наприклад +380501112233">
                             <p id="review-phone-hint" class="form__hint">Формат: +380 і 9 цифр, наприклад +380501112233.</p>
+                            <p id="review-phone-error" class="form__error"></p>
                         </div>
                         <div class="form__item">
                             <label class="form__label" for="review-call-time">Зручний час дзвінка</label>
                             <input class="form__field" type="time" id="review-call-time" name="callTime" min="09:00" max="20:00"
-                                aria-describedby="review-call-time-hint">
+                                aria-describedby="review-call-time-hint review-call-time-error">
                             <p id="review-call-time-hint" class="form__hint">З 09:00 до 20:00.</p>
+                            <p id="review-call-time-error" class="form__error"></p>
                         </div>
                     </fieldset>
 
-                    <fieldset class="form__group form__group--row">
+                    <fieldset id="review-rating" class="form__group form__group--row" aria-describedby="review-rating-error">
                         <legend class="form__legend">Оцінка</legend>
-                        <label class="form__option"><input type="radio" name="rating" value="1" required> 1</label>
-                        <label class="form__option"><input type="radio" name="rating" value="2"> 2</label>
-                        <label class="form__option"><input type="radio" name="rating" value="3"> 3</label>
-                        <label class="form__option"><input type="radio" name="rating" value="4"> 4</label>
-                        <label class="form__option"><input type="radio" name="rating" value="5"> 5</label>
+                        <label class="form__option"><input type="radio" id="review-rating-1" name="rating" value="1" required
+                            data-missing-message="Оберіть оцінку"> 1</label>
+                        <label class="form__option"><input type="radio" id="review-rating-2" name="rating" value="2"> 2</label>
+                        <label class="form__option"><input type="radio" id="review-rating-3" name="rating" value="3"> 3</label>
+                        <label class="form__option"><input type="radio" id="review-rating-4" name="rating" value="4"> 4</label>
+                        <label class="form__option"><input type="radio" id="review-rating-5" name="rating" value="5"> 5</label>
+                        <p id="review-rating-error" class="form__error"></p>
                     </fieldset>
 
                     <div class="form__item">
                         <label class="form__label" for="review-compare">З чим порівнювали</label>
                         <input class="form__field" type="text" id="review-compare" name="compareWith" list="review-compare-list"
-                            maxlength="80" aria-describedby="review-compare-hint">
+                            maxlength="80" aria-describedby="review-compare-hint review-compare-error">
                         <datalist id="review-compare-list" class="details__compare-list"></datalist>
                         <p id="review-compare-hint" class="form__hint">Оберіть зі списку або впишіть свій варіант.</p>
+                        <p id="review-compare-error" class="form__error"></p>
                     </div>
                     <div class="form__item">
                         <label class="form__label" for="review-comment">Коментар</label>
                         <textarea class="form__field" id="review-comment" name="comment" rows="4" cols="40" minlength="10" maxlength="500"
-                            aria-describedby="review-comment-hint"></textarea>
+                            aria-describedby="review-comment-hint review-comment-error"></textarea>
                         <p id="review-comment-hint" class="form__hint">Необов'язково. Якщо пишете коментар, від 10 до 500 символів.</p>
+                        <p id="review-comment-error" class="form__error"></p>
                     </div>
-                    <p class="form__item form__item--check">
-                        <input type="checkbox" id="review-consent" name="consent" required>
+                    <div class="form__item form__item--check">
+                        <input type="checkbox" id="review-consent" name="consent" required aria-describedby="review-consent-error"
+                            data-missing-message="Підтвердіть згоду з правилами публікації: без неї відгук не можна показати на сторінці пристрою">
                         <label for="review-consent">Погоджуюся з правилами публікації відгуку</label>
-                    </p>
+                        <p id="review-consent-error" class="form__error"></p>
+                    </div>
 
                     <p class="form__actions">
                         <button class="button" type="submit">Надіслати відгук</button>
                     </p>
                 </form>
+                <p id="review-status" class="review-status" aria-live="polite"></p>
             </section>
 
             <p><a href="index.html">Повернутися до каталогу</a></p>

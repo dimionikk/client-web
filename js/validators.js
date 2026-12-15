@@ -44,6 +44,12 @@ export function createItemRules({ titleMinLength }) {
   };
 }
 
+export function createFeedbackRules({ commentMinLength }) {
+  return {
+    comment: [minLengthAfterTrim(commentMinLength)],
+  };
+}
+
 export const ITEM_DEPENDENTS = {
   image: ['imageAlt'],
 };
