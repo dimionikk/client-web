@@ -1010,6 +1010,46 @@
     position: absolute;
     opacity: 0;
   }
+
+  /* --- Статистика --- */
+
+  .stats__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    max-inline-size: none;
+    margin: 0;
+  }
+
+  .stats__item {
+    flex: 1 1 11rem;
+    padding: var(--space-m);
+    border: var(--border-width) solid var(--color-border-subtle);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .stats__item--wide {
+    flex-basis: 100%;
+  }
+
+  .stats__label {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-s);
+    font-weight: 600;
+  }
+
+  .stats__value {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--font-size-l);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stats__value--text {
+    font-size: var(--font-size-m);
+    font-weight: 600;
+  }
 }
 
 /* ===== Утиліти ===== */

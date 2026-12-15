@@ -5,6 +5,14 @@ const priceFormat = new Intl.NumberFormat('uk-UA', {
   trailingZeroDisplay: 'stripIfInteger',
 });
 
+const averagePriceFormat = new Intl.NumberFormat('uk-UA', {
+  style: 'currency',
+  currency: 'UAH',
+  currencyDisplay: 'narrowSymbol',
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 0,
+});
+
 const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' });
 
 const pluralRules = new Intl.PluralRules('uk-UA');
@@ -23,8 +31,14 @@ const categoryLabels = {
   tablet: 'Планшет',
 };
 
+export const categoryKeys = Object.keys(categoryLabels);
+
 export function formatPrice(value) {
   return priceFormat.format(value);
+}
+
+export function formatAveragePrice(value) {
+  return averagePriceFormat.format(value);
 }
 
 export function formatDate(isoDate) {
