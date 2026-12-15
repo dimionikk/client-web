@@ -5,10 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Навчальна імітація редагування пристрою Samsung Galaxy S24 у каталозі GadgetHub">
-    <title>Редагування: Samsung Galaxy S24 – GadgetHub</title>
+        content="Навчальна імітація редагування пристрою в каталозі GadgetHub">
+    <title>Редагування пристрою – GadgetHub</title>
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="css/main.css">
+    <script type="module" src="js/admin-edit-page.js"></script>
 </head>
 
 <body class="page">
@@ -33,102 +34,155 @@
         <nav class="breadcrumbs" aria-label="Хлібні крихти">
             <ol class="breadcrumbs__list">
                 <li class="breadcrumbs__item"><a href="admin.html">Адміністрування</a></li>
-                <li class="breadcrumbs__item" aria-current="page">Редагування: Samsung Galaxy S24</li>
+                <li id="breadcrumb-current" class="breadcrumbs__item" aria-current="page">Редагування пристрою</li>
             </ol>
         </nav>
 
-        <h1>Редагування: Samsung Galaxy S24</h1>
+        <div id="edit" class="edit">
+            <h1 id="edit-title">Редагування пристрою</h1>
 
-        <form id="item-form" class="form form--grid" method="get">
-            <input type="hidden" name="id" value="2">
+            <section id="item-form-summary" class="error-summary" tabindex="-1" aria-labelledby="item-form-summary-title" hidden>
+                <h2 id="item-form-summary-title" class="error-summary__title">У формі є помилки</h2>
+                <ul class="error-summary__list"></ul>
+            </section>
+            <form id="item-form" class="form form--grid" method="get">
+                <input type="hidden" name="id">
+                <fieldset class="form__group">
+                    <legend class="form__legend">Основні дані</legend>
+                    <div class="form__item">
+                        <label class="form__label" for="item-title">Назва</label>
+                        <input class="form__field" type="text" id="item-title" name="title" required minlength="2" maxlength="80"
+                            aria-describedby="item-title-error">
+                        <p id="item-title-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item">
+                        <label class="form__label" for="item-model">Код моделі</label>
+                        <input class="form__field" type="text" id="item-model" name="model" required
+                            pattern="[A-Z0-9]{2,10}(-[A-Z0-9]{2,10})?" aria-describedby="item-model-hint item-model-error"
+                            data-pattern-message="Введіть код великими латинськими літерами й цифрами, з одним дефісом або без нього, наприклад SM-S921B">
+                        <p id="item-model-hint" class="form__hint">Великі латинські літери й цифри, можна один дефіс, наприклад SM-S921B.</p>
+                        <p id="item-model-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item">
+                        <label class="form__label" for="item-category">Категорія</label>
+                        <select class="form__field" id="item-category" name="category" required aria-describedby="item-category-error">
+                            <option value="">Оберіть категорію</option>
+                            <option value="phone">Телефон</option>
+                            <option value="laptop">Ноутбук</option>
+                            <option value="headphones">Навушники</option>
+                            <option value="tablet">Планшет</option>
+                        </select>
+                        <p id="item-category-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item">
+                        <label class="form__label" for="item-price">Ціна, ₴</label>
+                        <input class="form__field" type="number" id="item-price" name="price" required min="1" max="200000" step="0.01"
+                            aria-describedby="item-price-hint item-price-error">
+                        <p id="item-price-hint" class="form__hint">Від 1 до 200 000 ₴, до двох знаків після коми.</p>
+                        <p id="item-price-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item">
+                        <label class="form__label" for="item-release-year">Рік випуску</label>
+                        <input class="form__field" type="number" id="item-release-year" name="releaseYear" required min="2000"
+                            step="1" aria-describedby="item-release-year-hint item-release-year-error">
+                        <p id="item-release-year-hint" class="form__hint">Рік від 2000 до поточного.</p>
+                        <p id="item-release-year-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item">
+                        <label class="form__label" for="item-added-at">Дата додавання</label>
+                        <input class="form__field" type="date" id="item-added-at" name="addedAt" required min="2024-01-01"
+                            max="2027-12-31" aria-describedby="item-added-at-hint item-added-at-error">
+                        <p id="item-added-at-hint" class="form__hint">Дата від 1 січня 2024 до 31 грудня 2027.</p>
+                        <p id="item-added-at-error" class="form__error"></p>
+                    </div>
+                </fieldset>
 
-            <fieldset class="form__group">
-                <legend class="form__legend">Основні дані</legend>
-                <p class="form__item">
-                    <label class="form__label" for="item-title">Назва</label>
-                    <input class="form__field" type="text" id="item-title" name="title" required minlength="2" maxlength="80"
-                        value="Samsung Galaxy S24">
+                <fieldset class="form__group">
+                    <legend class="form__legend">Опис і наявність</legend>
+                    <div class="form__item">
+                        <label class="form__label" for="item-image">Зображення</label>
+                        <input class="form__field" type="file" id="item-image" name="image" accept="image/avif,image/webp,image/jpeg"
+                            aria-describedby="item-image-hint item-image-error">
+                        <p id="item-image-hint" class="form__hint">Залиште поле порожнім, щоб не змінювати поточне зображення. Файл AVIF, WebP або JPEG.</p>
+                        <p id="item-image-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item">
+                        <label class="form__label" for="item-image-alt">Опис зображення</label>
+                        <input class="form__field" type="text" id="item-image-alt" name="imageAlt" maxlength="150"
+                            aria-describedby="item-image-alt-hint item-image-alt-error">
+                        <p id="item-image-alt-hint" class="form__hint">Що зображено на фото, до 150 символів. Обов'язково, якщо є зображення.</p>
+                        <p id="item-image-alt-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item">
+                        <label class="form__label" for="item-specs">Характеристики</label>
+                        <textarea class="form__field" id="item-specs" name="specs" rows="4" cols="40" maxlength="300"
+                            aria-describedby="item-specs-hint item-specs-error"></textarea>
+                        <p id="item-specs-hint" class="form__hint">Кожна характеристика з нового рядка, до 300 символів.</p>
+                        <p id="item-specs-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item">
+                        <label class="form__label" for="item-description">Опис</label>
+                        <textarea class="form__field" id="item-description" name="description" rows="4" cols="40" maxlength="300"
+                            aria-describedby="item-description-hint item-description-error"></textarea>
+                        <p id="item-description-hint" class="form__hint">До 300 символів.</p>
+                        <p id="item-description-error" class="form__error"></p>
+                    </div>
+                    <div class="form__item form__item--check">
+                        <input type="checkbox" id="item-in-stock" name="inStock" aria-describedby="item-in-stock-error">
+                        <label for="item-in-stock">Є в наявності</label>
+                        <p id="item-in-stock-error" class="form__error"></p>
+                    </div>
+                </fieldset>
+
+                <p class="form__actions">
+                    <button class="button" type="submit">Зберегти зміни</button>
+                    <button class="button button--secondary" type="reset">Скасувати зміни</button>
+                    <a href="admin.html">Повернутися до адміністрування</a>
                 </p>
-                <div class="form__item">
-                    <label class="form__label" for="item-model">Код моделі</label>
-                    <input class="form__field" type="text" id="item-model" name="model" required
-                        pattern="[A-Z0-9]{2,10}(-[A-Z0-9]{2,10})?" aria-describedby="item-model-hint"
-                        data-pattern-message="Введіть код великими латинськими літерами й цифрами, з одним дефісом або без нього, наприклад SM-S921B"
-                        value="SM-S921B">
-                    <p id="item-model-hint" class="form__hint">Великі латинські літери й цифри, можна один дефіс, наприклад SM-S921B.</p>
-                </div>
-                <p class="form__item">
-                    <label class="form__label" for="item-category">Категорія</label>
-                    <select class="form__field" id="item-category" name="category" required>
-                        <option value="">Оберіть категорію</option>
-                        <option value="phone" selected>Телефон</option>
-                        <option value="laptop">Ноутбук</option>
-                        <option value="headphones">Навушники</option>
-                        <option value="tablet">Планшет</option>
-                    </select>
-                </p>
-                <div class="form__item">
-                    <label class="form__label" for="item-price">Ціна, ₴</label>
-                    <input class="form__field" type="number" id="item-price" name="price" required min="1" max="200000" step="0.01"
-                        aria-describedby="item-price-hint" value="30000">
-                    <p id="item-price-hint" class="form__hint">Від 1 до 200 000 ₴, до двох знаків після коми.</p>
-                </div>
-                <div class="form__item">
-                    <label class="form__label" for="item-release-year">Рік випуску</label>
-                    <input class="form__field" type="number" id="item-release-year" name="releaseYear" required min="2000"
-                        step="1" aria-describedby="item-release-year-hint" value="2024">
-                    <p id="item-release-year-hint" class="form__hint">Рік від 2000 до поточного.</p>
-                </div>
-                <div class="form__item">
-                    <label class="form__label" for="item-added-at">Дата додавання</label>
-                    <input class="form__field" type="date" id="item-added-at" name="addedAt" required min="2024-01-01" max="2027-12-31"
-                        aria-describedby="item-added-at-hint" value="2024-01-31">
-                    <p id="item-added-at-hint" class="form__hint">Дата від 1 січня 2024 до 31 грудня 2027.</p>
-                </div>
-            </fieldset>
+            </form>
 
-            <fieldset class="form__group">
-                <legend class="form__legend">Опис і наявність</legend>
-                <div class="form__item">
-                    <label class="form__label" for="item-image">Зображення</label>
-                    <input class="form__field" type="file" id="item-image" name="image" accept="image/avif,image/webp,image/jpeg"
-                        aria-describedby="item-image-hint">
-                    <p id="item-image-hint" class="form__hint">Поточне зображення: samsung-galaxy-s24-800.jpg. Залиште поле порожнім, щоб
-                        не змінювати його. Файл AVIF, WebP або JPEG.</p>
-                </div>
-                <div class="form__item">
-                    <label class="form__label" for="item-image-alt">Опис зображення</label>
-                    <input class="form__field" type="text" id="item-image-alt" name="imageAlt" maxlength="150"
-                        aria-describedby="item-image-alt-hint" value="Смартфон Samsung Galaxy S24 спереду, з екраном блокування">
-                    <p id="item-image-alt-hint" class="form__hint">Що зображено на фото, до 150 символів. Обов'язково, якщо є зображення.</p>
-                </div>
-                <div class="form__item">
-                    <label class="form__label" for="item-specs">Характеристики</label>
-                    <textarea class="form__field" id="item-specs" name="specs" rows="4" cols="40" maxlength="300"
-                        aria-describedby="item-specs-hint">Екран 6,2" AMOLED 120 Гц
-Процесор Exynos 2400
-Камера 50 Мп
-Пам'ять 8/256 ГБ</textarea>
-                    <p id="item-specs-hint" class="form__hint">Кожна характеристика з нового рядка, до 300 символів.</p>
-                </div>
-                <div class="form__item">
-                    <label class="form__label" for="item-description">Опис</label>
-                    <textarea class="form__field" id="item-description" name="description" rows="4" cols="40" maxlength="300"
-                        aria-describedby="item-description-hint">Компактний флагман із яскравим екраном і сімома роками оновлень системи.</textarea>
-                    <p id="item-description-hint" class="form__hint">До 300 символів.</p>
-                </div>
-                <p class="form__item form__item--check">
-                    <input type="checkbox" id="item-in-stock" name="inStock" checked>
-                    <label for="item-in-stock">Є в наявності</label>
-                </p>
-            </fieldset>
+            <section id="item-preview" class="preview" tabindex="-1" aria-labelledby="item-preview-title" hidden>
+                <h2 id="item-preview-title">Попередній перегляд</h2>
+                <p>Зміни ще не збережено: так вона виглядатиме в каталозі, а нижче – дані, які буде надіслано на сервер.</p>
+                <ul class="device-list preview__card"></ul>
+                <pre class="preview__json"></pre>
+                <template id="device-card-template">
+                    <li class="device-list__item">
+                        <article class="device-card">
+                            <h3 class="device-card__title"><a class="device-card__link" href="details.html"></a></h3>
+                            <img class="device-card__image" alt="" width="800" height="600" loading="lazy">
+                            <dl class="device-card__specs">
+                                <dt>Рік випуску</dt>
+                                <dd><time class="device-card__year" datetime=""></time></dd>
+                                <dt>Додано</dt>
+                                <dd><time class="device-card__added" datetime=""></time></dd>
+                                <dt>Характеристики</dt>
+                            </dl>
+                            <div class="device-card__about">
+                                <button class="button button--secondary device-card__toggle" type="button"
+                                    data-action="toggle-description" aria-expanded="false" aria-controls="">Показати опис</button>
+                                <p class="device-card__description" hidden></p>
+                            </div>
+                            <div class="device-card__footer">
+                                <p class="device-card__badges">
+                                    <span class="badge device-card__category"></span>
+                                    <span class="badge device-card__stock"></span>
+                                </p>
+                                <p class="price device-card__price"><data value=""></data></p>
+                                <button class="button button--secondary device-card__favorite" type="button"
+                                    data-action="favorite" aria-pressed="false">У вибране</button>
+                            </div>
+                        </article>
+                    </li>
+                </template>
+            </section>
+        </div>
 
-            <p class="form__actions">
-                <button class="button" type="submit">Зберегти зміни</button>
-                <button class="button button--secondary" type="reset">Скасувати зміни</button>
-                <a href="admin.html">Повернутися до адміністрування</a>
-            </p>
-        </form>
+        <template id="not-found-template">
+            <h1 class="not-found__title"></h1>
+            <p>Пристрою з таким ідентифікатором немає в каталозі. Можливо, адресу введено з помилкою.</p>
+            <p><a href="admin.html">Повернутися до адміністрування</a></p>
+        </template>
     </main>
 
     <footer class="site-footer">

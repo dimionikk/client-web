@@ -42,3 +42,26 @@ export function formDataToItem(formData, existing = null) {
     variants: existing?.variants ?? [],
   };
 }
+
+function toFieldValue(value) {
+  if (Array.isArray(value)) {
+    return value.join('\n');
+  }
+  return value === null || value === undefined ? '' : String(value);
+}
+
+export function fillForm(form, item) {
+  for (const [name, value] of Object.entries(item)) {
+    const field = form.elements.namedItem(name);
+    if (field === null) {
+      continue;
+    }
+    if (field.type === 'file') {
+      field.value = '';
+    } else if (field.type === 'checkbox') {
+      field.checked = Boolean(value);
+    } else {
+      field.value = toFieldValue(value);
+    }
+  }
+}
