@@ -44,6 +44,8 @@ const COMPARATORS = {
   'date-desc': compareByDateDesc,
 };
 
+export const SORT_KEYS = Object.keys(COMPARATORS);
+
 export function getComparator(sortKey) {
   return COMPARATORS[sortKey] ?? compareByTitle;
 }

@@ -4,7 +4,13 @@ import { renderCatalog } from './catalog.js';
 import { handleCatalogClick } from './actions.js';
 import { applyFilters, calculateStats, countByCategory } from './collection.js';
 import { renderStats } from './stats.js';
-import { DEFAULT_STATE, readFilterState } from './filters.js';
+import {
+  DEFAULT_STATE,
+  buildFilterSearch,
+  parseFilterState,
+  readFilterState,
+  writeFilterState,
+} from './filters.js';
 import { debounce } from './debounce.js';
 import { formatFoundCount } from './format.js';
 
@@ -18,8 +24,14 @@ const statsList = requireElement('#stats-list');
 const status = requireElement('#catalog-status');
 const searchField = requireElement('#search', form);
 
-let state = readFilterState(form);
+let state = parseFilterState(window.location.search);
 const favorites = new Set();
+
+function syncUrl() {
+  const url = new URL(window.location.href);
+  url.search = buildFilterSearch(state);
+  history.replaceState(null, '', url);
+}
 
 function update() {
   const items = applyFilters(devices, state);
@@ -31,6 +43,7 @@ function update() {
   });
   renderStats(statsList, calculateStats(items), countByCategory(items));
   status.textContent = formatFoundCount(items.length);
+  syncUrl();
 }
 
 function setState(nextState) {
@@ -65,4 +78,5 @@ form.addEventListener('reset', () => {
 
 list.addEventListener('click', (event) => handleCatalogClick(event, favorites, favoritesCounter));
 
+writeFilterState(form, state);
 update();
