@@ -1,7 +1,7 @@
 const collator = new Intl.Collator('uk-UA');
 
 export function normalize(text) {
-  return text.trim().toLocaleLowerCase('uk-UA');
+  return text.trim().replace(/\s+/g, ' ').toLocaleLowerCase('uk-UA');
 }
 
 export function matchesQuery(item, query) {

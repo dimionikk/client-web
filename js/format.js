@@ -15,6 +15,8 @@ const averagePriceFormat = new Intl.NumberFormat('uk-UA', {
 
 const dateFormat = new Intl.DateTimeFormat('uk-UA', { dateStyle: 'long', timeZone: 'UTC' });
 
+const numberFormat = new Intl.NumberFormat('uk-UA', { useGrouping: 'min2' });
+
 const pluralRules = new Intl.PluralRules('uk-UA');
 
 const deviceForms = {
@@ -22,6 +24,13 @@ const deviceForms = {
   few: 'пристрої',
   many: 'пристроїв',
   other: 'пристрою',
+};
+
+const charForms = {
+  one: 'символ',
+  few: 'символи',
+  many: 'символів',
+  other: 'символу',
 };
 
 const categoryLabels = {
@@ -41,6 +50,10 @@ export function formatAveragePrice(value) {
   return averagePriceFormat.format(value);
 }
 
+export function formatNumber(value) {
+  return numberFormat.format(value);
+}
+
 export function formatDate(isoDate) {
   return dateFormat.format(new Date(isoDate));
 }
@@ -51,6 +64,10 @@ export function pluralize(count, forms) {
 
 export function formatFavoritesCount(count) {
   return `У вибраному ${count} ${pluralize(count, deviceForms)}`;
+}
+
+export function formatCharCount(count) {
+  return `${count} ${pluralize(count, charForms)}`;
 }
 
 export function formatFoundCount(count) {

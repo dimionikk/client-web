@@ -53,6 +53,7 @@
                     <label class="form__label" for="item-model">Код моделі</label>
                     <input class="form__field" type="text" id="item-model" name="model" required
                         pattern="[A-Z0-9]{2,10}(-[A-Z0-9]{2,10})?" aria-describedby="item-model-hint"
+                        data-pattern-message="Введіть код великими латинськими літерами й цифрами, з одним дефісом або без нього, наприклад SM-S921B"
                         value="SM-S921B">
                     <p id="item-model-hint" class="form__hint">Великі латинські літери й цифри, можна один дефіс, наприклад SM-S921B.</p>
                 </div>
@@ -74,9 +75,9 @@
                 </div>
                 <div class="form__item">
                     <label class="form__label" for="item-release-year">Рік випуску</label>
-                    <input class="form__field" type="number" id="item-release-year" name="releaseYear" required min="2000" max="2026"
+                    <input class="form__field" type="number" id="item-release-year" name="releaseYear" required min="2000"
                         step="1" aria-describedby="item-release-year-hint" value="2024">
-                    <p id="item-release-year-hint" class="form__hint">Рік від 2000 до 2026.</p>
+                    <p id="item-release-year-hint" class="form__hint">Рік від 2000 до поточного.</p>
                 </div>
                 <div class="form__item">
                     <label class="form__label" for="item-added-at">Дата додавання</label>
@@ -94,6 +95,12 @@
                         aria-describedby="item-image-hint">
                     <p id="item-image-hint" class="form__hint">Поточне зображення: samsung-galaxy-s24-800.jpg. Залиште поле порожнім, щоб
                         не змінювати його. Файл AVIF, WebP або JPEG.</p>
+                </div>
+                <div class="form__item">
+                    <label class="form__label" for="item-image-alt">Опис зображення</label>
+                    <input class="form__field" type="text" id="item-image-alt" name="imageAlt" maxlength="150"
+                        aria-describedby="item-image-alt-hint" value="Смартфон Samsung Galaxy S24 спереду, з екраном блокування">
+                    <p id="item-image-alt-hint" class="form__hint">Що зображено на фото, до 150 символів. Обов'язково, якщо є зображення.</p>
                 </div>
                 <div class="form__item">
                     <label class="form__label" for="item-specs">Характеристики</label>
