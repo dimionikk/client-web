@@ -6,6 +6,7 @@ import {
   formatPrice,
   formatStock,
 } from './format.js';
+import { createHighlightedText } from './highlight.js';
 
 export function createCard(item, template, view) {
   const fragment = template.content.cloneNode(true);
@@ -17,7 +18,7 @@ export function createCard(item, template, view) {
   favorite.setAttribute('aria-pressed', String(view.favorites.has(item.id)));
 
   const link = requireElement('.device-card__link', card);
-  link.textContent = item.title;
+  link.replaceChildren(...createHighlightedText(item.title, view.query));
   link.href = buildDetailsUrl(item.id, document.baseURI);
 
   const image = requireElement('.device-card__image', card);

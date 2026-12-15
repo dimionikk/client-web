@@ -61,6 +61,18 @@ export function formatCategory(category) {
   return categoryLabels[category] ?? category;
 }
 
+export function formatNoResults(query, category) {
+  const conditions = [];
+  if (query.trim() !== '') {
+    conditions.push(`за запитом «${query.trim()}»`);
+  }
+  if (category !== 'all') {
+    conditions.push(`у категорії «${formatCategory(category)}»`);
+  }
+  const text = [...conditions, 'нічого не знайдено.'].join(' ');
+  return text[0].toLocaleUpperCase('uk-UA') + text.slice(1);
+}
+
 export function formatStock(inStock) {
   return inStock ? 'Є в наявності' : 'Немає в наявності';
 }

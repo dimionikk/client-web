@@ -48,6 +48,8 @@
     --color-error: #c62828;
     --color-success: #23743b;
     --color-image-bg: #ffffff;
+    --color-mark-bg: #ffe066;
+    --color-mark-text: #1c2129;
 
     --font-body: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -96,6 +98,8 @@
       --color-focus: #ff8f4d;
       --color-error: #ff7070;
       --color-success: #55c784;
+      --color-mark-bg: #f2c94c;
+      --color-mark-text: #121419;
 
       --shadow-card: 0 1px 3px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.3);
     }
@@ -160,6 +164,12 @@
   abbr[title] {
     text-decoration: underline dotted;
     cursor: help;
+  }
+
+  mark {
+    border-radius: 2px;
+    background-color: var(--color-mark-bg);
+    color: var(--color-mark-text);
   }
 
   address {
@@ -480,6 +490,15 @@
     border-radius: var(--radius-m);
     color: var(--color-text-muted);
     text-align: center;
+  }
+
+  .device-list__message {
+    max-inline-size: none;
+    margin: 0;
+  }
+
+  .device-list__message + .button {
+    margin-block-start: var(--space-m);
   }
 
   .device-card {

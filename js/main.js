@@ -16,13 +16,19 @@ const template = requireElement('#device-card-template');
 const favoritesCounter = requireElement('#favorites-counter');
 const statsList = requireElement('#stats-list');
 const status = requireElement('#catalog-status');
+const searchField = requireElement('#search', form);
 
 let state = readFilterState(form);
 const favorites = new Set();
 
 function update() {
   const items = applyFilters(devices, state);
-  renderCatalog(list, items, template, { favorites });
+  renderCatalog(list, items, template, {
+    query: state.query,
+    category: state.category,
+    favorites,
+    total: devices.length,
+  });
   renderStats(statsList, calculateStats(items), countByCategory(items));
   status.textContent = formatFoundCount(items.length);
 }
@@ -52,6 +58,9 @@ form.addEventListener('submit', (event) => {
 
 form.addEventListener('reset', () => {
   setState(DEFAULT_STATE);
+  if (document.activeElement === document.body) {
+    searchField.focus();
+  }
 });
 
 list.addEventListener('click', (event) => handleCatalogClick(event, favorites, favoritesCounter));
