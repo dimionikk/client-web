@@ -20,6 +20,7 @@ const categoryLabels = {
   phone: 'Телефон',
   laptop: 'Ноутбук',
   headphones: 'Навушники',
+  tablet: 'Планшет',
 };
 
 export function formatPrice(value) {
