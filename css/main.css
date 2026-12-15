@@ -844,6 +844,7 @@
 
   .form__item--check {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--space-s);
   }
@@ -880,9 +881,43 @@
     resize: vertical;
   }
 
-  .form__field:user-invalid {
+  .form__field:user-invalid,
+  .form__field[aria-invalid="true"] {
     border-width: var(--border-width-strong);
     border-color: var(--color-error);
+  }
+
+  .form__error {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    margin-block: var(--space-xs) 0;
+    color: var(--color-error);
+    font-size: var(--font-size-s);
+    font-weight: 600;
+  }
+
+  .form__error::before {
+    content: "!";
+    content: "!" / "";
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    border-radius: 50%;
+    background-color: var(--color-error);
+    color: var(--color-surface);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .form__error:empty {
+    display: none;
+  }
+
+  .form__item--check .form__error {
+    flex-basis: 100%;
   }
 
   .form__hint {

@@ -58,6 +58,12 @@ export function formatDate(isoDate) {
   return dateFormat.format(new Date(isoDate));
 }
 
+export function toIsoDate(date) {
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${month}-${day}`;
+}
+
 export function pluralize(count, forms) {
   return forms[pluralRules.select(count)];
 }
