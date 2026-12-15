@@ -42,10 +42,24 @@ export function checkField(field, rules, context) {
   return message;
 }
 
+const CHOICE_TYPES = new Set(['select-one', 'select-multiple', 'radio', 'checkbox', 'file']);
+
+function isValidatable(field) {
+  return field.willValidate === true && field.type !== 'submit';
+}
+
+function isChoiceField(field) {
+  return CHOICE_TYPES.has(field.type);
+}
+
+function hasShownError(field) {
+  return field.getAttribute('aria-invalid') === 'true';
+}
+
 function getFields(form) {
   const names = new Set();
   return Array.from(form.elements).filter((field) => {
-    if (!field.willValidate || field.type === 'submit' || names.has(field.name)) {
+    if (!isValidatable(field) || names.has(field.name)) {
       return false;
     }
     names.add(field.name);
@@ -61,4 +75,40 @@ export function validateForm(form, rules, context) {
 
 export function clearFormErrors(form) {
   getFields(form).forEach(clearFieldError);
+}
+
+function recheckDependents(field, validation, context) {
+  for (const name of validation.dependents[field.name] ?? []) {
+    const dependent = field.form.elements[name];
+    if (hasShownError(dependent)) {
+      checkField(dependent, validation.rules, context);
+    }
+  }
+}
+
+export function handleInput(field, validation) {
+  if (!isValidatable(field)) {
+    return;
+  }
+  const context = validation.getContext();
+  if (hasShownError(field)) {
+    checkField(field, validation.rules, context);
+  }
+  recheckDependents(field, validation, context);
+}
+
+export function handleFocusOut(field, validation) {
+  if (!isValidatable(field) || isChoiceField(field)) {
+    return;
+  }
+  checkField(field, validation.rules, validation.getContext());
+}
+
+export function handleChange(field, validation) {
+  if (!isValidatable(field) || !isChoiceField(field)) {
+    return;
+  }
+  const context = validation.getContext();
+  checkField(field, validation.rules, context);
+  recheckDependents(field, validation, context);
 }

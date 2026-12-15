@@ -1,11 +1,16 @@
 import { devices } from './data.js';
 import { requireElement } from './dom.js';
 import { toIsoDate } from './format.js';
-import { createItemRules } from './validators.js';
-import { clearFormErrors, validateForm } from './form-validation.js';
+import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
+import {
+  clearFormErrors,
+  handleChange,
+  handleFocusOut,
+  handleInput,
+  validateForm,
+} from './form-validation.js';
 
 const form = requireElement('#item-form');
-const rules = createItemRules({ titleMinLength: form.elements.title.minLength });
 
 function getContext() {
   return {
@@ -17,11 +22,21 @@ function getContext() {
   };
 }
 
+const validation = {
+  rules: createItemRules({ titleMinLength: form.elements.title.minLength }),
+  dependents: ITEM_DEPENDENTS,
+  getContext,
+};
+
 form.noValidate = true;
+
+form.addEventListener('input', (event) => handleInput(event.target, validation));
+form.addEventListener('focusout', (event) => handleFocusOut(event.target, validation));
+form.addEventListener('change', (event) => handleChange(event.target, validation));
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  validateForm(form, rules, getContext());
+  validateForm(form, validation.rules, getContext());
 });
 
 form.addEventListener('reset', () => clearFormErrors(form));

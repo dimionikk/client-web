@@ -43,3 +43,7 @@ export function createItemRules({ titleMinLength }) {
     imageAlt: [validateImageAlt],
   };
 }
+
+export const ITEM_DEPENDENTS = {
+  image: ['imageAlt'],
+};
