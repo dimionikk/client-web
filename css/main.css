@@ -449,6 +449,11 @@
 
   /* --- Каталог і картка пристрою --- */
 
+  .catalog-status {
+    margin-block: 0 var(--space-m);
+    color: var(--color-text-muted);
+  }
+
   .device-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));

@@ -38,26 +38,28 @@
             <h2 id="filters-title">Фільтри</h2>
             <form id="filter-form" class="form filters">
                 <p class="form__item filters__search">
-                    <label class="form__label" for="search">Пошук за назвою</label>
-                    <input class="form__field filters__field" type="search" id="search" name="q">
+                    <label class="form__label" for="search">Пошук за назвою й характеристиками</label>
+                    <input class="form__field filters__field" type="search" id="search" name="query">
                 </p>
 
                 <p class="form__item filters__sort">
                     <label class="form__label" for="sort">Сортувати</label>
                     <select class="form__field filters__field" id="sort" name="sort">
-                        <option value="name">за назвою</option>
-                        <option value="price">за ціною</option>
-                        <option value="year">за роком випуску</option>
+                        <option value="title-asc">за назвою</option>
+                        <option value="price-asc">за ціною: від дешевших</option>
+                        <option value="price-desc">за ціною: від дорожчих</option>
+                        <option value="year-desc">за роком випуску: від новіших</option>
+                        <option value="date-desc">за датою додавання: від нових</option>
                     </select>
                 </p>
 
                 <p class="form__actions filters__actions">
-                    <button class="button" type="submit">Застосувати</button>
+                    <button class="button button--secondary" type="reset">Скинути фільтри</button>
                 </p>
 
                 <fieldset class="chips filters__categories">
                     <legend class="chips__legend">Тип пристрою</legend>
-                    <label class="chip"><input class="chip__input" type="radio" name="category" value="" checked> Усі</label>
+                    <label class="chip"><input class="chip__input" type="radio" name="category" value="all" checked> Усі</label>
                     <label class="chip"><input class="chip__input" type="radio" name="category" value="phone"> Телефон</label>
                     <label class="chip"><input class="chip__input" type="radio" name="category" value="laptop"> Ноутбук</label>
                     <label class="chip"><input class="chip__input" type="radio" name="category" value="headphones"> Навушники</label>
@@ -98,6 +100,7 @@
 
         <section id="catalog" aria-labelledby="catalog-title">
             <h2 id="catalog-title">Пристрої</h2>
+            <p id="catalog-status" class="catalog-status" aria-live="polite"></p>
             <noscript>
                 <p>Каталог формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити пристрої.</p>
             </noscript>

@@ -53,6 +53,10 @@ export function formatFavoritesCount(count) {
   return `У вибраному ${count} ${pluralize(count, deviceForms)}`;
 }
 
+export function formatFoundCount(count) {
+  return `Знайдено ${count} ${pluralize(count, deviceForms)}`;
+}
+
 export function formatCategory(category) {
   return categoryLabels[category] ?? category;
 }

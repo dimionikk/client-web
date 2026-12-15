@@ -7,11 +7,14 @@ import {
   formatStock,
 } from './format.js';
 
-export function createCard(item, template) {
+export function createCard(item, template, view) {
   const fragment = template.content.cloneNode(true);
   const card = requireElement('.device-card', fragment);
 
   card.dataset.id = item.id;
+
+  const favorite = requireElement('.device-card__favorite', card);
+  favorite.setAttribute('aria-pressed', String(view.favorites.has(item.id)));
 
   const link = requireElement('.device-card__link', card);
   link.textContent = item.title;

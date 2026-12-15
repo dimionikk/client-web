@@ -7,13 +7,13 @@ export function createEmptyState() {
   return item;
 }
 
-export function renderCatalog(list, items, template) {
+export function renderCatalog(list, items, template, view) {
   if (items.length === 0) {
     list.replaceChildren(createEmptyState());
     return 0;
   }
 
-  const cards = items.map((item) => createCard(item, template));
+  const cards = items.map((item) => createCard(item, template, view));
   list.replaceChildren(...cards);
   return cards.length;
 }

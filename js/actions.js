@@ -1,9 +1,13 @@
 import { requireElement } from './dom.js';
 import { formatFavoritesCount } from './format.js';
 
-export function toggleFavorite(button) {
-  const pressed = button.getAttribute('aria-pressed') === 'true';
-  button.setAttribute('aria-pressed', String(!pressed));
+export function toggleFavorite(button, favorites, id) {
+  if (favorites.has(id)) {
+    favorites.delete(id);
+  } else {
+    favorites.add(id);
+  }
+  button.setAttribute('aria-pressed', String(favorites.has(id)));
 }
 
 export function toggleDescription(button, card) {
@@ -15,12 +19,11 @@ export function toggleDescription(button, card) {
   description.hidden = expanded;
 }
 
-export function updateFavoritesCounter(list, counter) {
-  const count = list.querySelectorAll('[data-action="favorite"][aria-pressed="true"]').length;
-  counter.textContent = formatFavoritesCount(count);
+export function updateFavoritesCounter(counter, favorites) {
+  counter.textContent = formatFavoritesCount(favorites.size);
 }
 
-export function handleCatalogClick(event, counter) {
+export function handleCatalogClick(event, favorites, counter) {
   const button = event.target.closest('[data-action]');
   if (button === null || !event.currentTarget.contains(button)) {
     return;
@@ -28,8 +31,8 @@ export function handleCatalogClick(event, counter) {
 
   const card = button.closest('.device-card');
   if (button.dataset.action === 'favorite') {
-    toggleFavorite(button);
-    updateFavoritesCounter(event.currentTarget, counter);
+    toggleFavorite(button, favorites, Number(card.dataset.id));
+    updateFavoritesCounter(counter, favorites);
   } else if (button.dataset.action === 'toggle-description') {
     toggleDescription(button, card);
   }
