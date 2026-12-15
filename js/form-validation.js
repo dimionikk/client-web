@@ -116,8 +116,12 @@ export function handleInput(field, validation) {
   recheckDependents(field, validation, context);
 }
 
-export function handleFocusOut(field, validation) {
-  if (!isValidatable(field) || isChoiceField(field)) {
+function isFormAction(element, form) {
+  return element !== null && element.form === form && (element.type === 'submit' || element.type === 'reset');
+}
+
+export function handleFocusOut(field, validation, nextFocus) {
+  if (!isValidatable(field) || isChoiceField(field) || isFormAction(nextFocus, field.form)) {
     return;
   }
   checkField(field, validation.rules, validation.getContext());

@@ -36,7 +36,7 @@ const validation = {
 form.noValidate = true;
 
 form.addEventListener('input', (event) => handleInput(event.target, validation));
-form.addEventListener('focusout', (event) => handleFocusOut(event.target, validation));
+form.addEventListener('focusout', (event) => handleFocusOut(event.target, validation, event.relatedTarget));
 form.addEventListener('change', (event) => handleChange(event.target, validation));
 
 form.addEventListener('submit', (event) => {
