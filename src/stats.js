@@ -1,0 +1,28 @@
+import { requireElement } from './dom.js';
+import { categoryKeys, formatAveragePrice, formatCategory, formatPrice } from './format.js';
+
+const EMPTY_VALUE = '–';
+
+function formatOrDash(value, format) {
+  return value === null ? EMPTY_VALUE : format(value);
+}
+
+function formatCategoryCounts(counts) {
+  const parts = categoryKeys
+    .filter((category) => counts[category] > 0)
+    .map((category) => `${formatCategory(category)}: ${counts[category]}`);
+  return parts.length === 0 ? EMPTY_VALUE : parts.join(', ');
+}
+
+function setStat(list, name, text) {
+  requireElement(`[data-stat="${name}"]`, list).textContent = text;
+}
+
+export function renderStats(list, stats, counts) {
+  setStat(list, 'count', String(stats.count));
+  setStat(list, 'average', formatOrDash(stats.average, formatAveragePrice));
+  setStat(list, 'min', formatOrDash(stats.min, formatPrice));
+  setStat(list, 'max', formatOrDash(stats.max, formatPrice));
+  setStat(list, 'in-stock', String(stats.inStock));
+  setStat(list, 'categories', formatCategoryCounts(counts));
+}

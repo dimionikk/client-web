@@ -4,18 +4,10 @@ import { renderCatalog } from './catalog.js';
 import { handleCatalogClick } from './actions.js';
 import { applyFilters, calculateStats, countByCategory } from './collection.js';
 import { renderStats } from './stats.js';
-import {
-  DEFAULT_STATE,
-  buildFilterSearch,
-  parseFilterState,
-  readFilterState,
-  writeFilterState,
-} from './filters.js';
+import { DEFAULT_STATE, buildFilterSearch, parseFilterState, readFilterState, writeFilterState, } from './filters.js';
 import { debounce } from './debounce.js';
 import { formatFoundCount } from './format.js';
-
 const SEARCH_DELAY_MS = 250;
-
 const form = requireElement('#filter-form');
 const list = requireElement('#device-list');
 const template = requireElement('#device-card-template');
@@ -23,60 +15,50 @@ const favoritesCounter = requireElement('#favorites-counter');
 const statsList = requireElement('#stats-list');
 const status = requireElement('#catalog-status');
 const searchField = requireElement('#search', form);
-
 let state = parseFilterState(window.location.search);
 const favorites = new Set();
-
 function syncUrl() {
-  const url = new URL(window.location.href);
-  url.search = buildFilterSearch(state);
-  history.replaceState(null, '', url);
+    const url = new URL(window.location.href);
+    url.search = buildFilterSearch(state);
+    history.replaceState(null, '', url);
 }
-
 function update() {
-  const items = applyFilters(devices, state);
-  renderCatalog(list, items, template, {
-    query: state.query,
-    category: state.category,
-    favorites,
-    total: devices.length,
-  });
-  renderStats(statsList, calculateStats(items), countByCategory(items));
-  status.textContent = formatFoundCount(items.length);
-  syncUrl();
+    const items = applyFilters(devices, state);
+    renderCatalog(list, items, template, {
+        query: state.query,
+        category: state.category,
+        favorites,
+        total: devices.length,
+    });
+    renderStats(statsList, calculateStats(items), countByCategory(items));
+    status.textContent = formatFoundCount(items.length);
+    syncUrl();
 }
-
 function setState(nextState) {
-  state = nextState;
-  update();
+    state = nextState;
+    update();
 }
-
 const applySearchLater = debounce(() => setState(readFilterState(form)), SEARCH_DELAY_MS);
-
 form.addEventListener('input', (event) => {
-  if (event.target.name === 'query') {
-    applySearchLater();
-  }
+    if (event.target.name === 'query') {
+        applySearchLater();
+    }
 });
-
 form.addEventListener('change', (event) => {
-  if (event.target.name !== 'query') {
-    setState(readFilterState(form));
-  }
+    if (event.target.name !== 'query') {
+        setState(readFilterState(form));
+    }
 });
-
 form.addEventListener('submit', (event) => {
-  event.preventDefault();
+    event.preventDefault();
 });
-
 form.addEventListener('reset', () => {
-  setState(DEFAULT_STATE);
-  if (document.activeElement === document.body) {
-    searchField.focus();
-  }
+    setState(DEFAULT_STATE);
+    if (document.activeElement === document.body) {
+        searchField.focus();
+    }
 });
-
 list.addEventListener('click', (event) => handleCatalogClick(event, favorites, favoritesCounter));
-
 writeFilterState(form, state);
 update();
+//# sourceMappingURL=main.js.map
