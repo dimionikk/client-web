@@ -1,3 +1,13 @@
+import type { FilterState } from './types/filter-state.js';
+import type { DeviceType } from './types/gadget.js';
+
+export interface PluralForms {
+  one: string;
+  few: string;
+  many: string;
+  other: string;
+}
+
 const priceFormat = new Intl.NumberFormat('uk-UA', {
   style: 'currency',
   currency: 'UAH',
@@ -19,73 +29,85 @@ const numberFormat = new Intl.NumberFormat('uk-UA', { useGrouping: 'min2' });
 
 const pluralRules = new Intl.PluralRules('uk-UA');
 
-const deviceForms = {
+const deviceForms: PluralForms = {
   one: 'пристрій',
   few: 'пристрої',
   many: 'пристроїв',
   other: 'пристрою',
 };
 
-const charForms = {
+const charForms: PluralForms = {
   one: 'символ',
   few: 'символи',
   many: 'символів',
   other: 'символу',
 };
 
-const categoryLabels = {
-  phone: 'Телефон',
-  laptop: 'Ноутбук',
-  headphones: 'Навушники',
-  tablet: 'Планшет',
-};
-
-export const categoryKeys = Object.keys(categoryLabels);
-
-export function formatPrice(value) {
+export function formatPrice(value: number): string {
   return priceFormat.format(value);
 }
 
-export function formatAveragePrice(value) {
+export function formatAveragePrice(value: number): string {
   return averagePriceFormat.format(value);
 }
 
-export function formatNumber(value) {
+export function formatNumber(value: number): string {
   return numberFormat.format(value);
 }
 
-export function formatDate(isoDate) {
+export function formatDate(isoDate: string): string {
   return dateFormat.format(new Date(isoDate));
 }
 
-export function toIsoDate(date) {
+export function toIsoDate(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-export function pluralize(count, forms) {
-  return forms[pluralRules.select(count)];
+export function pluralize(count: number, forms: PluralForms): string {
+  const rule = pluralRules.select(count);
+  switch (rule) {
+    case 'one':
+    case 'few':
+    case 'many':
+      return forms[rule];
+    default:
+      return forms.other;
+  }
 }
 
-export function formatFavoritesCount(count) {
+export function formatFavoritesCount(count: number): string {
   return `У вибраному ${count} ${pluralize(count, deviceForms)}`;
 }
 
-export function formatCharCount(count) {
+export function formatCharCount(count: number): string {
   return `${count} ${pluralize(count, charForms)}`;
 }
 
-export function formatFoundCount(count) {
+export function formatFoundCount(count: number): string {
   return `Знайдено ${count} ${pluralize(count, deviceForms)}`;
 }
 
-export function formatCategory(category) {
-  return categoryLabels[category] ?? category;
+export function formatCategory(category: DeviceType): string {
+  switch (category) {
+    case 'phone':
+      return 'Телефон';
+    case 'laptop':
+      return 'Ноутбук';
+    case 'headphones':
+      return 'Навушники';
+    case 'tablet':
+      return 'Планшет';
+    default: {
+      const unexpected: never = category;
+      throw new Error(`Невідомий тип пристрою: ${unexpected}`);
+    }
+  }
 }
 
-export function formatNoResults(query, category) {
-  const conditions = [];
+export function formatNoResults(query: string, category: FilterState['category']): string {
+  const conditions: string[] = [];
   if (query.trim() !== '') {
     conditions.push(`за запитом «${query.trim()}»`);
   }
@@ -93,19 +115,19 @@ export function formatNoResults(query, category) {
     conditions.push(`у категорії «${formatCategory(category)}»`);
   }
   const text = [...conditions, 'нічого не знайдено.'].join(' ');
-  return text[0].toLocaleUpperCase('uk-UA') + text.slice(1);
+  return text.charAt(0).toLocaleUpperCase('uk-UA') + text.slice(1);
 }
 
-export function formatStock(inStock) {
+export function formatStock(inStock: boolean): string {
   return inStock ? 'Є в наявності' : 'Немає в наявності';
 }
 
-export function formatPageTitle(name) {
+export function formatPageTitle(name: string): string {
   return `${name} – GadgetHub`;
 }
 
-export function buildDetailsUrl(id, baseUrl) {
+export function buildDetailsUrl(id: number, baseUrl: string): string {
   const url = new URL('details.html', baseUrl);
-  url.searchParams.set('id', id);
+  url.searchParams.set('id', String(id));
   return url.href;
 }

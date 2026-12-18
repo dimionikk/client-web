@@ -26,13 +26,6 @@ const charForms = {
     many: 'символів',
     other: 'символу',
 };
-const categoryLabels = {
-    phone: 'Телефон',
-    laptop: 'Ноутбук',
-    headphones: 'Навушники',
-    tablet: 'Планшет',
-};
-export const categoryKeys = Object.keys(categoryLabels);
 export function formatPrice(value) {
     return priceFormat.format(value);
 }
@@ -51,7 +44,15 @@ export function toIsoDate(date) {
     return `${date.getFullYear()}-${month}-${day}`;
 }
 export function pluralize(count, forms) {
-    return forms[pluralRules.select(count)];
+    const rule = pluralRules.select(count);
+    switch (rule) {
+        case 'one':
+        case 'few':
+        case 'many':
+            return forms[rule];
+        default:
+            return forms.other;
+    }
 }
 export function formatFavoritesCount(count) {
     return `У вибраному ${count} ${pluralize(count, deviceForms)}`;
@@ -63,7 +64,20 @@ export function formatFoundCount(count) {
     return `Знайдено ${count} ${pluralize(count, deviceForms)}`;
 }
 export function formatCategory(category) {
-    return categoryLabels[category] ?? category;
+    switch (category) {
+        case 'phone':
+            return 'Телефон';
+        case 'laptop':
+            return 'Ноутбук';
+        case 'headphones':
+            return 'Навушники';
+        case 'tablet':
+            return 'Планшет';
+        default: {
+            const unexpected = category;
+            throw new Error(`Невідомий тип пристрою: ${unexpected}`);
+        }
+    }
 }
 export function formatNoResults(query, category) {
     const conditions = [];
@@ -74,7 +88,7 @@ export function formatNoResults(query, category) {
         conditions.push(`у категорії «${formatCategory(category)}»`);
     }
     const text = [...conditions, 'нічого не знайдено.'].join(' ');
-    return text[0].toLocaleUpperCase('uk-UA') + text.slice(1);
+    return text.charAt(0).toLocaleUpperCase('uk-UA') + text.slice(1);
 }
 export function formatStock(inStock) {
     return inStock ? 'Є в наявності' : 'Немає в наявності';
@@ -84,7 +98,7 @@ export function formatPageTitle(name) {
 }
 export function buildDetailsUrl(id, baseUrl) {
     const url = new URL('details.html', baseUrl);
-    url.searchParams.set('id', id);
+    url.searchParams.set('id', String(id));
     return url.href;
 }
 //# sourceMappingURL=format.js.map
