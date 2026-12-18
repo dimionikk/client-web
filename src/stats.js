@@ -1,5 +1,6 @@
 import { requireElement } from './dom.js';
-import { categoryKeys, formatAveragePrice, formatCategory, formatPrice } from './format.js';
+import { formatAveragePrice, formatCategory, formatPrice } from './format.js';
+import { DEVICE_TYPES } from './types/gadget.js';
 
 const EMPTY_VALUE = '–';
 
@@ -8,7 +9,7 @@ function formatOrDash(value, format) {
 }
 
 function formatCategoryCounts(counts) {
-  const parts = categoryKeys
+  const parts = DEVICE_TYPES
     .filter((category) => counts[category] > 0)
     .map((category) => `${formatCategory(category)}: ${counts[category]}`);
   return parts.length === 0 ? EMPTY_VALUE : parts.join(', ');

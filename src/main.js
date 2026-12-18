@@ -4,8 +4,8 @@ import { renderCatalog } from './catalog.js';
 import { handleCatalogClick } from './actions.js';
 import { applyFilters, calculateStats, countByCategory } from './collection.js';
 import { renderStats } from './stats.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
 import {
-  DEFAULT_STATE,
   buildFilterSearch,
   parseFilterState,
   readFilterState,

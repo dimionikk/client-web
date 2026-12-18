@@ -1,9 +1,7 @@
-import { SORT_KEYS } from './collection.js';
-import { categoryKeys } from './format.js';
+import { DEFAULT_STATE, SORT_KEYS } from './types/filter-state.js';
+import { DEVICE_TYPES } from './types/gadget.js';
 
-export const DEFAULT_STATE = { query: '', category: 'all', sort: 'title-asc' };
-
-const ALLOWED_CATEGORIES = ['all', ...categoryKeys];
+const ALLOWED_CATEGORIES = ['all', ...DEVICE_TYPES];
 
 export function readFilterState(form) {
   const data = new FormData(form);
