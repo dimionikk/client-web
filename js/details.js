@@ -8,9 +8,6 @@ export function parseDeviceId(search) {
     }
     return Number(value);
 }
-export function findDevice(items, id) {
-    return items.find((item) => item.id === id) ?? null;
-}
 export function findRelatedTitles(items, device) {
     return items
         .filter((item) => item.category === device.category && item.id !== device.id)

@@ -4,17 +4,19 @@ import { toIsoDate } from './format.js';
 import { fillForm, formDataToItem } from './form-data.js';
 import { handlePreviewClick, renderPreview } from './preview.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
-import { NOT_FOUND_TITLE, findDevice, parseDeviceId, renderNotFound, updatePageMeta, } from './details.js';
+import { lookupItem } from './collection.js';
+import { NOT_FOUND_TITLE, parseDeviceId, renderNotFound, updatePageMeta, } from './details.js';
 import { clearFormErrors, handleChange, handleFocusOut, handleInput, renderErrorSummary, validateForm, } from './form-validation.js';
 const container = requireElement('#edit');
 const notFoundTemplate = requireElement('#not-found-template');
 const breadcrumb = requireElement('#breadcrumb-current');
-const device = findDevice(devices, parseDeviceId(window.location.search));
-if (device === null) {
+const result = lookupItem(devices, parseDeviceId(window.location.search));
+if (result.status === 'not-found') {
     renderNotFound(container, notFoundTemplate);
     updatePageMeta(NOT_FOUND_TITLE, breadcrumb);
 }
 else {
+    const device = result.item;
     const pageTitle = `Редагування: ${device.title}`;
     requireElement('#edit-title').textContent = pageTitle;
     updatePageMeta(pageTitle, breadcrumb);

@@ -1,5 +1,5 @@
 export function debounce(callback, delayMs) {
-    let timerId = null;
+    let timerId;
     return (...args) => {
         clearTimeout(timerId);
         timerId = setTimeout(() => callback(...args), delayMs);

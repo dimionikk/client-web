@@ -34,9 +34,8 @@ const COMPARATORS = {
     'year-desc': compareByYearDesc,
     'date-desc': compareByDateDesc,
 };
-export const SORT_KEYS = Object.keys(COMPARATORS);
 export function getComparator(sortKey) {
-    return COMPARATORS[sortKey] ?? compareByTitle;
+    return COMPARATORS[sortKey];
 }
 export function applyFilters(items, state) {
     return filterByCategory(filterByQuery(items, state.query), state.category)
@@ -59,10 +58,30 @@ export function calculateStats(items) {
         inStock: acc.inStock,
     };
 }
+function createEmptyCounts() {
+    return { phone: 0, laptop: 0, headphones: 0, tablet: 0 };
+}
 export function countByCategory(items) {
     return items.reduce((counts, item) => ({
         ...counts,
-        [item.category]: (counts[item.category] ?? 0) + 1,
-    }), {});
+        [item.category]: counts[item.category] + 1,
+    }), createEmptyCounts());
+}
+export function findById(items, id) {
+    return items.find((item) => item.id === id);
+}
+export function lookupItem(items, id) {
+    const item = id === null ? undefined : findById(items, id);
+    return item === undefined
+        ? { status: 'not-found', id }
+        : { status: 'found', item };
+}
+export function getSuggestions(items, query, limit) {
+    if (normalize(query) === '') {
+        return [];
+    }
+    return filterByQuery(items, query)
+        .slice(0, limit)
+        .map(({ id, title, price }) => ({ id, title, price }));
 }
 //# sourceMappingURL=collection.js.map
