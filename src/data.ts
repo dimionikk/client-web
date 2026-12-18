@@ -1,4 +1,6 @@
-export const devices = [
+import type { Gadget } from './types/gadget.js';
+
+export const devices: readonly Gadget[] = [
   {
     id: 1,
     title: 'Sony WH-1000XM5',
