@@ -60,6 +60,6 @@ else {
         renderErrorSummary(summary, []);
         preview.hidden = true;
     });
-    preview.addEventListener('click', handlePreviewClick);
+    preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
 }
 //# sourceMappingURL=admin-edit-page.js.map

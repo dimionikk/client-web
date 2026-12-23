@@ -81,6 +81,14 @@ export function formatFavoritesCount(count: number): string {
   return `У вибраному ${count} ${pluralize(count, deviceForms)}`;
 }
 
+export function formatCompareCount(count: number, limit: number): string {
+  return count === 0 ? '' : `До порівняння вибрано ${count} з ${limit}`;
+}
+
+export function formatCompareLimit(limit: number): string {
+  return `Можна порівняти не більше ${limit} пристроїв. Спершу приберіть один із вибраних.`;
+}
+
 export function formatCharCount(count: number): string {
   return `${count} ${pluralize(count, charForms)}`;
 }

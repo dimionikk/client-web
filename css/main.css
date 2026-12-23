@@ -464,6 +464,22 @@
     color: var(--color-text-muted);
   }
 
+  .compare-status {
+    position: sticky;
+    inset-block-end: var(--space-m);
+    inline-size: fit-content;
+    margin: 0 auto;
+  }
+
+  .compare-status:not(:empty) {
+    margin-block-start: var(--space-l);
+    padding: var(--space-s) var(--space-m);
+    border: var(--border-width) solid var(--color-accent);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
   .device-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
@@ -592,16 +608,20 @@
     color: var(--color-text-muted);
   }
 
-  .device-card__favorite {
-    align-self: start;
+  .device-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
   }
 
-  .device-card__favorite[aria-pressed="true"] {
+  .device-card__favorite[aria-pressed="true"],
+  .device-card__compare[aria-pressed="true"] {
     background-color: var(--color-accent);
     color: var(--color-on-accent);
   }
 
-  .device-card__favorite[aria-pressed="true"]:hover {
+  .device-card__favorite[aria-pressed="true"]:hover,
+  .device-card__compare[aria-pressed="true"]:hover {
     border-color: var(--color-accent-hover);
     background-color: var(--color-accent-hover);
     color: var(--color-on-accent);

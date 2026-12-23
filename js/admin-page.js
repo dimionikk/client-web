@@ -39,7 +39,7 @@ form.addEventListener('submit', (event) => {
     renderPreview(preview, item, form.elements.image.files[0] ?? null);
     preview.focus();
 });
-preview.addEventListener('click', handlePreviewClick);
+preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
 form.addEventListener('reset', () => {
     clearFormErrors(form);
     renderErrorSummary(summary, []);

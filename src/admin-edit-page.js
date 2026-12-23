@@ -82,5 +82,5 @@ if (result.status === 'not-found') {
     preview.hidden = true;
   });
 
-  preview.addEventListener('click', handlePreviewClick);
+  preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
 }

@@ -105,6 +105,7 @@
                 <p>Каталог формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити пристрої.</p>
             </noscript>
             <ul id="device-list" class="device-list"></ul>
+            <p id="compare-status" class="compare-status" aria-live="polite"></p>
             <template id="device-card-template">
                 <li class="device-list__item">
                     <article class="device-card">
@@ -128,8 +129,12 @@
                                 <span class="badge device-card__stock"></span>
                             </p>
                             <p class="price device-card__price"><data value=""></data></p>
-                            <button class="button button--secondary device-card__favorite" type="button"
-                                data-action="favorite" aria-pressed="false">У вибране</button>
+                            <div class="device-card__actions">
+                                <button class="button button--secondary device-card__favorite" type="button"
+                                    data-action="favorite" aria-pressed="false">У вибране</button>
+                                <button class="button button--secondary device-card__compare" type="button"
+                                    data-action="compare" aria-pressed="false">Порівняти</button>
+                            </div>
                         </div>
                     </article>
                 </li>

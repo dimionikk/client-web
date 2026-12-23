@@ -53,7 +53,7 @@ form.addEventListener('submit', (event) => {
   preview.focus();
 });
 
-preview.addEventListener('click', handlePreviewClick);
+preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
 
 form.addEventListener('reset', () => {
   clearFormErrors(form);
