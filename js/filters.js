@@ -1,29 +1,25 @@
-import { DEFAULT_STATE, SORT_KEYS } from './types/filter-state.js';
-import { DEVICE_TYPES } from './types/gadget.js';
-const ALLOWED_CATEGORIES = ['all', ...DEVICE_TYPES];
-export function readFilterState(form) {
-    const data = new FormData(form);
+import { requireElement } from './dom.js';
+import { readText } from './form-values.js';
+import { isCategoryFilter, isSortKey } from './guards.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
+function toFilterState(query, category, sort) {
     return {
-        query: String(data.get('query') ?? DEFAULT_STATE.query),
-        category: String(data.get('category') ?? DEFAULT_STATE.category),
-        sort: String(data.get('sort') ?? DEFAULT_STATE.sort),
+        query,
+        category: isCategoryFilter(category) ? category : DEFAULT_STATE.category,
+        sort: isSortKey(sort) ? sort : DEFAULT_STATE.sort,
     };
 }
-export function writeFilterState(form, state) {
-    form.elements.query.value = state.query;
-    form.elements.category.value = state.category;
-    form.elements.sort.value = state.sort;
-}
-function pickAllowed(value, allowed, fallback) {
-    return allowed.includes(value) ? value : fallback;
+export function readFilterState(data) {
+    return toFilterState(readText(data, 'query'), readText(data, 'category'), readText(data, 'sort'));
 }
 export function parseFilterState(search) {
     const params = new URLSearchParams(search);
-    return {
-        query: params.get('query') ?? DEFAULT_STATE.query,
-        category: pickAllowed(params.get('category'), ALLOWED_CATEGORIES, DEFAULT_STATE.category),
-        sort: pickAllowed(params.get('sort'), SORT_KEYS, DEFAULT_STATE.sort),
-    };
+    return toFilterState(params.get('query') ?? '', params.get('category') ?? '', params.get('sort') ?? '');
+}
+export function writeFilterState(form, state) {
+    requireElement('[name="query"]', HTMLInputElement, form).value = state.query;
+    requireElement(`[name="category"][value="${state.category}"]`, HTMLInputElement, form).checked = true;
+    requireElement('[name="sort"]', HTMLSelectElement, form).value = state.sort;
 }
 export function buildFilterSearch(state) {
     const params = new URLSearchParams();

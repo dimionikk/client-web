@@ -2,9 +2,11 @@ import { devices } from './data.js';
 import { requireElement } from './dom.js';
 import { renderCatalog } from './catalog.js';
 import { handleCatalogClick } from './actions.js';
+import type { CardActionContext } from './actions.js';
 import { applyFilters, calculateStats, countByCategory } from './collection.js';
 import { renderStats } from './stats.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
+import type { FilterState } from './types/filter-state.js';
 import {
   buildFilterSearch,
   parseFilterState,
@@ -25,21 +27,21 @@ const statsList = requireElement('#stats-list', HTMLDListElement);
 const status = requireElement('#catalog-status', HTMLParagraphElement);
 const searchField = requireElement('#search', HTMLInputElement, form);
 
-let state = parseFilterState(window.location.search);
-const cardActions = {
+let state: FilterState = parseFilterState(window.location.search);
+const cardActions: CardActionContext = {
   favorites: new Set(),
   compared: new Set(),
   favoritesCounter,
   compareStatus,
 };
 
-function syncUrl() {
+function syncUrl(): void {
   const url = new URL(window.location.href);
   url.search = buildFilterSearch(state);
   history.replaceState(null, '', url);
 }
 
-function update() {
+function update(): void {
   const items = applyFilters(devices, state);
   renderCatalog(list, items, template, {
     query: state.query,
@@ -53,22 +55,26 @@ function update() {
   syncUrl();
 }
 
-function setState(nextState) {
+function setState(nextState: FilterState): void {
   state = nextState;
   update();
 }
 
-const applySearchLater = debounce(() => setState(readFilterState(form)), SEARCH_DELAY_MS);
+function applyForm(): void {
+  setState(readFilterState(new FormData(form)));
+}
+
+const applyFormLater = debounce(applyForm, SEARCH_DELAY_MS);
 
 form.addEventListener('input', (event) => {
-  if (event.target.name === 'query') {
-    applySearchLater();
+  if (event.target === searchField) {
+    applyFormLater();
   }
 });
 
 form.addEventListener('change', (event) => {
-  if (event.target.name !== 'query') {
-    setState(readFilterState(form));
+  if (event.target !== searchField) {
+    applyForm();
   }
 });
 

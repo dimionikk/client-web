@@ -46,15 +46,18 @@ function setState(nextState) {
     state = nextState;
     update();
 }
-const applySearchLater = debounce(() => setState(readFilterState(form)), SEARCH_DELAY_MS);
+function applyForm() {
+    setState(readFilterState(new FormData(form)));
+}
+const applyFormLater = debounce(applyForm, SEARCH_DELAY_MS);
 form.addEventListener('input', (event) => {
-    if (event.target.name === 'query') {
-        applySearchLater();
+    if (event.target === searchField) {
+        applyFormLater();
     }
 });
 form.addEventListener('change', (event) => {
-    if (event.target.name !== 'query') {
-        setState(readFilterState(form));
+    if (event.target !== searchField) {
+        applyForm();
     }
 });
 form.addEventListener('submit', (event) => {
