@@ -1,11 +1,11 @@
 import { normalize } from './collection.js';
 import { formatCharCount } from './format.js';
 import type { NewGadget } from './types/gadget.js';
-import type { ValidationContext, Validator } from './types/validation.js';
+import type { DependentMap, RuleMap, ValidationContext, Validator } from './types/validation.js';
 
-export type ItemRules = Partial<Record<keyof NewGadget, readonly Validator[]>>;
+type ItemRules = Partial<Record<keyof NewGadget, readonly Validator[]>>;
 
-export type ItemDependents = Partial<Record<keyof NewGadget, readonly (keyof NewGadget)[]>>;
+type ItemDependents = Partial<Record<keyof NewGadget, readonly (keyof NewGadget)[]>>;
 
 export interface ItemRuleOptions {
   titleMinLength: number;
@@ -13,10 +13,6 @@ export interface ItemRuleOptions {
 
 export interface FeedbackRuleOptions {
   commentMinLength: number;
-}
-
-export interface FeedbackRules {
-  comment: readonly Validator[];
 }
 
 export function minLengthAfterTrim(min: number): Validator {
@@ -53,21 +49,22 @@ export function validateImageAlt(value: string, context: ValidationContext): str
     : '';
 }
 
-export function createItemRules({ titleMinLength }: ItemRuleOptions): ItemRules {
-  return {
+export function createItemRules({ titleMinLength }: ItemRuleOptions): RuleMap {
+  const rules = {
     title: [minLengthAfterTrim(titleMinLength), validateTitleUnique],
     releaseYear: [validateYearNotInFuture],
     addedAt: [validateNotInFuture],
     imageAlt: [validateImageAlt],
   } satisfies ItemRules;
+  return new Map(Object.entries(rules));
 }
 
-export function createFeedbackRules({ commentMinLength }: FeedbackRuleOptions): FeedbackRules {
-  return {
-    comment: [minLengthAfterTrim(commentMinLength)],
-  };
+export function createFeedbackRules({ commentMinLength }: FeedbackRuleOptions): RuleMap {
+  return new Map([['comment', [minLengthAfterTrim(commentMinLength)]]]);
 }
 
-export const ITEM_DEPENDENTS = {
+const itemDependents = {
   image: ['imageAlt'],
 } satisfies ItemDependents;
+
+export const ITEM_DEPENDENTS: DependentMap = new Map(Object.entries(itemDependents));

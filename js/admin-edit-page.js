@@ -6,7 +6,7 @@ import { handlePreviewClick, renderPreview } from './preview.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
 import { lookupItem } from './collection.js';
 import { NOT_FOUND_TITLE, readItemId, renderNotFound, updatePageMeta, } from './details.js';
-import { clearFormErrors, handleChange, handleFocusOut, handleInput, renderErrorSummary, validateForm, } from './form-validation.js';
+import { clearFormErrors, handleChange, handleFocusOut, handleInput, renderErrorSummary, showUnknownValue, validateForm, } from './form-validation.js';
 const container = requireElement('#edit', HTMLDivElement);
 const notFoundTemplate = requireElement('#not-found-template', HTMLTemplateElement);
 const breadcrumb = requireElement('#breadcrumb-current', HTMLLIElement);
@@ -35,6 +35,11 @@ else {
         dependents: ITEM_DEPENDENTS,
         getContext,
     };
+    const showErrors = (errors) => {
+        renderErrorSummary(summary, errors);
+        preview.hidden = true;
+        summary.focus();
+    };
     form.noValidate = true;
     fillForm(form, device);
     form.addEventListener('input', (event) => handleInput(event.target, validation));
@@ -43,14 +48,17 @@ else {
     form.addEventListener('submit', (event) => {
         event.preventDefault();
         const errors = validateForm(form, validation.rules, getContext());
-        renderErrorSummary(summary, errors);
         if (errors.length > 0) {
-            preview.hidden = true;
-            summary.focus();
+            showErrors(errors);
             return;
         }
-        const item = formDataToItem(new FormData(form), device);
-        renderPreview(preview, item, form.elements.image.files[0] ?? null);
+        const parsed = formDataToItem(new FormData(form), device);
+        if (!parsed.ok) {
+            showErrors(showUnknownValue(form, parsed.field));
+            return;
+        }
+        renderErrorSummary(summary, []);
+        renderPreview(preview, { id: device.id, ...parsed.item }, form.elements.image.files[0] ?? null);
         preview.focus();
     });
     form.addEventListener('reset', (event) => {

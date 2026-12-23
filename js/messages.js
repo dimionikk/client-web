@@ -1,4 +1,16 @@
 import { formatCharCount, formatDate, formatNumber } from './format.js';
+const PROBLEMS = [
+    'valueMissing',
+    'badInput',
+    'typeMismatch',
+    'patternMismatch',
+    'tooShort',
+    'tooLong',
+    'rangeUnderflow',
+    'rangeOverflow',
+    'stepMismatch',
+];
+const DEFAULT_MESSAGE = 'Введіть коректне значення';
 const MISSING_MESSAGES = {
     'select-one': 'Оберіть варіант зі списку',
     radio: 'Оберіть один із варіантів',
@@ -14,45 +26,65 @@ const RANGE_NOUNS = {
     date: 'дату',
     time: 'час',
 };
-function formatBound(field, value) {
-    if (field.type === 'date') {
-        return formatDate(value);
+function formatBound(type, value) {
+    if (value === '') {
+        return '';
     }
-    if (field.type === 'number') {
-        return formatNumber(Number(value));
+    switch (type) {
+        case 'date':
+            return formatDate(value);
+        case 'number':
+            return formatNumber(Number(value));
+        default:
+            return value;
     }
-    return value;
 }
 function describeRange(field) {
+    if (!(field instanceof HTMLInputElement)) {
+        return DEFAULT_MESSAGE;
+    }
     const noun = RANGE_NOUNS[field.type] ?? 'значення';
-    const min = field.min === '' ? '' : formatBound(field, field.min);
-    const max = field.max === '' ? '' : formatBound(field, field.max);
+    const min = formatBound(field.type, field.min);
+    const max = formatBound(field.type, field.max);
     if (min !== '' && max !== '') {
         return `Вкажіть ${noun} від ${min} до ${max}`;
     }
     return min !== '' ? `Вкажіть ${noun} не менше ${min}` : `Вкажіть ${noun} не більше ${max}`;
 }
 function describeStep(field) {
+    if (!(field instanceof HTMLInputElement)) {
+        return DEFAULT_MESSAGE;
+    }
     const [, fraction = ''] = field.step.split('.');
     return fraction === ''
         ? 'Введіть ціле число'
         : `Введіть число, що має не більше ${fraction.length} знаків після коми`;
 }
+function describeTooShort(field) {
+    return field instanceof HTMLSelectElement
+        ? DEFAULT_MESSAGE
+        : `Введіть щонайменше ${formatCharCount(field.minLength)}`;
+}
+function describeTooLong(field) {
+    return field instanceof HTMLSelectElement
+        ? DEFAULT_MESSAGE
+        : `Введіть не більше ${formatCharCount(field.maxLength)}`;
+}
 const MESSAGES = {
     valueMissing: (field) => field.dataset.missingMessage ?? MISSING_MESSAGES[field.type] ?? 'Заповніть це поле',
-    badInput: (field) => BAD_INPUT_MESSAGES[field.type] ?? 'Введіть коректне значення',
+    badInput: (field) => BAD_INPUT_MESSAGES[field.type] ?? DEFAULT_MESSAGE,
     typeMismatch: (field) => field.type === 'email'
         ? 'Введіть адресу у форматі name@example.com'
         : 'Введіть значення у правильному форматі',
     patternMismatch: (field) => field.dataset.patternMessage ?? 'Введіть значення у потрібному форматі',
-    tooShort: (field) => `Введіть щонайменше ${formatCharCount(field.minLength)}`,
-    tooLong: (field) => `Введіть не більше ${formatCharCount(field.maxLength)}`,
+    tooShort: describeTooShort,
+    tooLong: describeTooLong,
     rangeUnderflow: describeRange,
     rangeOverflow: describeRange,
     stepMismatch: describeStep,
 };
 export function getNativeMessage(field) {
-    const failed = Object.keys(MESSAGES).find((key) => field.validity[key]);
-    return failed === undefined ? '' : MESSAGES[failed](field);
+    const problem = PROBLEMS.find((name) => field.validity[name]);
+    return problem === undefined ? '' : MESSAGES[problem](field);
 }
 //# sourceMappingURL=messages.js.map

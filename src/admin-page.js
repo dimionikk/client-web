@@ -10,6 +10,7 @@ import {
   handleFocusOut,
   handleInput,
   renderErrorSummary,
+  showUnknownValue,
   validateForm,
 } from './form-validation.js';
 
@@ -33,6 +34,12 @@ const validation = {
   getContext,
 };
 
+function showErrors(errors) {
+  renderErrorSummary(summary, errors);
+  preview.hidden = true;
+  summary.focus();
+}
+
 form.noValidate = true;
 
 form.addEventListener('input', (event) => handleInput(event.target, validation));
@@ -42,14 +49,17 @@ form.addEventListener('change', (event) => handleChange(event.target, validation
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   const errors = validateForm(form, validation.rules, getContext());
-  renderErrorSummary(summary, errors);
   if (errors.length > 0) {
-    preview.hidden = true;
-    summary.focus();
+    showErrors(errors);
     return;
   }
-  const item = formDataToItem(new FormData(form));
-  renderPreview(preview, item, form.elements.image.files[0] ?? null);
+  const result = formDataToItem(new FormData(form));
+  if (!result.ok) {
+    showErrors(showUnknownValue(form, result.field));
+    return;
+  }
+  renderErrorSummary(summary, []);
+  renderPreview(preview, { id: null, ...result.item }, form.elements.image.files[0] ?? null);
   preview.focus();
 });
 

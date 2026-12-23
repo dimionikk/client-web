@@ -9,3 +9,7 @@ export interface ValidationContext {
 }
 
 export type Validator = (value: string, context: ValidationContext) => string;
+
+export type RuleMap = ReadonlyMap<string, readonly Validator[]>;
+
+export type DependentMap = ReadonlyMap<string, readonly string[]>;

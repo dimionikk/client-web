@@ -17,6 +17,7 @@ import {
   handleFocusOut,
   handleInput,
   renderErrorSummary,
+  showUnknownValue,
   validateForm,
 } from './form-validation.js';
 
@@ -53,6 +54,12 @@ if (result.status === 'not-found') {
     getContext,
   };
 
+  const showErrors = (errors) => {
+    renderErrorSummary(summary, errors);
+    preview.hidden = true;
+    summary.focus();
+  };
+
   form.noValidate = true;
   fillForm(form, device);
 
@@ -63,14 +70,17 @@ if (result.status === 'not-found') {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const errors = validateForm(form, validation.rules, getContext());
-    renderErrorSummary(summary, errors);
     if (errors.length > 0) {
-      preview.hidden = true;
-      summary.focus();
+      showErrors(errors);
       return;
     }
-    const item = formDataToItem(new FormData(form), device);
-    renderPreview(preview, item, form.elements.image.files[0] ?? null);
+    const parsed = formDataToItem(new FormData(form), device);
+    if (!parsed.ok) {
+      showErrors(showUnknownValue(form, parsed.field));
+      return;
+    }
+    renderErrorSummary(summary, []);
+    renderPreview(preview, { id: device.id, ...parsed.item }, form.elements.image.files[0] ?? null);
     preview.focus();
   });
 

@@ -1,62 +1,77 @@
+import { requireElement } from './dom.js';
+import { isFormField } from './form-fields.js';
+import { parseOptionalNumber, readText } from './form-values.js';
+import { isDeviceType } from './guards.js';
 const IMAGE_FOLDER = 'images/';
-export function cleanText(value) {
-    return String(value ?? '').trim().replace(/\s+/g, ' ');
+export function cleanText(text) {
+    return text.trim().replace(/\s+/g, ' ');
 }
-export function toOptionalText(value) {
-    const text = cleanText(value);
-    return text === '' ? null : text;
+export function toOptionalText(text) {
+    const cleaned = cleanText(text);
+    return cleaned === '' ? null : cleaned;
 }
-export function toNumberOrNull(value) {
-    const text = String(value ?? '').trim();
-    return text === '' ? null : Number(text);
-}
-export function toLines(value) {
-    return String(value ?? '')
+export function toLines(text) {
+    return text
         .split(/\r?\n/)
         .map(cleanText)
         .filter((line) => line !== '');
 }
-function toImagePath(file, fallback) {
-    return file instanceof File && file.size > 0 ? `${IMAGE_FOLDER}${file.name}` : fallback;
+function toImagePath(value, fallback) {
+    return value instanceof File && value.size > 0 ? `${IMAGE_FOLDER}${value.name}` : fallback;
 }
-export function formDataToItem(formData, existing = null) {
+export function formDataToItem(data, existing = null) {
+    const category = readText(data, 'category');
+    if (!isDeviceType(category)) {
+        return { ok: false, field: 'category' };
+    }
+    const price = parseOptionalNumber(readText(data, 'price'));
+    if (price === null) {
+        return { ok: false, field: 'price' };
+    }
+    const releaseYear = parseOptionalNumber(readText(data, 'releaseYear'));
+    if (releaseYear === null) {
+        return { ok: false, field: 'releaseYear' };
+    }
     return {
-        id: formData.has('id') ? toNumberOrNull(formData.get('id')) : null,
-        title: cleanText(formData.get('title')),
-        model: cleanText(formData.get('model')),
-        category: String(formData.get('category') ?? ''),
-        price: toNumberOrNull(formData.get('price')),
-        releaseYear: toNumberOrNull(formData.get('releaseYear')),
-        addedAt: String(formData.get('addedAt') ?? ''),
-        image: toImagePath(formData.get('image'), existing?.image ?? null),
-        imageAlt: toOptionalText(formData.get('imageAlt')),
-        specs: toLines(formData.get('specs')),
-        description: toOptionalText(formData.get('description')),
-        inStock: formData.has('inStock'),
-        variants: existing?.variants ?? [],
+        ok: true,
+        item: {
+            title: cleanText(readText(data, 'title')),
+            model: cleanText(readText(data, 'model')),
+            category,
+            price,
+            releaseYear,
+            addedAt: readText(data, 'addedAt'),
+            image: toImagePath(data.get('image'), existing?.image ?? null),
+            imageAlt: toOptionalText(readText(data, 'imageAlt')),
+            specs: toLines(readText(data, 'specs')),
+            description: toOptionalText(readText(data, 'description')),
+            inStock: data.has('inStock'),
+            variants: existing?.variants ?? [],
+        },
     };
 }
-function toFieldValue(value) {
-    if (Array.isArray(value)) {
-        return value.join('\n');
-    }
-    return value === null || value === undefined ? '' : String(value);
+function toFieldValues(item) {
+    return new Map([
+        ['id', String(item.id)],
+        ['title', item.title],
+        ['model', item.model],
+        ['category', item.category],
+        ['price', String(item.price)],
+        ['releaseYear', String(item.releaseYear)],
+        ['addedAt', item.addedAt],
+        ['image', ''],
+        ['imageAlt', item.imageAlt ?? ''],
+        ['specs', item.specs.join('\n')],
+        ['description', item.description ?? ''],
+    ]);
 }
 export function fillForm(form, item) {
-    for (const [name, value] of Object.entries(item)) {
+    for (const [name, value] of toFieldValues(item)) {
         const field = form.elements.namedItem(name);
-        if (field === null) {
-            continue;
-        }
-        if (field.type === 'file') {
-            field.value = '';
-        }
-        else if (field.type === 'checkbox') {
-            field.checked = Boolean(value);
-        }
-        else {
-            field.value = toFieldValue(value);
+        if (field instanceof RadioNodeList || isFormField(field)) {
+            field.value = value;
         }
     }
+    requireElement('[name="inStock"]', HTMLInputElement, form).checked = item.inStock;
 }
 //# sourceMappingURL=form-data.js.map

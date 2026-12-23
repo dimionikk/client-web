@@ -28,19 +28,19 @@ export function validateImageAlt(value, context) {
         : '';
 }
 export function createItemRules({ titleMinLength }) {
-    return {
+    const rules = {
         title: [minLengthAfterTrim(titleMinLength), validateTitleUnique],
         releaseYear: [validateYearNotInFuture],
         addedAt: [validateNotInFuture],
         imageAlt: [validateImageAlt],
     };
+    return new Map(Object.entries(rules));
 }
 export function createFeedbackRules({ commentMinLength }) {
-    return {
-        comment: [minLengthAfterTrim(commentMinLength)],
-    };
+    return new Map([['comment', [minLengthAfterTrim(commentMinLength)]]]);
 }
-export const ITEM_DEPENDENTS = {
+const itemDependents = {
     image: ['imageAlt'],
 };
+export const ITEM_DEPENDENTS = new Map(Object.entries(itemDependents));
 //# sourceMappingURL=validators.js.map
