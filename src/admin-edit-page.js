@@ -20,9 +20,9 @@ import {
   validateForm,
 } from './form-validation.js';
 
-const container = requireElement('#edit');
-const notFoundTemplate = requireElement('#not-found-template');
-const breadcrumb = requireElement('#breadcrumb-current');
+const container = requireElement('#edit', HTMLDivElement);
+const notFoundTemplate = requireElement('#not-found-template', HTMLTemplateElement);
+const breadcrumb = requireElement('#breadcrumb-current', HTMLLIElement);
 
 const result = lookupItem(devices, parseDeviceId(window.location.search));
 
@@ -32,12 +32,12 @@ if (result.status === 'not-found') {
 } else {
   const device = result.item;
   const pageTitle = `Редагування: ${device.title}`;
-  requireElement('#edit-title').textContent = pageTitle;
+  requireElement('#edit-title', HTMLHeadingElement).textContent = pageTitle;
   updatePageMeta(pageTitle, breadcrumb);
 
-  const form = requireElement('#item-form');
-  const summary = requireElement('#item-form-summary');
-  const preview = requireElement('#item-preview');
+  const form = requireElement('#item-form', HTMLFormElement);
+  const summary = requireElement('#item-form-summary', HTMLElement);
+  const preview = requireElement('#item-preview', HTMLElement);
 
   const getContext = () => ({
     items: devices,

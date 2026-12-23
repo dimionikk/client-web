@@ -31,35 +31,35 @@ function createVariantRow(variant) {
 }
 export function renderDetails(container, device, template, relatedTitles) {
     const fragment = template.content.cloneNode(true);
-    requireElement('.details__title', fragment).textContent = device.title;
-    const image = requireElement('.details__image', fragment);
+    requireElement('.details__title', HTMLHeadingElement, fragment).textContent = device.title;
+    const image = requireElement('.details__image', HTMLImageElement, fragment);
     image.src = device.image;
     image.alt = device.imageAlt;
-    requireElement('.details__category', fragment).textContent = formatCategory(device.category);
-    requireElement('.details__model', fragment).textContent = device.model;
-    const price = requireElement('.details__price', fragment);
+    requireElement('.details__category', HTMLSpanElement, fragment).textContent = formatCategory(device.category);
+    requireElement('.details__model', HTMLElement, fragment).textContent = device.model;
+    const price = requireElement('.details__price', HTMLDataElement, fragment);
     price.value = device.price;
     price.textContent = formatPrice(device.price);
-    const year = requireElement('.details__year', fragment);
+    const year = requireElement('.details__year', HTMLTimeElement, fragment);
     year.dateTime = String(device.releaseYear);
     year.textContent = device.releaseYear;
-    const added = requireElement('.details__added', fragment);
+    const added = requireElement('.details__added', HTMLTimeElement, fragment);
     added.dateTime = device.addedAt;
     added.textContent = formatDate(device.addedAt);
-    const specs = requireElement('.details__specs', fragment);
+    const specs = requireElement('.details__specs', HTMLUListElement, fragment);
     for (const spec of device.specs) {
         const item = document.createElement('li');
         item.textContent = spec;
         specs.append(item);
     }
-    const stock = requireElement('.details__stock', fragment);
+    const stock = requireElement('.details__stock', HTMLSpanElement, fragment);
     stock.dataset.inStock = device.inStock;
     stock.textContent = formatStock(device.inStock);
-    requireElement('.details__description', fragment).textContent = device.description;
-    requireElement('.details__caption', fragment).textContent = `Порівняння модифікацій ${device.title}`;
-    requireElement('.details__variants', fragment).append(...device.variants.map(createVariantRow));
-    requireElement('.details__review-name', fragment).textContent = device.title;
-    const compareList = requireElement('.details__compare-list', fragment);
+    requireElement('.details__description', HTMLParagraphElement, fragment).textContent = device.description;
+    requireElement('.details__caption', HTMLTableCaptionElement, fragment).textContent = `Порівняння модифікацій ${device.title}`;
+    requireElement('.details__variants', HTMLTableSectionElement, fragment).append(...device.variants.map(createVariantRow));
+    requireElement('.details__review-name', HTMLSpanElement, fragment).textContent = device.title;
+    const compareList = requireElement('.details__compare-list', HTMLDataListElement, fragment);
     for (const title of relatedTitles) {
         const option = document.createElement('option');
         option.value = title;
@@ -69,7 +69,7 @@ export function renderDetails(container, device, template, relatedTitles) {
 }
 export function renderNotFound(container, template) {
     const fragment = template.content.cloneNode(true);
-    requireElement('.not-found__title', fragment).textContent = NOT_FOUND_TITLE;
+    requireElement('.not-found__title', HTMLHeadingElement, fragment).textContent = NOT_FOUND_TITLE;
     container.replaceChildren(fragment);
 }
 export function updatePageMeta(title, breadcrumb) {

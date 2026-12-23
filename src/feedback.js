@@ -14,8 +14,8 @@ const SUCCESS_MESSAGE = 'Дякуємо! Відгук надіслано, він
 const form = document.querySelector('#review-form');
 
 if (form !== null) {
-  const summary = requireElement('#review-form-summary');
-  const status = requireElement('#review-status');
+  const summary = requireElement('#review-form-summary', HTMLElement);
+  const status = requireElement('#review-status', HTMLParagraphElement);
 
   const validation = {
     rules: createFeedbackRules({ commentMinLength: form.elements.comment.minLength }),

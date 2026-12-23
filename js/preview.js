@@ -15,10 +15,10 @@ function getCardImage(item, imageFile) {
     return imageUrl;
 }
 export function renderPreview(preview, item, imageFile) {
-    const template = requireElement('#device-card-template', preview);
+    const template = requireElement('#device-card-template', HTMLTemplateElement, preview);
     const cardItem = { ...item, image: getCardImage(item, imageFile) };
-    requireElement('.preview__card', preview).replaceChildren(createCard(cardItem, template, PREVIEW_VIEW));
-    requireElement('.preview__json', preview).textContent = JSON.stringify(item, null, 2);
+    requireElement('.preview__card', HTMLUListElement, preview).replaceChildren(createCard(cardItem, template, PREVIEW_VIEW));
+    requireElement('.preview__json', HTMLPreElement, preview).textContent = JSON.stringify(item, null, 2);
     preview.hidden = false;
 }
 export function handlePreviewClick(event) {

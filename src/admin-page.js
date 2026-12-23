@@ -13,9 +13,9 @@ import {
   validateForm,
 } from './form-validation.js';
 
-const form = requireElement('#item-form');
-const summary = requireElement('#item-form-summary');
-const preview = requireElement('#item-preview');
+const form = requireElement('#item-form', HTMLFormElement);
+const summary = requireElement('#item-form-summary', HTMLElement);
+const preview = requireElement('#item-preview', HTMLElement);
 
 function getContext() {
   return {

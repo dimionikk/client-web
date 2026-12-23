@@ -12,7 +12,7 @@ function formatCategoryCounts(counts) {
     return parts.length === 0 ? EMPTY_VALUE : parts.join(', ');
 }
 function setStat(list, name, text) {
-    requireElement(`[data-stat="${name}"]`, list).textContent = text;
+    requireElement(`[data-stat="${name}"]`, HTMLElement, list).textContent = text;
 }
 export function renderStats(list, stats, counts) {
     setStat(list, 'count', String(stats.count));

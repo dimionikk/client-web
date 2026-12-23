@@ -31,7 +31,7 @@ function getGroupControls(field) {
 }
 
 function findErrorElement(field) {
-  return requireElement(`#${getErrorOwner(field).id}-error`, field.form);
+  return requireElement(`#${getErrorOwner(field).id}-error`, HTMLParagraphElement, field.form);
 }
 
 export function showFieldError(field, message) {
@@ -90,7 +90,7 @@ export function clearFormErrors(form) {
 }
 
 function getFieldLabel(field) {
-  const label = isGroupField(field) ? requireElement('legend', getErrorOwner(field)) : field.labels[0];
+  const label = isGroupField(field) ? requireElement('legend', HTMLLegendElement, getErrorOwner(field)) : field.labels[0];
   return label.textContent.trim();
 }
 
@@ -104,8 +104,8 @@ function createSummaryItem({ field, message }) {
 }
 
 export function renderErrorSummary(summary, errors) {
-  requireElement('.error-summary__title', summary).textContent = `У формі є помилки: ${errors.length}`;
-  requireElement('.error-summary__list', summary).replaceChildren(...errors.map(createSummaryItem));
+  requireElement('.error-summary__title', HTMLHeadingElement, summary).textContent = `У формі є помилки: ${errors.length}`;
+  requireElement('.error-summary__list', HTMLUListElement, summary).replaceChildren(...errors.map(createSummaryItem));
   summary.hidden = errors.length === 0;
 }
 

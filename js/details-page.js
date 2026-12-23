@@ -2,10 +2,10 @@ import { devices } from './data.js';
 import { requireElement } from './dom.js';
 import { lookupItem } from './collection.js';
 import { NOT_FOUND_TITLE, findRelatedTitles, parseDeviceId, renderDetails, renderNotFound, updatePageMeta, } from './details.js';
-const container = requireElement('#details');
-const detailsTemplate = requireElement('#details-template');
-const notFoundTemplate = requireElement('#not-found-template');
-const breadcrumb = requireElement('#breadcrumb-current');
+const container = requireElement('#details', HTMLDivElement);
+const detailsTemplate = requireElement('#details-template', HTMLTemplateElement);
+const notFoundTemplate = requireElement('#not-found-template', HTMLTemplateElement);
+const breadcrumb = requireElement('#breadcrumb-current', HTMLLIElement);
 const result = lookupItem(devices, parseDeviceId(window.location.search));
 if (result.status === 'not-found') {
     renderNotFound(container, notFoundTemplate);

@@ -16,13 +16,13 @@ import { formatFoundCount } from './format.js';
 
 const SEARCH_DELAY_MS = 250;
 
-const form = requireElement('#filter-form');
-const list = requireElement('#device-list');
-const template = requireElement('#device-card-template');
-const favoritesCounter = requireElement('#favorites-counter');
-const statsList = requireElement('#stats-list');
-const status = requireElement('#catalog-status');
-const searchField = requireElement('#search', form);
+const form = requireElement('#filter-form', HTMLFormElement);
+const list = requireElement('#device-list', HTMLUListElement);
+const template = requireElement('#device-card-template', HTMLTemplateElement);
+const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
+const statsList = requireElement('#stats-list', HTMLDListElement);
+const status = requireElement('#catalog-status', HTMLParagraphElement);
+const searchField = requireElement('#search', HTMLInputElement, form);
 
 let state = parseFilterState(window.location.search);
 const favorites = new Set();

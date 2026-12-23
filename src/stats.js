@@ -16,7 +16,7 @@ function formatCategoryCounts(counts) {
 }
 
 function setStat(list, name, text) {
-  requireElement(`[data-stat="${name}"]`, list).textContent = text;
+  requireElement(`[data-stat="${name}"]`, HTMLElement, list).textContent = text;
 }
 
 export function renderStats(list, stats, counts) {

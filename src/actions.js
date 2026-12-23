@@ -11,7 +11,7 @@ export function toggleFavorite(button, favorites, id) {
 }
 
 export function toggleDescription(button, card) {
-  const description = requireElement('.device-card__description', card);
+  const description = requireElement('.device-card__description', HTMLParagraphElement, card);
   const expanded = button.getAttribute('aria-expanded') === 'true';
 
   button.setAttribute('aria-expanded', String(!expanded));

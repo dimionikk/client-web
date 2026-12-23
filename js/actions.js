@@ -10,7 +10,7 @@ export function toggleFavorite(button, favorites, id) {
     button.setAttribute('aria-pressed', String(favorites.has(id)));
 }
 export function toggleDescription(button, card) {
-    const description = requireElement('.device-card__description', card);
+    const description = requireElement('.device-card__description', HTMLParagraphElement, card);
     const expanded = button.getAttribute('aria-expanded') === 'true';
     button.setAttribute('aria-expanded', String(!expanded));
     button.textContent = expanded ? 'Показати опис' : 'Сховати опис';

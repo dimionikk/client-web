@@ -10,10 +10,10 @@ import {
   updatePageMeta,
 } from './details.js';
 
-const container = requireElement('#details');
-const detailsTemplate = requireElement('#details-template');
-const notFoundTemplate = requireElement('#not-found-template');
-const breadcrumb = requireElement('#breadcrumb-current');
+const container = requireElement('#details', HTMLDivElement);
+const detailsTemplate = requireElement('#details-template', HTMLTemplateElement);
+const notFoundTemplate = requireElement('#not-found-template', HTMLTemplateElement);
+const breadcrumb = requireElement('#breadcrumb-current', HTMLLIElement);
 
 const result = lookupItem(devices, parseDeviceId(window.location.search));
 

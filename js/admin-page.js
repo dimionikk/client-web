@@ -5,9 +5,9 @@ import { formDataToItem } from './form-data.js';
 import { handlePreviewClick, renderPreview } from './preview.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
 import { clearFormErrors, handleChange, handleFocusOut, handleInput, renderErrorSummary, validateForm, } from './form-validation.js';
-const form = requireElement('#item-form');
-const summary = requireElement('#item-form-summary');
-const preview = requireElement('#item-preview');
+const form = requireElement('#item-form', HTMLFormElement);
+const summary = requireElement('#item-form-summary', HTMLElement);
+const preview = requireElement('#item-preview', HTMLElement);
 function getContext() {
     return {
         items: devices,
