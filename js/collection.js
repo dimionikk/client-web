@@ -70,8 +70,12 @@ export function countByCategory(items) {
 export function findById(items, id) {
     return items.find((item) => item.id === id);
 }
+function parseItemId(id) {
+    return id !== null && /^[1-9]\d*$/.test(id) ? Number(id) : null;
+}
 export function lookupItem(items, id) {
-    const item = id === null ? undefined : findById(items, id);
+    const itemId = parseItemId(id);
+    const item = itemId === null ? undefined : findById(items, itemId);
     return item === undefined
         ? { status: 'not-found', id }
         : { status: 'found', item };

@@ -5,12 +5,12 @@ import { fillForm, formDataToItem } from './form-data.js';
 import { handlePreviewClick, renderPreview } from './preview.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
 import { lookupItem } from './collection.js';
-import { NOT_FOUND_TITLE, parseDeviceId, renderNotFound, updatePageMeta, } from './details.js';
+import { NOT_FOUND_TITLE, readItemId, renderNotFound, updatePageMeta, } from './details.js';
 import { clearFormErrors, handleChange, handleFocusOut, handleInput, renderErrorSummary, validateForm, } from './form-validation.js';
 const container = requireElement('#edit', HTMLDivElement);
 const notFoundTemplate = requireElement('#not-found-template', HTMLTemplateElement);
 const breadcrumb = requireElement('#breadcrumb-current', HTMLLIElement);
-const result = lookupItem(devices, parseDeviceId(window.location.search));
+const result = lookupItem(devices, readItemId(window.location.search));
 if (result.status === 'not-found') {
     renderNotFound(container, notFoundTemplate);
     updatePageMeta(NOT_FOUND_TITLE, breadcrumb);

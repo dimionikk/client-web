@@ -13,7 +13,7 @@ export interface CatalogStats {
 
 export type LookupResult =
   | { status: 'found'; item: Gadget }
-  | { status: 'not-found'; id: number | null };
+  | { status: 'not-found'; id: string | null };
 
 const collator = new Intl.Collator('uk-UA');
 
@@ -104,8 +104,13 @@ export function findById<T extends { id: number }>(items: readonly T[], id: numb
   return items.find((item) => item.id === id);
 }
 
-export function lookupItem(items: readonly Gadget[], id: number | null): LookupResult {
-  const item = id === null ? undefined : findById(items, id);
+function parseItemId(id: string | null): number | null {
+  return id !== null && /^[1-9]\d*$/.test(id) ? Number(id) : null;
+}
+
+export function lookupItem(items: readonly Gadget[], id: string | null): LookupResult {
+  const itemId = parseItemId(id);
+  const item = itemId === null ? undefined : findById(items, itemId);
   return item === undefined
     ? { status: 'not-found', id }
     : { status: 'found', item };
