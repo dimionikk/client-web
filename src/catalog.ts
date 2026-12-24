@@ -41,10 +41,8 @@ export function createEmptyState({ query, category }: CatalogView): HTMLLIElemen
   return createNotice(createMessage(formatNoResults(query, category)), createResetButton());
 }
 
-export function renderLoadError(list: HTMLUListElement): void {
-  list.replaceChildren(createNotice(
-    createMessage('Сервіс тимчасово недоступний. Спробуйте оновити сторінку за хвилину.'),
-  ));
+export function renderLoadError(list: HTMLUListElement, text: string): void {
+  list.replaceChildren(createNotice(createMessage(text)));
 }
 
 export function renderCatalog(

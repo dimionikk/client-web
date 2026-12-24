@@ -1,7 +1,9 @@
 import { renderCatalog, renderLoadError } from './catalog.js';
 import { applyFilters, calculateStats, countByCategory, normalize } from './collection.js';
+import { getLoadErrorText, isAbortError } from './errors.js';
 import { formatFoundCount } from './format.js';
 import type { GadgetService } from './gadget-service.js';
+import { withTimeout } from './latest-request.js';
 import { clearStats, renderStats } from './stats.js';
 import type { FilterState } from './types/filter-state.js';
 import type { Gadget } from './types/gadget.js';
@@ -25,6 +27,8 @@ export interface CatalogPage {
   compared: ReadonlySet<number>;
 }
 
+export const REQUEST_TIMEOUT_MS = 5000;
+
 const LOADING_TEXT = 'Завантаження…';
 const FAILED_TEXT = 'Не вдалося завантажити каталог.';
 
@@ -37,8 +41,8 @@ function showLoading({ list, status }: CatalogPage): void {
   status.textContent = LOADING_TEXT;
 }
 
-function showError({ list, status, statsList }: CatalogPage): void {
-  renderLoadError(list);
+function showError({ list, status, statsList }: CatalogPage, error: unknown): void {
+  renderLoadError(list, getLoadErrorText(error));
   clearStats(statsList);
   list.removeAttribute('aria-busy');
   status.textContent = FAILED_TEXT;
@@ -64,16 +68,23 @@ export async function loadCatalog(
   service: GadgetService,
   page: CatalogPage,
   session: CatalogSession,
+  signal: AbortSignal,
 ): Promise<void> {
   session.data = { status: 'loading' };
   showLoading(page);
   try {
-    const items = await service.searchGadgets(session.state.query);
+    const items = await service.searchGadgets(
+      session.state.query,
+      withTimeout(signal, REQUEST_TIMEOUT_MS),
+    );
     session.data = { status: 'ready', items };
     showCatalog(page, session);
   } catch (error) {
+    if (isAbortError(error) && signal.aborted) {
+      return;
+    }
     session.data = { status: 'failed' };
-    showError(page);
+    showError(page, error);
     console.error(error);
   }
 }

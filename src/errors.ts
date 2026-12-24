@@ -19,3 +19,9 @@ export function isAbortError(error: unknown): boolean {
   return error instanceof DOMException
     && (error.name === 'AbortError' || error.name === 'TimeoutError');
 }
+
+export function getLoadErrorText(error: unknown): string {
+  return error instanceof DOMException && error.name === 'TimeoutError'
+    ? 'Сервіс відповідає надто довго. Перевірте з’єднання й спробуйте оновити сторінку.'
+    : 'Сервіс тимчасово недоступний. Спробуйте оновити сторінку за хвилину.';
+}

@@ -28,8 +28,8 @@ export function createEmptyState({ query, category }) {
     }
     return createNotice(createMessage(formatNoResults(query, category)), createResetButton());
 }
-export function renderLoadError(list) {
-    list.replaceChildren(createNotice(createMessage('Сервіс тимчасово недоступний. Спробуйте оновити сторінку за хвилину.')));
+export function renderLoadError(list, text) {
+    list.replaceChildren(createNotice(createMessage(text)));
 }
 export function renderCatalog(list, items, template, view) {
     if (items.length === 0) {

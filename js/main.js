@@ -3,10 +3,12 @@ import { loadCatalog, needsReload, showCatalog } from './catalog-loader.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { parseFilterState, readFilterState, syncUrl, writeFilterState } from './filters.js';
+import { createLatestRequest } from './latest-request.js';
 import { createMockService } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 const SEARCH_DELAY_MS = 250;
 const service = createMockService();
+const nextSignal = createLatestRequest();
 const form = requireElement('#filter-form', HTMLFormElement);
 const searchField = requireElement('#search', HTMLInputElement, form);
 const list = requireElement('#device-list', HTMLUListElement);
@@ -31,7 +33,7 @@ const session = {
 function reload(state) {
     session.state = state;
     syncUrl(state);
-    void loadCatalog(service, page, session);
+    void loadCatalog(service, page, session, nextSignal());
 }
 function applyForm() {
     const state = readFilterState(new FormData(form));

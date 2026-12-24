@@ -5,6 +5,8 @@ import { NotFoundError, ServiceError } from './errors.js';
 import type { GadgetService } from './gadget-service.js';
 import { isGadget, isReview, parseList, parseOne } from './parse.js';
 import { reviews } from './reviews-data.js';
+import type { Gadget } from './types/gadget.js';
+import type { Review } from './types/review.js';
 
 export interface MockOptions {
   minDelayMs: number;
@@ -38,10 +40,10 @@ async function respond(
 
 export function createMockService(options: MockOptions = DEFAULT_MOCK_OPTIONS): GadgetService {
   return {
-    async getGadgets(signal) {
+    async getGadgets(signal): Promise<readonly Gadget[]> {
       return parseList(await respond(devices, options, signal), isGadget);
     },
-    async getGadget(id, signal) {
+    async getGadget(id, signal): Promise<Gadget> {
       const result = lookupItem(devices, id);
       if (result.status === 'not-found') {
         await respond(null, options, signal);
@@ -49,15 +51,15 @@ export function createMockService(options: MockOptions = DEFAULT_MOCK_OPTIONS): 
       }
       return parseOne(await respond(result.item, options, signal), isGadget);
     },
-    async getGadgetsByCategory(category, signal) {
+    async getGadgetsByCategory(category, signal): Promise<readonly Gadget[]> {
       const items = filterByCategory(devices, category);
       return parseList(await respond(items, options, signal), isGadget);
     },
-    async searchGadgets(query, signal) {
+    async searchGadgets(query, signal): Promise<readonly Gadget[]> {
       const items = filterByQuery(devices, query);
       return parseList(await respond(items, options, signal), isGadget);
     },
-    async getReviews(gadgetId, signal) {
+    async getReviews(gadgetId, signal): Promise<readonly Review[]> {
       const items = reviews.filter((review) => String(review.gadgetId) === gadgetId);
       return parseList(await respond(items, options, signal), isReview);
     },
