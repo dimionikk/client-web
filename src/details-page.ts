@@ -1,9 +1,9 @@
 import { openDetailsPage } from './details-loader.js';
 import { readItemId } from './details.js';
 import { requireElement } from './dom.js';
-import { createMockService } from './mock-service.js';
+import { createMockService, readMockOptions } from './mock-service.js';
 
-const service = createMockService();
+const service = createMockService(readMockOptions(window.location.search));
 
 void openDetailsPage(service, readItemId(window.location.search), {
   container: requireElement('#details', HTMLDivElement),

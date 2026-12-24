@@ -2,6 +2,7 @@ import { requireElement } from './dom.js';
 import { readText } from './form-values.js';
 import { isCategoryFilter, isSortKey } from './guards.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
+const FILTER_PARAMS = ['query', 'category', 'sort'];
 function toFilterState(query, category, sort) {
     return {
         query,
@@ -21,8 +22,11 @@ export function writeFilterState(form, state) {
     requireElement(`[name="category"][value="${state.category}"]`, HTMLInputElement, form).checked = true;
     requireElement('[name="sort"]', HTMLSelectElement, form).value = state.sort;
 }
-export function buildFilterSearch(state) {
-    const params = new URLSearchParams();
+export function buildFilterSearch(state, currentSearch = '') {
+    const params = new URLSearchParams(currentSearch);
+    for (const name of FILTER_PARAMS) {
+        params.delete(name);
+    }
     if (state.query.trim() !== '') {
         params.set('query', state.query.trim());
     }
@@ -36,7 +40,7 @@ export function buildFilterSearch(state) {
 }
 export function syncUrl(state) {
     const url = new URL(window.location.href);
-    url.search = buildFilterSearch(state);
+    url.search = buildFilterSearch(state, url.search);
     history.replaceState(null, '', url);
 }
 //# sourceMappingURL=filters.js.map

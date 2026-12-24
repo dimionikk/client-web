@@ -4,6 +4,8 @@ import { isCategoryFilter, isSortKey } from './guards.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
 
+const FILTER_PARAMS = ['query', 'category', 'sort'] as const;
+
 function toFilterState(query: string, category: string, sort: string): FilterState {
   return {
     query,
@@ -35,8 +37,11 @@ export function writeFilterState(form: HTMLFormElement, state: FilterState): voi
   requireElement('[name="sort"]', HTMLSelectElement, form).value = state.sort;
 }
 
-export function buildFilterSearch(state: FilterState): string {
-  const params = new URLSearchParams();
+export function buildFilterSearch(state: FilterState, currentSearch = ''): string {
+  const params = new URLSearchParams(currentSearch);
+  for (const name of FILTER_PARAMS) {
+    params.delete(name);
+  }
   if (state.query.trim() !== '') {
     params.set('query', state.query.trim());
   }
@@ -51,6 +56,6 @@ export function buildFilterSearch(state: FilterState): string {
 
 export function syncUrl(state: FilterState): void {
   const url = new URL(window.location.href);
-  url.search = buildFilterSearch(state);
+  url.search = buildFilterSearch(state, url.search);
   history.replaceState(null, '', url);
 }

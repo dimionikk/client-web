@@ -2,6 +2,7 @@ import { filterByCategory, filterByQuery, lookupItem } from './collection.js';
 import { devices } from './data.js';
 import { delay } from './delay.js';
 import { NotFoundError, ServiceError } from './errors.js';
+import { parseOptionalNumber } from './form-values.js';
 import { isGadget, isReview, parseList, parseOne } from './parse.js';
 import { reviews } from './reviews-data.js';
 export const DEFAULT_MOCK_OPTIONS = {
@@ -10,6 +11,22 @@ export const DEFAULT_MOCK_OPTIONS = {
     failureRate: 0,
     random: Math.random,
 };
+const MAX_DELAY_MS = 60_000;
+function readNumber(params, name, max) {
+    const value = parseOptionalNumber(params.get(name) ?? '');
+    return value !== null && value >= 0 && value <= max ? value : null;
+}
+export function readMockOptions(search) {
+    const params = new URLSearchParams(search);
+    const delayMs = readNumber(params, 'delay', MAX_DELAY_MS);
+    const failureRate = readNumber(params, 'failureRate', 1);
+    return {
+        minDelayMs: delayMs ?? DEFAULT_MOCK_OPTIONS.minDelayMs,
+        maxDelayMs: delayMs ?? DEFAULT_MOCK_OPTIONS.maxDelayMs,
+        failureRate: failureRate ?? DEFAULT_MOCK_OPTIONS.failureRate,
+        random: DEFAULT_MOCK_OPTIONS.random,
+    };
+}
 function pickDelay({ minDelayMs, maxDelayMs, random }) {
     return minDelayMs + random() * (maxDelayMs - minDelayMs);
 }
