@@ -29,7 +29,8 @@ function createReviewValidation(form: HTMLFormElement): FormValidation {
   };
 }
 
-function connectReviewForm(form: HTMLFormElement): void {
+export function connectReviewForm(): void {
+  const form = requireElement('#review-form', HTMLFormElement);
   const summary = requireElement('#review-form-summary', HTMLElement);
   const status = requireElement('#review-status', HTMLParagraphElement);
   const phone = requireElement('[name="phone"]', HTMLInputElement, form);
@@ -62,10 +63,4 @@ function connectReviewForm(form: HTMLFormElement): void {
     clearFormErrors(form);
     renderErrorSummary(summary, []);
   });
-}
-
-const reviewForm = document.querySelector('#review-form');
-
-if (reviewForm instanceof HTMLFormElement) {
-  connectReviewForm(reviewForm);
 }

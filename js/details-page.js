@@ -1,12 +1,16 @@
-import { devices } from './data.js';
+import { openDetailsPage } from './details-loader.js';
+import { readItemId } from './details.js';
 import { requireElement } from './dom.js';
-import { lookupItem } from './collection.js';
-import { readItemId, renderDetailsPage } from './details.js';
-const result = lookupItem(devices, readItemId(window.location.search));
-renderDetailsPage(result, devices, {
+import { createMockService } from './mock-service.js';
+const service = createMockService();
+void openDetailsPage(service, readItemId(window.location.search), {
     container: requireElement('#details', HTMLDivElement),
-    detailsTemplate: requireElement('#details-template', HTMLTemplateElement),
-    notFoundTemplate: requireElement('#not-found-template', HTMLTemplateElement),
+    status: requireElement('#details-status', HTMLParagraphElement),
     breadcrumb: requireElement('#breadcrumb-current', HTMLLIElement),
+    detailsTemplate: requireElement('#details-template', HTMLTemplateElement),
+    reviewTemplate: requireElement('#review-template', HTMLTemplateElement),
+    cardTemplate: requireElement('#device-card-template', HTMLTemplateElement),
+    notFoundTemplate: requireElement('#not-found-template', HTMLTemplateElement),
+    failureTemplate: requireElement('#load-failure-template', HTMLTemplateElement),
 });
 //# sourceMappingURL=details-page.js.map

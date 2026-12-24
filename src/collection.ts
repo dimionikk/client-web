@@ -15,6 +15,8 @@ export type LookupResult =
   | { status: 'found'; item: Gadget }
   | { status: 'not-found'; id: string | null };
 
+const SIMILAR_PRICE_RANGE = 0.2;
+
 const collator = new Intl.Collator('uk-UA');
 
 export function normalize(text: string): string {
@@ -116,6 +118,19 @@ export function lookupItem(items: readonly Gadget[], id: string | null): LookupR
   return item === undefined
     ? { status: 'not-found', id }
     : { status: 'found', item };
+}
+
+export function findSimilar(
+  items: readonly Gadget[],
+  target: Gadget,
+  limit: number,
+): Gadget[] {
+  const getDifference = (item: Gadget): number => Math.abs(item.price - target.price);
+  return items
+    .filter((item) => item.id !== target.id)
+    .filter((item) => getDifference(item) <= target.price * SIMILAR_PRICE_RANGE)
+    .toSorted((a, b) => getDifference(a) - getDifference(b))
+    .slice(0, limit);
 }
 
 export function getSuggestions(

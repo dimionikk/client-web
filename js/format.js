@@ -96,6 +96,9 @@ export function formatNoResults(query, category) {
     const text = [...conditions, 'нічого не знайдено.'].join(' ');
     return text.charAt(0).toLocaleUpperCase('uk-UA') + text.slice(1);
 }
+export function formatRating(rating) {
+    return `Оцінка ${rating} з 5`;
+}
 export function formatStock(inStock) {
     return inStock ? 'Є в наявності' : 'Немає в наявності';
 }

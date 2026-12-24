@@ -18,7 +18,8 @@ function createReviewValidation(form) {
         }),
     };
 }
-function connectReviewForm(form) {
+export function connectReviewForm() {
+    const form = requireElement('#review-form', HTMLFormElement);
     const summary = requireElement('#review-form-summary', HTMLElement);
     const status = requireElement('#review-status', HTMLParagraphElement);
     const phone = requireElement('[name="phone"]', HTMLInputElement, form);
@@ -46,9 +47,5 @@ function connectReviewForm(form) {
         clearFormErrors(form);
         renderErrorSummary(summary, []);
     });
-}
-const reviewForm = document.querySelector('#review-form');
-if (reviewForm instanceof HTMLFormElement) {
-    connectReviewForm(reviewForm);
 }
 //# sourceMappingURL=feedback.js.map

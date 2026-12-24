@@ -126,6 +126,10 @@ export function formatNoResults(query: string, category: FilterState['category']
   return text.charAt(0).toLocaleUpperCase('uk-UA') + text.slice(1);
 }
 
+export function formatRating(rating: number): string {
+  return `Оцінка ${rating} з 5`;
+}
+
 export function formatStock(inStock: boolean): string {
   return inStock ? 'Є в наявності' : 'Немає в наявності';
 }

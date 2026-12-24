@@ -6,10 +6,10 @@ export function createCard(item, template, view) {
     const listItem = requireElement('.device-list__item', HTMLLIElement, fragment);
     const card = requireElement('.device-card', HTMLElement, listItem);
     card.dataset.id = String(item.id);
-    const favorite = requireElement('.device-card__favorite', HTMLButtonElement, card);
-    favorite.setAttribute('aria-pressed', String(view.favorites.has(item.id)));
-    const compare = requireElement('.device-card__compare', HTMLButtonElement, card);
-    compare.setAttribute('aria-pressed', String(view.compared.has(item.id)));
+    card.querySelector('.device-card__favorite')
+        ?.setAttribute('aria-pressed', String(view.favorites.has(item.id)));
+    card.querySelector('.device-card__compare')
+        ?.setAttribute('aria-pressed', String(view.compared.has(item.id)));
     const link = requireElement('.device-card__link', HTMLAnchorElement, card);
     link.replaceChildren(...createHighlightedText(item.title, view.query));
     link.href = buildDetailsUrl(item.id, document.baseURI);

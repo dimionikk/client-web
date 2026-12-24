@@ -1,3 +1,4 @@
+const SIMILAR_PRICE_RANGE = 0.2;
 const collator = new Intl.Collator('uk-UA');
 export function normalize(text) {
     return text.trim().replace(/\s+/g, ' ').toLocaleLowerCase('uk-UA');
@@ -78,6 +79,14 @@ export function lookupItem(items, id) {
     return item === undefined
         ? { status: 'not-found', id }
         : { status: 'found', item };
+}
+export function findSimilar(items, target, limit) {
+    const getDifference = (item) => Math.abs(item.price - target.price);
+    return items
+        .filter((item) => item.id !== target.id)
+        .filter((item) => getDifference(item) <= target.price * SIMILAR_PRICE_RANGE)
+        .toSorted((a, b) => getDifference(a) - getDifference(b))
+        .slice(0, limit);
 }
 export function getSuggestions(items, query, limit) {
     if (normalize(query) === '') {

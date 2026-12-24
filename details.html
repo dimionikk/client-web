@@ -10,7 +10,6 @@
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="css/main.css">
     <script type="module" src="js/details-page.js"></script>
-    <script type="module" src="js/feedback.js"></script>
 </head>
 
 <body class="page">
@@ -43,6 +42,7 @@
             <p>Сторінка формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити дані пристрою.</p>
         </noscript>
 
+        <p id="details-status" class="details-status" role="status"></p>
         <div id="details" class="details"></div>
 
         <template id="details-template">
@@ -54,7 +54,9 @@
                     <li class="toc__item"><a href="#characteristics">Характеристики</a></li>
                     <li class="toc__item"><a href="#description">Опис</a></li>
                     <li class="toc__item"><a href="#modifications">Модифікації</a></li>
-                    <li class="toc__item"><a href="#review">Відгук</a></li>
+                    <li class="toc__item"><a href="#reviews">Відгуки</a></li>
+                    <li class="toc__item"><a href="#similar">Схожі пристрої</a></li>
+                    <li class="toc__item"><a href="#review">Написати відгук</a></li>
                 </ul>
             </nav>
 
@@ -122,8 +124,20 @@
                 </div>
             </section>
 
+            <section id="reviews" aria-labelledby="reviews-title">
+                <h2 id="reviews-title">Відгуки покупців</h2>
+                <p class="reviews__message"></p>
+                <ul class="reviews__list"></ul>
+            </section>
+
+            <section id="similar" aria-labelledby="similar-title">
+                <h2 id="similar-title">Схожі пристрої</h2>
+                <p class="similar__message">Схожих пристроїв у близькому ціновому діапазоні немає</p>
+                <ul class="device-list similar__list"></ul>
+            </section>
+
             <section id="review" aria-labelledby="review-title">
-                <h2 id="review-title">Відгук</h2>
+                <h2 id="review-title">Написати відгук</h2>
                 <p>Поділіться враженнями про <span class="details__review-name"></span>.</p>
                 <section id="review-form-summary" class="error-summary" tabindex="-1" aria-labelledby="review-form-summary-title" hidden>
                     <h3 id="review-form-summary-title" class="error-summary__title">У формі є помилки</h3>
@@ -203,6 +217,51 @@
                 <p id="review-status" class="review-status" aria-live="polite"></p>
             </section>
 
+            <p><a href="index.html">Повернутися до каталогу</a></p>
+        </template>
+
+        <template id="review-template">
+            <li class="review">
+                <p class="review__header">
+                    <strong class="review__author"></strong>
+                    <span class="review__rating"></span>
+                    <time class="review__date" datetime=""></time>
+                </p>
+                <p class="review__text"></p>
+            </li>
+        </template>
+
+        <template id="device-card-template">
+            <li class="device-list__item">
+                <article class="device-card">
+                    <h3 class="device-card__title"><a class="device-card__link" href="details.html"></a></h3>
+                    <img class="device-card__image" alt="" width="800" height="600" loading="lazy">
+                    <dl class="device-card__specs">
+                        <dt>Рік випуску</dt>
+                        <dd><time class="device-card__year" datetime=""></time></dd>
+                        <dt>Додано</dt>
+                        <dd><time class="device-card__added" datetime=""></time></dd>
+                        <dt>Характеристики</dt>
+                    </dl>
+                    <div class="device-card__about">
+                        <button class="button button--secondary device-card__toggle" type="button"
+                            data-action="toggle-description" aria-expanded="false" aria-controls="">Показати опис</button>
+                        <p class="device-card__description" hidden></p>
+                    </div>
+                    <div class="device-card__footer">
+                        <p class="device-card__badges">
+                            <span class="badge device-card__category"></span>
+                            <span class="badge device-card__stock"></span>
+                        </p>
+                        <p class="price device-card__price"><data value=""></data></p>
+                    </div>
+                </article>
+            </li>
+        </template>
+
+        <template id="load-failure-template">
+            <h1 class="load-failure__title"></h1>
+            <p class="load-failure__text" role="alert"></p>
             <p><a href="index.html">Повернутися до каталогу</a></p>
         </template>
 

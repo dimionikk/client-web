@@ -767,6 +767,48 @@
     margin: 0;
   }
 
+  .details-status {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .reviews__message,
+  .similar__message {
+    color: var(--color-text-muted);
+  }
+
+  .reviews__list {
+    display: grid;
+    gap: var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .review {
+    margin: 0;
+    padding: var(--space-m) var(--space-l);
+    border: var(--border-width) solid var(--color-border-subtle);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+  }
+
+  .review__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-m);
+    margin: 0 0 var(--space-xs);
+  }
+
+  .review__rating,
+  .review__date {
+    color: var(--color-text-muted);
+  }
+
+  .review__text {
+    margin: 0;
+  }
+
   /* --- Таблиця з прокруткою --- */
 
   .table-wrap {
