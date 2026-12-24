@@ -1,4 +1,5 @@
 import { createCard } from './card.js';
+import { normalize } from './collection.js';
 import { formatNoResults } from './format.js';
 const FILTER_FORM_ID = 'filter-form';
 function createMessage(text) {
@@ -15,16 +16,20 @@ function createResetButton() {
     button.textContent = 'Скинути фільтри';
     return button;
 }
-export function createEmptyState(view) {
+function createNotice(...content) {
     const item = document.createElement('li');
     item.className = 'device-list__empty';
-    if (view.total === 0) {
-        item.append(createMessage('У каталозі поки немає пристроїв.'));
-    }
-    else {
-        item.append(createMessage(formatNoResults(view.query, view.category)), createResetButton());
-    }
+    item.append(...content);
     return item;
+}
+export function createEmptyState({ query, category }) {
+    if (normalize(query) === '' && category === 'all') {
+        return createNotice(createMessage('У каталозі поки немає пристроїв.'));
+    }
+    return createNotice(createMessage(formatNoResults(query, category)), createResetButton());
+}
+export function renderLoadError(list) {
+    list.replaceChildren(createNotice(createMessage('Сервіс тимчасово недоступний. Спробуйте оновити сторінку за хвилину.')));
 }
 export function renderCatalog(list, items, template, view) {
     if (items.length === 0) {

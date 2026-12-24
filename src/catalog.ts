@@ -1,12 +1,12 @@
 import { createCard } from './card.js';
 import type { CardView } from './card.js';
+import { normalize } from './collection.js';
 import { formatNoResults } from './format.js';
 import type { FilterState } from './types/filter-state.js';
 import type { Gadget } from './types/gadget.js';
 
 export interface CatalogView extends CardView {
   category: FilterState['category'];
-  total: number;
 }
 
 const FILTER_FORM_ID = 'filter-form';
@@ -27,16 +27,24 @@ function createResetButton(): HTMLButtonElement {
   return button;
 }
 
-export function createEmptyState(view: CatalogView): HTMLLIElement {
+function createNotice(...content: readonly HTMLElement[]): HTMLLIElement {
   const item = document.createElement('li');
   item.className = 'device-list__empty';
-
-  if (view.total === 0) {
-    item.append(createMessage('У каталозі поки немає пристроїв.'));
-  } else {
-    item.append(createMessage(formatNoResults(view.query, view.category)), createResetButton());
-  }
+  item.append(...content);
   return item;
+}
+
+export function createEmptyState({ query, category }: CatalogView): HTMLLIElement {
+  if (normalize(query) === '' && category === 'all') {
+    return createNotice(createMessage('У каталозі поки немає пристроїв.'));
+  }
+  return createNotice(createMessage(formatNoResults(query, category)), createResetButton());
+}
+
+export function renderLoadError(list: HTMLUListElement): void {
+  list.replaceChildren(createNotice(
+    createMessage('Сервіс тимчасово недоступний. Спробуйте оновити сторінку за хвилину.'),
+  ));
 }
 
 export function renderCatalog(

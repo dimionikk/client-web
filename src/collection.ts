@@ -65,9 +65,11 @@ export function getComparator(sortKey: SortKey): Comparator<Gadget> {
   return COMPARATORS[sortKey];
 }
 
-export function applyFilters(items: readonly Gadget[], state: FilterState): Gadget[] {
-  return filterByCategory(filterByQuery(items, state.query), state.category)
-    .toSorted(getComparator(state.sort));
+export function applyFilters(
+  items: readonly Gadget[],
+  { category, sort }: Pick<FilterState, 'category' | 'sort'>,
+): Gadget[] {
+  return filterByCategory(items, category).toSorted(getComparator(sort));
 }
 
 export function calculateStats(items: readonly Gadget[]): CatalogStats {

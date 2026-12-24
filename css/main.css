@@ -489,6 +489,10 @@
     list-style: none;
   }
 
+  .device-list[aria-busy="true"] {
+    opacity: 0.5;
+  }
+
   .device-list__item {
     display: grid;
     grid-row: span 5;

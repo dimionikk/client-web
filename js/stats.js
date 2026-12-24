@@ -22,4 +22,9 @@ export function renderStats(list, stats, counts) {
     setStat(list, 'in-stock', String(stats.inStock));
     setStat(list, 'categories', formatCategoryCounts(counts));
 }
+export function clearStats(list) {
+    for (const value of list.querySelectorAll('[data-stat]')) {
+        value.textContent = EMPTY_VALUE;
+    }
+}
 //# sourceMappingURL=stats.js.map

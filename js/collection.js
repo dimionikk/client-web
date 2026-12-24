@@ -37,9 +37,8 @@ const COMPARATORS = {
 export function getComparator(sortKey) {
     return COMPARATORS[sortKey];
 }
-export function applyFilters(items, state) {
-    return filterByCategory(filterByQuery(items, state.query), state.category)
-        .toSorted(getComparator(state.sort));
+export function applyFilters(items, { category, sort }) {
+    return filterByCategory(items, category).toSorted(getComparator(sort));
 }
 export function calculateStats(items) {
     const initial = { count: 0, total: 0, min: Infinity, max: -Infinity, inStock: 0 };

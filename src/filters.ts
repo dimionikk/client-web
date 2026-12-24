@@ -48,3 +48,9 @@ export function buildFilterSearch(state: FilterState): string {
   }
   return params.toString();
 }
+
+export function syncUrl(state: FilterState): void {
+  const url = new URL(window.location.href);
+  url.search = buildFilterSearch(state);
+  history.replaceState(null, '', url);
+}

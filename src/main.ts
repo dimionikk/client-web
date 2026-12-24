@@ -1,67 +1,58 @@
-import { devices } from './data.js';
-import { requireElement } from './dom.js';
-import { renderCatalog } from './catalog.js';
 import { handleCatalogClick } from './actions.js';
 import type { CardActionContext } from './actions.js';
-import { applyFilters, calculateStats, countByCategory } from './collection.js';
-import { renderStats } from './stats.js';
+import { loadCatalog, needsReload, showCatalog } from './catalog-loader.js';
+import type { CatalogPage, CatalogSession } from './catalog-loader.js';
+import { debounce } from './debounce.js';
+import { requireElement } from './dom.js';
+import { parseFilterState, readFilterState, syncUrl, writeFilterState } from './filters.js';
+import { createMockService } from './mock-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
-import {
-  buildFilterSearch,
-  parseFilterState,
-  readFilterState,
-  writeFilterState,
-} from './filters.js';
-import { debounce } from './debounce.js';
-import { formatFoundCount } from './format.js';
 
 const SEARCH_DELAY_MS = 250;
 
-const form = requireElement('#filter-form', HTMLFormElement);
-const list = requireElement('#device-list', HTMLUListElement);
-const template = requireElement('#device-card-template', HTMLTemplateElement);
-const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
-const compareStatus = requireElement('#compare-status', HTMLParagraphElement);
-const statsList = requireElement('#stats-list', HTMLDListElement);
-const status = requireElement('#catalog-status', HTMLParagraphElement);
-const searchField = requireElement('#search', HTMLInputElement, form);
+const service = createMockService();
 
-let state: FilterState = parseFilterState(window.location.search);
+const form = requireElement('#filter-form', HTMLFormElement);
+const searchField = requireElement('#search', HTMLInputElement, form);
+const list = requireElement('#device-list', HTMLUListElement);
+
 const cardActions: CardActionContext = {
   favorites: new Set(),
   compared: new Set(),
-  favoritesCounter,
-  compareStatus,
+  favoritesCounter: requireElement('#favorites-counter', HTMLParagraphElement),
+  compareStatus: requireElement('#compare-status', HTMLParagraphElement),
 };
 
-function syncUrl(): void {
-  const url = new URL(window.location.href);
-  url.search = buildFilterSearch(state);
-  history.replaceState(null, '', url);
-}
+const page: CatalogPage = {
+  list,
+  template: requireElement('#device-card-template', HTMLTemplateElement),
+  status: requireElement('#catalog-status', HTMLParagraphElement),
+  statsList: requireElement('#stats-list', HTMLDListElement),
+  favorites: cardActions.favorites,
+  compared: cardActions.compared,
+};
 
-function update(): void {
-  const items = applyFilters(devices, state);
-  renderCatalog(list, items, template, {
-    query: state.query,
-    category: state.category,
-    favorites: cardActions.favorites,
-    compared: cardActions.compared,
-    total: devices.length,
-  });
-  renderStats(statsList, calculateStats(items), countByCategory(items));
-  status.textContent = formatFoundCount(items.length);
-  syncUrl();
-}
+const session: CatalogSession = {
+  state: parseFilterState(window.location.search),
+  data: { status: 'loading' },
+};
 
-function setState(nextState: FilterState): void {
-  state = nextState;
-  update();
+function reload(state: FilterState): void {
+  session.state = state;
+  syncUrl(state);
+  void loadCatalog(service, page, session);
 }
 
 function applyForm(): void {
-  setState(readFilterState(new FormData(form)));
+  const state = readFilterState(new FormData(form));
+  if (needsReload(session, state)) {
+    reload(state);
+    return;
+  }
+  session.state = state;
+  syncUrl(state);
+  showCatalog(page, session);
 }
 
 const applyFormLater = debounce(applyForm, SEARCH_DELAY_MS);
@@ -83,13 +74,13 @@ form.addEventListener('submit', (event) => {
 });
 
 form.addEventListener('reset', () => {
-  setState(DEFAULT_STATE);
-  if (document.activeElement === document.body) {
+  if (list.contains(document.activeElement)) {
     searchField.focus();
   }
+  reload(DEFAULT_STATE);
 });
 
 list.addEventListener('click', (event) => handleCatalogClick(event, list, cardActions));
 
-writeFilterState(form, state);
-update();
+writeFilterState(form, session.state);
+reload(session.state);

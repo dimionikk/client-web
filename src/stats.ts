@@ -35,3 +35,9 @@ export function renderStats(
   setStat(list, 'in-stock', String(stats.inStock));
   setStat(list, 'categories', formatCategoryCounts(counts));
 }
+
+export function clearStats(list: HTMLElement): void {
+  for (const value of list.querySelectorAll('[data-stat]')) {
+    value.textContent = EMPTY_VALUE;
+  }
+}

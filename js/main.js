@@ -1,53 +1,47 @@
-import { devices } from './data.js';
-import { requireElement } from './dom.js';
-import { renderCatalog } from './catalog.js';
 import { handleCatalogClick } from './actions.js';
-import { applyFilters, calculateStats, countByCategory } from './collection.js';
-import { renderStats } from './stats.js';
-import { DEFAULT_STATE } from './types/filter-state.js';
-import { buildFilterSearch, parseFilterState, readFilterState, writeFilterState, } from './filters.js';
+import { loadCatalog, needsReload, showCatalog } from './catalog-loader.js';
 import { debounce } from './debounce.js';
-import { formatFoundCount } from './format.js';
+import { requireElement } from './dom.js';
+import { parseFilterState, readFilterState, syncUrl, writeFilterState } from './filters.js';
+import { createMockService } from './mock-service.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
 const SEARCH_DELAY_MS = 250;
+const service = createMockService();
 const form = requireElement('#filter-form', HTMLFormElement);
-const list = requireElement('#device-list', HTMLUListElement);
-const template = requireElement('#device-card-template', HTMLTemplateElement);
-const favoritesCounter = requireElement('#favorites-counter', HTMLParagraphElement);
-const compareStatus = requireElement('#compare-status', HTMLParagraphElement);
-const statsList = requireElement('#stats-list', HTMLDListElement);
-const status = requireElement('#catalog-status', HTMLParagraphElement);
 const searchField = requireElement('#search', HTMLInputElement, form);
-let state = parseFilterState(window.location.search);
+const list = requireElement('#device-list', HTMLUListElement);
 const cardActions = {
     favorites: new Set(),
     compared: new Set(),
-    favoritesCounter,
-    compareStatus,
+    favoritesCounter: requireElement('#favorites-counter', HTMLParagraphElement),
+    compareStatus: requireElement('#compare-status', HTMLParagraphElement),
 };
-function syncUrl() {
-    const url = new URL(window.location.href);
-    url.search = buildFilterSearch(state);
-    history.replaceState(null, '', url);
-}
-function update() {
-    const items = applyFilters(devices, state);
-    renderCatalog(list, items, template, {
-        query: state.query,
-        category: state.category,
-        favorites: cardActions.favorites,
-        compared: cardActions.compared,
-        total: devices.length,
-    });
-    renderStats(statsList, calculateStats(items), countByCategory(items));
-    status.textContent = formatFoundCount(items.length);
-    syncUrl();
-}
-function setState(nextState) {
-    state = nextState;
-    update();
+const page = {
+    list,
+    template: requireElement('#device-card-template', HTMLTemplateElement),
+    status: requireElement('#catalog-status', HTMLParagraphElement),
+    statsList: requireElement('#stats-list', HTMLDListElement),
+    favorites: cardActions.favorites,
+    compared: cardActions.compared,
+};
+const session = {
+    state: parseFilterState(window.location.search),
+    data: { status: 'loading' },
+};
+function reload(state) {
+    session.state = state;
+    syncUrl(state);
+    void loadCatalog(service, page, session);
 }
 function applyForm() {
-    setState(readFilterState(new FormData(form)));
+    const state = readFilterState(new FormData(form));
+    if (needsReload(session, state)) {
+        reload(state);
+        return;
+    }
+    session.state = state;
+    syncUrl(state);
+    showCatalog(page, session);
 }
 const applyFormLater = debounce(applyForm, SEARCH_DELAY_MS);
 form.addEventListener('input', (event) => {
@@ -64,12 +58,12 @@ form.addEventListener('submit', (event) => {
     event.preventDefault();
 });
 form.addEventListener('reset', () => {
-    setState(DEFAULT_STATE);
-    if (document.activeElement === document.body) {
+    if (list.contains(document.activeElement)) {
         searchField.focus();
     }
+    reload(DEFAULT_STATE);
 });
 list.addEventListener('click', (event) => handleCatalogClick(event, list, cardActions));
-writeFilterState(form, state);
-update();
+writeFilterState(form, session.state);
+reload(session.state);
 //# sourceMappingURL=main.js.map

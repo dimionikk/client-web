@@ -34,4 +34,9 @@ export function buildFilterSearch(state) {
     }
     return params.toString();
 }
+export function syncUrl(state) {
+    const url = new URL(window.location.href);
+    url.search = buildFilterSearch(state);
+    history.replaceState(null, '', url);
+}
 //# sourceMappingURL=filters.js.map
