@@ -767,11 +767,6 @@
     margin: 0;
   }
 
-  .details-status {
-    margin: 0;
-    color: var(--color-text-muted);
-  }
-
   .reviews__message,
   .similar__message {
     color: var(--color-text-muted);
@@ -859,6 +854,17 @@
   .faq__answer {
     margin: 0;
     padding-block-end: var(--space-xs);
+  }
+
+  /* --- Стан завантаження --- */
+
+  .load-status {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .form[inert] {
+    opacity: 0.5;
   }
 
   /* --- Форми --- */

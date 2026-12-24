@@ -1,14 +1,17 @@
 import { requireElement } from './dom.js';
-import { formDataToItem } from './form-data.js';
+import { fillForm, formDataToItem } from './form-data.js';
 import {
   clearFormErrors,
+  handleChange,
+  handleFocusOut,
+  handleInput,
   renderErrorSummary,
   showUnknownValue,
   validateForm,
 } from './form-validation.js';
 import type { FieldError, FormValidation } from './form-validation.js';
 import { toIsoDate } from './format.js';
-import { renderPreview } from './preview.js';
+import { handlePreviewClick, renderPreview } from './preview.js';
 import type { Gadget } from './types/gadget.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
 
@@ -22,7 +25,7 @@ function getImageField(form: HTMLFormElement): HTMLInputElement {
   return requireElement('[name="image"]', HTMLInputElement, form);
 }
 
-export function createItemValidation(
+function createItemValidation(
   form: HTMLFormElement,
   items: readonly Gadget[],
   device: Gadget | null,
@@ -48,7 +51,7 @@ function showErrors({ summary, preview }: ItemFormElements, errors: readonly Fie
   summary.focus();
 }
 
-export function submitItemForm(
+function submitItemForm(
   elements: ItemFormElements,
   validation: FormValidation,
   device: Gadget | null,
@@ -72,8 +75,41 @@ export function submitItemForm(
   preview.focus();
 }
 
-export function resetItemForm({ form, summary, preview }: ItemFormElements): void {
+function resetItemForm({ form, summary, preview }: ItemFormElements): void {
   clearFormErrors(form);
   renderErrorSummary(summary, []);
   preview.hidden = true;
+}
+
+export function connectItemForm(
+  elements: ItemFormElements,
+  items: readonly Gadget[],
+  device: Gadget | null,
+): void {
+  const { form, preview } = elements;
+  const validation = createItemValidation(form, items, device);
+
+  form.noValidate = true;
+  if (device !== null) {
+    fillForm(form, device);
+  }
+
+  form.addEventListener('input', (event) => handleInput(event.target, validation));
+  form.addEventListener('focusout', (event) => handleFocusOut(event.target, validation, event.relatedTarget));
+  form.addEventListener('change', (event) => handleChange(event.target, validation));
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submitItemForm(elements, validation, device);
+  });
+
+  form.addEventListener('reset', (event) => {
+    if (device !== null) {
+      event.preventDefault();
+      fillForm(form, device);
+    }
+    resetItemForm(elements);
+  });
+
+  preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
 }

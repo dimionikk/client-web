@@ -1,13 +1,13 @@
 import { requireElement } from './dom.js';
-import { formDataToItem } from './form-data.js';
-import { clearFormErrors, renderErrorSummary, showUnknownValue, validateForm, } from './form-validation.js';
+import { fillForm, formDataToItem } from './form-data.js';
+import { clearFormErrors, handleChange, handleFocusOut, handleInput, renderErrorSummary, showUnknownValue, validateForm, } from './form-validation.js';
 import { toIsoDate } from './format.js';
-import { renderPreview } from './preview.js';
+import { handlePreviewClick, renderPreview } from './preview.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
 function getImageField(form) {
     return requireElement('[name="image"]', HTMLInputElement, form);
 }
-export function createItemValidation(form, items, device) {
+function createItemValidation(form, items, device) {
     const titleField = requireElement('[name="title"]', HTMLInputElement, form);
     const imageField = getImageField(form);
     return {
@@ -27,7 +27,7 @@ function showErrors({ summary, preview }, errors) {
     preview.hidden = true;
     summary.focus();
 }
-export function submitItemForm(elements, validation, device) {
+function submitItemForm(elements, validation, device) {
     const { form, summary, preview } = elements;
     const errors = validateForm(form, validation.rules, validation.getContext());
     if (errors.length > 0) {
@@ -44,9 +44,32 @@ export function submitItemForm(elements, validation, device) {
     renderPreview(preview, { id: device?.id ?? null, ...result.item }, imageFile);
     preview.focus();
 }
-export function resetItemForm({ form, summary, preview }) {
+function resetItemForm({ form, summary, preview }) {
     clearFormErrors(form);
     renderErrorSummary(summary, []);
     preview.hidden = true;
+}
+export function connectItemForm(elements, items, device) {
+    const { form, preview } = elements;
+    const validation = createItemValidation(form, items, device);
+    form.noValidate = true;
+    if (device !== null) {
+        fillForm(form, device);
+    }
+    form.addEventListener('input', (event) => handleInput(event.target, validation));
+    form.addEventListener('focusout', (event) => handleFocusOut(event.target, validation, event.relatedTarget));
+    form.addEventListener('change', (event) => handleChange(event.target, validation));
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        submitItemForm(elements, validation, device);
+    });
+    form.addEventListener('reset', (event) => {
+        if (device !== null) {
+            event.preventDefault();
+            fillForm(form, device);
+        }
+        resetItemForm(elements);
+    });
+    preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
 }
 //# sourceMappingURL=item-form.js.map
