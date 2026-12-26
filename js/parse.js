@@ -23,7 +23,7 @@ export function isVariant(value) {
 }
 export function isGadget(value) {
     return isRecord(value)
-        && isNumber(value.id)
+        && isString(value.id)
         && isString(value.title)
         && isString(value.model)
         && isDeviceType(value.category)
@@ -32,8 +32,7 @@ export function isGadget(value) {
         && isDateText(value.addedAt)
         && isStringOrNull(value.image)
         && isStringOrNull(value.imageAlt)
-        && Array.isArray(value.specs)
-        && value.specs.every(isString)
+        && isString(value.specs)
         && isStringOrNull(value.description)
         && typeof value.inStock === 'boolean'
         && Array.isArray(value.variants)
@@ -41,8 +40,8 @@ export function isGadget(value) {
 }
 export function isReview(value) {
     return isRecord(value)
-        && isNumber(value.id)
-        && isNumber(value.gadgetId)
+        && isString(value.id)
+        && isString(value.gadgetId)
         && isString(value.author)
         && isRating(value.rating)
         && isString(value.text)

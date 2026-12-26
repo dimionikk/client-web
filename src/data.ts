@@ -2,7 +2,7 @@ import type { Gadget } from './types/gadget.js';
 
 export const devices: readonly Gadget[] = [
   {
-    id: 1,
+    id: 'g1',
     title: 'Sony WH-1000XM5',
     model: 'WH-1000XM5',
     category: 'headphones',
@@ -11,7 +11,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2025-03-10',
     image: 'images/sony-wh1000xm5-800.jpg',
     imageAlt: 'Повнорозмірні бездротові навушники Sony WH-1000XM5 чорного кольору',
-    specs: ['Bluetooth 5.2', 'Активне шумозаглушення', 'До 30 годин роботи', 'Вага 250 г'],
+    specs: 'Bluetooth 5.2\nАктивне шумозаглушення\nДо 30 годин роботи\nВага 250 г',
     description: 'Повнорозмірні бездротові навушники з одним із найкращих шумозаглушень у класі.',
     inStock: true,
     variants: [
@@ -20,7 +20,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 2,
+    id: 'g2',
     title: 'Samsung Galaxy S24',
     model: 'SM-S921B',
     category: 'phone',
@@ -29,7 +29,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2026-02-14',
     image: 'images/samsung-galaxy-s24-800.jpg',
     imageAlt: 'Смартфон Samsung Galaxy S24 спереду, з екраном блокування',
-    specs: ['Екран 6,2" AMOLED 120 Гц', 'Процесор Exynos 2400', 'Камера 50 Мп', 'Пам’ять 8/256 ГБ'],
+    specs: 'Екран 6,2" AMOLED 120 Гц\nПроцесор Exynos 2400\nКамера 50 Мп\nПам’ять 8/256 ГБ',
     description: 'Найкомпактніший смартфон лінійки: з екраном 6,2 дюйма його зручно тримати однією рукою. AMOLED-екран на 120 Гц робить прокрутку плавною, основну камеру на 50 Мп доповнюють ширококутна камера й телекамера з триразовим наближенням, а Samsung обіцяє сім років оновлень Android і безпеки.',
     inStock: true,
     variants: [
@@ -39,7 +39,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 3,
+    id: 'g3',
     title: 'Apple MacBook Air 13 M3',
     model: 'A3113',
     category: 'laptop',
@@ -48,7 +48,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2025-06-02',
     image: 'images/macbook-air-m3-800.jpg',
     imageAlt: 'Ноутбук Apple MacBook Air 13 з відкритою кришкою',
-    specs: ['Екран 13,6" Liquid Retina', 'Процесор Apple M3', 'Пам’ять 8/256 ГБ', 'Вага 1,24 кг'],
+    specs: 'Екран 13,6" Liquid Retina\nПроцесор Apple M3\nПам’ять 8/256 ГБ\nВага 1,24 кг',
     description: 'Тонкий і тихий ноутбук без вентилятора, якого вистачає на цілий день роботи від батареї.',
     inStock: true,
     variants: [
@@ -58,7 +58,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 4,
+    id: 'g4',
     title: 'Apple AirPods Pro 2',
     model: 'A2698',
     category: 'headphones',
@@ -67,7 +67,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2024-11-20',
     image: 'images/airpods-pro-2-800.jpg',
     imageAlt: 'Бездротові навушники-вкладки Apple AirPods Pro 2 із зарядним кейсом',
-    specs: ['Bluetooth 5.3', 'Активне шумозаглушення', 'До 6 годин роботи, до 30 з кейсом', 'Вага навушника 5,3 г'],
+    specs: 'Bluetooth 5.3\nАктивне шумозаглушення\nДо 6 годин роботи, до 30 з кейсом\nВага навушника 5,3 г',
     description: 'Компактні вкладки з шумозаглушенням і режимом прозорості для розмов без знімання навушників.',
     inStock: false,
     variants: [
@@ -76,7 +76,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 5,
+    id: 'g5',
     title: 'Google Pixel 8',
     model: 'GKWS6',
     category: 'phone',
@@ -85,7 +85,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2025-09-05',
     image: 'images/google-pixel-8-800.jpg',
     imageAlt: 'Смартфон Google Pixel 8, вигляд спереду і ззаду',
-    specs: ['Екран 6,2" OLED 120 Гц', 'Процесор Google Tensor G3', 'Камера 50 Мп', 'Пам’ять 8/128 ГБ'],
+    specs: 'Екран 6,2" OLED 120 Гц\nПроцесор Google Tensor G3\nКамера 50 Мп\nПам’ять 8/128 ГБ',
     description: 'Чистий Android і сильна камера.',
     inStock: true,
     variants: [
@@ -95,7 +95,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 6,
+    id: 'g6',
     title: 'ASUS Zenbook 14 OLED',
     model: 'UX3405MA',
     category: 'laptop',
@@ -104,7 +104,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2026-01-12',
     image: 'images/asus-zenbook-14-800.jpg',
     imageAlt: 'Ноутбук ASUS Zenbook 14 OLED з відкритою кришкою',
-    specs: ['Екран 14" OLED', 'Процесор Intel Core Ultra 7 155H', 'Пам’ять 16 ГБ / 1 ТБ', 'Вага 1,2 кг'],
+    specs: 'Екран 14" OLED\nПроцесор Intel Core Ultra 7 155H\nПам’ять 16 ГБ / 1 ТБ\nВага 1,2 кг',
     description: 'Легкий ультрабук з OLED-екраном для роботи з текстом, кодом і фото в дорозі.',
     inStock: true,
     variants: [
@@ -113,7 +113,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 7,
+    id: 'g7',
     title: 'Xiaomi Redmi Note 13 Pro+ 5G',
     model: '23090RA98G',
     category: 'phone',
@@ -122,7 +122,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2026-11-03',
     image: 'images/redmi-note-13-pro-plus-800.jpg',
     imageAlt: 'Смартфон Xiaomi Redmi Note 13 Pro+ білого кольору, вигляд спереду і ззаду',
-    specs: ['Екран 6,67" AMOLED 120 Гц', 'Процесор Dimensity 7200-Ultra', 'Камера 200 Мп', 'Пам’ять 8/256 ГБ'],
+    specs: 'Екран 6,67" AMOLED 120 Гц\nПроцесор Dimensity 7200-Ultra\nКамера 200 Мп\nПам’ять 8/256 ГБ',
     description: 'Смартфон середнього класу з вигнутим AMOLED-екраном, камерою на 200 Мп, захистом IP68 і зарядкою на 120 Вт.',
     inStock: true,
     variants: [
@@ -131,7 +131,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 8,
+    id: 'g8',
     title: 'Acer Swift Go 14 AI Copilot+ PC на Snapdragon X Plus',
     model: 'SFG14-01',
     category: 'laptop',
@@ -140,7 +140,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2026-12-01',
     image: 'images/acer-swift-go-14-ai-800.jpg',
     imageAlt: 'Ноутбук Acer Swift Go 14 AI синього кольору з відкритою кришкою',
-    specs: ['Екран 14,5" IPS 120 Гц', 'Процесор Snapdragon X Plus', 'Пам’ять 16 ГБ / 512 ГБ', 'Вага 1,32 кг'],
+    specs: 'Екран 14,5" IPS 120 Гц\nПроцесор Snapdragon X Plus\nПам’ять 16 ГБ / 512 ГБ\nВага 1,32 кг',
     description: 'Легкий ноутбук на ARM-процесорі з нейроблоком для функцій Copilot+ і батареєю на понад 16 годин роботи.',
     inStock: true,
     variants: [
@@ -149,7 +149,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 9,
+    id: 'g9',
     title: 'Ігровий ноутбук Lenovo LOQ 15',
     model: '15IRX9',
     category: 'laptop',
@@ -158,7 +158,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2025-12-08',
     image: 'images/lenovo-loq-15-800.jpg',
     imageAlt: 'Ігровий ноутбук Lenovo LOQ 15 сірого кольору з відкритою кришкою',
-    specs: ['Екран 15,6" IPS 144 Гц', 'Процесор Intel Core i5-13450HX', 'Відеокарта GeForce RTX 4050', 'Вага 2,38 кг'],
+    specs: 'Екран 15,6" IPS 144 Гц\nПроцесор Intel Core i5-13450HX\nВідеокарта GeForce RTX 4050\nВага 2,38 кг',
     description: 'Недорогий ігровий ноутбук з дискретною відеокартою й екраном 144 Гц для сучасних ігор на середніх і високих налаштуваннях.',
     inStock: true,
     variants: [
@@ -167,7 +167,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 10,
+    id: 'g10',
     title: 'Їжак R1',
     model: 'YZH-R1',
     category: 'phone',
@@ -176,7 +176,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2026-04-18',
     image: 'images/yizhak-r1-800.jpg',
     imageAlt: 'Захищений смартфон у чорному прогумованому корпусі з помаранчевими вставками, вигляд спереду і ззаду',
-    specs: ['Екран 6,5" IPS 90 Гц', 'Захист IP68 і IP69K', 'Акумулятор 10 000 мА·год', 'Вага 340 г'],
+    specs: 'Екран 6,5" IPS 90 Гц\nЗахист IP68 і IP69K\nАкумулятор 10 000 мА·год\nВага 340 г',
     description: 'Захищений смартфон для роботи надворі: витримує падіння, пил і воду, а батареї вистачає на кілька днів.',
     inStock: true,
     variants: [
@@ -185,7 +185,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 11,
+    id: 'g11',
     title: 'Ґудзик Mini',
     model: 'GDZ-M1',
     category: 'headphones',
@@ -194,7 +194,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2026-07-22',
     image: 'images/gudzyk-mini-800.jpg',
     imageAlt: 'Чорні навушники-вкладки з силіконовими фіксаторами біля круглого зарядного кейса',
-    specs: ['Bluetooth 5.3', 'Захист IPX4', 'До 8 годин роботи, до 32 з кейсом', 'Вага навушника 3,6 г'],
+    specs: 'Bluetooth 5.3\nЗахист IPX4\nДо 8 годин роботи, до 32 з кейсом\nВага навушника 3,6 г',
     description: 'Крихітні вкладки розміром з ґудзик для музики й дзвінків, які майже не відчуваються у вухах.',
     inStock: true,
     variants: [
@@ -203,7 +203,7 @@ export const devices: readonly Gadget[] = [
     ],
   },
   {
-    id: 12,
+    id: 'g12',
     title: 'Єнот H2',
     model: 'YNT-H2',
     category: 'headphones',
@@ -212,7 +212,7 @@ export const devices: readonly Gadget[] = [
     addedAt: '2026-09-30',
     image: 'images/yenot-h2-800.jpg',
     imageAlt: 'Бездротові навушники темно-сірого кольору, одну чашку повернуто горизонтально',
-    specs: ['Bluetooth 5.4', 'Накладні, складаються', 'До 60 годин роботи', 'Вага 190 г'],
+    specs: 'Bluetooth 5.4\nНакладні, складаються\nДо 60 годин роботи\nВага 190 г',
     description: 'Легкі накладні навушники з великою автономністю, які складаються й поміщаються в кишеню рюкзака.',
     inStock: false,
     variants: [

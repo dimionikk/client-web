@@ -43,7 +43,7 @@ export function formDataToItem(data, existing = null) {
             addedAt: readText(data, 'addedAt'),
             image: toImagePath(data.get('image'), existing?.image ?? null),
             imageAlt: toOptionalText(readText(data, 'imageAlt')),
-            specs: toLines(readText(data, 'specs')),
+            specs: toLines(readText(data, 'specs')).join('\n'),
             description: toOptionalText(readText(data, 'description')),
             inStock: data.has('inStock'),
             variants: existing?.variants ?? [],
@@ -52,7 +52,7 @@ export function formDataToItem(data, existing = null) {
 }
 function toFieldValues(item) {
     return new Map([
-        ['id', String(item.id)],
+        ['id', item.id],
         ['title', item.title],
         ['model', item.model],
         ['category', item.category],
@@ -61,7 +61,7 @@ function toFieldValues(item) {
         ['addedAt', item.addedAt],
         ['image', ''],
         ['imageAlt', item.imageAlt ?? ''],
-        ['specs', item.specs.join('\n')],
+        ['specs', item.specs],
         ['description', item.description ?? ''],
     ]);
 }

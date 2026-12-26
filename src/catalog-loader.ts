@@ -23,8 +23,8 @@ export interface CatalogPage {
   template: HTMLTemplateElement;
   status: HTMLElement;
   statsList: HTMLElement;
-  favorites: ReadonlySet<number>;
-  compared: ReadonlySet<number>;
+  favorites: ReadonlySet<string>;
+  compared: ReadonlySet<string>;
 }
 
 export const REQUEST_TIMEOUT_MS = 5000;

@@ -2,7 +2,7 @@ import type { Gadget } from './gadget.js';
 
 export interface ValidationContext {
   items: readonly Gadget[];
-  currentId: number | null;
+  currentId: string | null;
   today: string;
   image: string;
   currentImage: string | null;

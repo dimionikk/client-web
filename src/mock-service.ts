@@ -80,7 +80,7 @@ export function createMockService(options: MockOptions = DEFAULT_MOCK_OPTIONS): 
       return parseList(await respond(items, options, signal), isGadget);
     },
     async getReviews(gadgetId, signal): Promise<readonly Review[]> {
-      const items = reviews.filter((review) => String(review.gadgetId) === gadgetId);
+      const items = reviews.filter((review) => review.gadgetId === gadgetId);
       return parseList(await respond(items, options, signal), isReview);
     },
   };

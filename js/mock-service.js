@@ -59,7 +59,7 @@ export function createMockService(options = DEFAULT_MOCK_OPTIONS) {
             return parseList(await respond(items, options, signal), isGadget);
         },
         async getReviews(gadgetId, signal) {
-            const items = reviews.filter((review) => String(review.gadgetId) === gadgetId);
+            const items = reviews.filter((review) => review.gadgetId === gadgetId);
             return parseList(await respond(items, options, signal), isReview);
         },
     };

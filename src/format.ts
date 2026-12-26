@@ -126,6 +126,10 @@ export function formatNoResults(query: string, category: FilterState['category']
   return text.charAt(0).toLocaleUpperCase('uk-UA') + text.slice(1);
 }
 
+export function splitSpecs(specs: string): string[] {
+  return specs.split('\n').filter((line) => line !== '');
+}
+
 export function formatRating(rating: number): string {
   return `Оцінка ${rating} з 5`;
 }
@@ -138,8 +142,8 @@ export function formatPageTitle(name: string): string {
   return `${name} – GadgetHub`;
 }
 
-export function buildDetailsUrl(id: number, baseUrl: string): string {
+export function buildDetailsUrl(id: string, baseUrl: string): string {
   const url = new URL('details.html', baseUrl);
-  url.searchParams.set('id', String(id));
+  url.searchParams.set('id', id);
   return url.href;
 }

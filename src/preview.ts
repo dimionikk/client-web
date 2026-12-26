@@ -5,9 +5,9 @@ import type { CardView } from './card.js';
 import { requireElement } from './dom.js';
 import type { Gadget, NewGadget } from './types/gadget.js';
 
-export type PreviewItem = NewGadget & { id: number | null };
+export type PreviewItem = NewGadget & { id: string | null };
 
-const NEW_ITEM_ID = 0;
+const NEW_ITEM_ID = 'new';
 
 const PREVIEW_CONTEXT: CardActionContext = {
   favorites: new Set(),

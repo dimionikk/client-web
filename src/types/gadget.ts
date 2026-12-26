@@ -9,7 +9,7 @@ export interface Variant {
 }
 
 export interface Gadget {
-  readonly id: number;
+  readonly id: string;
   title: string;
   model: string;
   category: DeviceType;
@@ -18,7 +18,7 @@ export interface Gadget {
   addedAt: string;
   image: string | null;
   imageAlt: string | null;
-  specs: readonly string[];
+  specs: string;
   description: string | null;
   inStock: boolean;
   variants: readonly Variant[];

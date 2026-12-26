@@ -1,5 +1,4 @@
 import { requireElement } from './dom.js';
-import { parseOptionalNumber } from './form-values.js';
 import { formatCompareCount, formatCompareLimit, formatFavoritesCount } from './format.js';
 export const CARD_ACTIONS = ['favorite', 'toggle-description', 'compare'];
 export const COMPARE_LIMIT = 3;
@@ -68,8 +67,8 @@ export function handleCatalogClick(event, list, context) {
     if (!(card instanceof HTMLElement) || !isCardAction(action)) {
         return;
     }
-    const id = parseOptionalNumber(card.dataset.id ?? '');
-    if (id === null) {
+    const id = card.dataset.id;
+    if (!id) {
         return;
     }
     runAction(action, { button, card, id }, context);

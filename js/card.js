@@ -1,11 +1,11 @@
 import { requireElement } from './dom.js';
-import { buildDetailsUrl, formatCategory, formatDate, formatPrice, formatStock, } from './format.js';
+import { buildDetailsUrl, formatCategory, formatDate, formatPrice, formatStock, splitSpecs, } from './format.js';
 import { createHighlightedText } from './highlight.js';
 export function createCard(item, template, view) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.device-list__item', HTMLLIElement, fragment);
     const card = requireElement('.device-card', HTMLElement, listItem);
-    card.dataset.id = String(item.id);
+    card.dataset.id = item.id;
     card.querySelector('.device-card__favorite')
         ?.setAttribute('aria-pressed', String(view.favorites.has(item.id)));
     card.querySelector('.device-card__compare')
@@ -28,7 +28,7 @@ export function createCard(item, template, view) {
     added.dateTime = item.addedAt;
     added.textContent = formatDate(item.addedAt);
     const specs = requireElement('.device-card__specs', HTMLDListElement, card);
-    for (const spec of item.specs) {
+    for (const spec of splitSpecs(item.specs)) {
         const value = document.createElement('dd');
         value.textContent = spec;
         specs.append(value);

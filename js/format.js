@@ -96,6 +96,9 @@ export function formatNoResults(query, category) {
     const text = [...conditions, 'нічого не знайдено.'].join(' ');
     return text.charAt(0).toLocaleUpperCase('uk-UA') + text.slice(1);
 }
+export function splitSpecs(specs) {
+    return specs.split('\n').filter((line) => line !== '');
+}
 export function formatRating(rating) {
     return `Оцінка ${rating} з 5`;
 }
@@ -107,7 +110,7 @@ export function formatPageTitle(name) {
 }
 export function buildDetailsUrl(id, baseUrl) {
     const url = new URL('details.html', baseUrl);
-    url.searchParams.set('id', String(id));
+    url.searchParams.set('id', id);
     return url.href;
 }
 //# sourceMappingURL=format.js.map

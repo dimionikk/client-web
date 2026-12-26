@@ -5,13 +5,14 @@ import {
   formatDate,
   formatPrice,
   formatStock,
+  splitSpecs,
 } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import type { Gadget } from './types/gadget.js';
 
 export interface CardView {
-  favorites: ReadonlySet<number>;
-  compared: ReadonlySet<number>;
+  favorites: ReadonlySet<string>;
+  compared: ReadonlySet<string>;
   query: string;
 }
 
@@ -24,7 +25,7 @@ export function createCard(
   const listItem = requireElement('.device-list__item', HTMLLIElement, fragment);
   const card = requireElement('.device-card', HTMLElement, listItem);
 
-  card.dataset.id = String(item.id);
+  card.dataset.id = item.id;
 
   card.querySelector('.device-card__favorite')
     ?.setAttribute('aria-pressed', String(view.favorites.has(item.id)));
@@ -52,7 +53,7 @@ export function createCard(
   added.textContent = formatDate(item.addedAt);
 
   const specs = requireElement('.device-card__specs', HTMLDListElement, card);
-  for (const spec of item.specs) {
+  for (const spec of splitSpecs(item.specs)) {
     const value = document.createElement('dd');
     value.textContent = spec;
     specs.append(value);

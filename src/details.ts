@@ -9,6 +9,7 @@ import {
   formatPageTitle,
   formatPrice,
   formatStock,
+  splitSpecs,
 } from './format.js';
 import { renderReviews } from './reviews.js';
 import type { Gadget, Variant } from './types/gadget.js';
@@ -117,7 +118,7 @@ function renderDetails(
   added.textContent = formatDate(device.addedAt);
 
   const specs = requireElement('.details__specs', HTMLUListElement, fragment);
-  for (const spec of device.specs) {
+  for (const spec of splitSpecs(device.specs)) {
     const item = document.createElement('li');
     item.textContent = spec;
     specs.append(item);

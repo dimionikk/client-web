@@ -1,7 +1,7 @@
 import { handleCatalogClick } from './actions.js';
 import { createCard } from './card.js';
 import { requireElement } from './dom.js';
-const NEW_ITEM_ID = 0;
+const NEW_ITEM_ID = 'new';
 const PREVIEW_CONTEXT = {
     favorites: new Set(),
     compared: new Set(),

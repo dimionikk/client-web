@@ -1,5 +1,4 @@
 import { requireElement } from './dom.js';
-import { parseOptionalNumber } from './form-values.js';
 import { formatCompareCount, formatCompareLimit, formatFavoritesCount } from './format.js';
 
 export const CARD_ACTIONS = ['favorite', 'toggle-description', 'compare'] as const;
@@ -9,8 +8,8 @@ export type CardAction = (typeof CARD_ACTIONS)[number];
 export const COMPARE_LIMIT = 3;
 
 export interface CardActionContext {
-  favorites: Set<number>;
-  compared: Set<number>;
+  favorites: Set<string>;
+  compared: Set<string>;
   favoritesCounter: HTMLElement | null;
   compareStatus: HTMLElement | null;
 }
@@ -18,18 +17,18 @@ export interface CardActionContext {
 interface CardTarget {
   button: HTMLButtonElement;
   card: HTMLElement;
-  id: number;
+  id: string;
 }
 
 export function isCardAction(value: string | undefined): value is CardAction {
   return CARD_ACTIONS.some((action) => action === value);
 }
 
-export function canCompare(compared: ReadonlySet<number>, id: number): boolean {
+export function canCompare(compared: ReadonlySet<string>, id: string): boolean {
   return compared.has(id) || compared.size < COMPARE_LIMIT;
 }
 
-function toggleSelection(button: HTMLButtonElement, selected: Set<number>, id: number): void {
+function toggleSelection(button: HTMLButtonElement, selected: Set<string>, id: string): void {
   if (selected.has(id)) {
     selected.delete(id);
   } else {
@@ -38,7 +37,7 @@ function toggleSelection(button: HTMLButtonElement, selected: Set<number>, id: n
   button.setAttribute('aria-pressed', String(selected.has(id)));
 }
 
-function toggleCompare(button: HTMLButtonElement, compared: Set<number>, id: number): string {
+function toggleCompare(button: HTMLButtonElement, compared: Set<string>, id: string): string {
   if (!canCompare(compared, id)) {
     return formatCompareLimit(COMPARE_LIMIT);
   }
@@ -95,8 +94,8 @@ export function handleCatalogClick(event: MouseEvent, list: HTMLElement, context
     return;
   }
 
-  const id = parseOptionalNumber(card.dataset.id ?? '');
-  if (id === null) {
+  const id = card.dataset.id;
+  if (!id) {
     return;
   }
   runAction(action, { button, card, id }, context);

@@ -1,3 +1,4 @@
+import { splitSpecs } from './format.js';
 import type { FilterState, SortKey } from './types/filter-state.js';
 import type { DeviceType, Gadget, GadgetSuggestion } from './types/gadget.js';
 
@@ -28,7 +29,7 @@ export function matchesQuery(item: Gadget, query: string): boolean {
   if (needle === '') {
     return true;
   }
-  return [item.title, ...item.specs].some((text) => normalize(text).includes(needle));
+  return [item.title, ...splitSpecs(item.specs)].some((text) => normalize(text).includes(needle));
 }
 
 export function filterByQuery(items: readonly Gadget[], query: string): Gadget[] {
@@ -104,17 +105,12 @@ export function countByCategory(items: readonly Gadget[]): Record<DeviceType, nu
   }), createEmptyCounts());
 }
 
-export function findById<T extends { id: number }>(items: readonly T[], id: number): T | undefined {
+export function findById<T extends { id: string }>(items: readonly T[], id: string): T | undefined {
   return items.find((item) => item.id === id);
 }
 
-function parseItemId(id: string | null): number | null {
-  return id !== null && /^[1-9]\d*$/.test(id) ? Number(id) : null;
-}
-
 export function lookupItem(items: readonly Gadget[], id: string | null): LookupResult {
-  const itemId = parseItemId(id);
-  const item = itemId === null ? undefined : findById(items, itemId);
+  const item = id === null ? undefined : findById(items, id);
   return item === undefined
     ? { status: 'not-found', id }
     : { status: 'found', item };

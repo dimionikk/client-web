@@ -1,7 +1,7 @@
 import { handleCatalogClick } from './actions.js';
 import { createCard } from './card.js';
 import { requireElement } from './dom.js';
-import { formatCategory, formatDate, formatPageTitle, formatPrice, formatStock, } from './format.js';
+import { formatCategory, formatDate, formatPageTitle, formatPrice, formatStock, splitSpecs, } from './format.js';
 import { renderReviews } from './reviews.js';
 export const NOT_FOUND_TITLE = 'Позицію не знайдено';
 const LOAD_FAILURE_TITLE = 'Не вдалося завантажити пристрій';
@@ -71,7 +71,7 @@ function renderDetails({ item: device, reviews, sameCategory, similar }, { conta
     added.dateTime = device.addedAt;
     added.textContent = formatDate(device.addedAt);
     const specs = requireElement('.details__specs', HTMLUListElement, fragment);
-    for (const spec of device.specs) {
+    for (const spec of splitSpecs(device.specs)) {
         const item = document.createElement('li');
         item.textContent = spec;
         specs.append(item);
