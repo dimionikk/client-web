@@ -1,7 +1,8 @@
 import { handleCatalogClick } from './actions.js';
 import type { CardActionContext } from './actions.js';
 import { loadCatalog, needsReload, showCatalog } from './catalog-loader.js';
-import type { CatalogPage, CatalogSession } from './catalog-loader.js';
+import type { CatalogSession } from './catalog-loader.js';
+import type { CatalogView } from './catalog-view.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { parseFilterState, readFilterState, syncUrl, writeFilterState } from './filters.js';
@@ -26,11 +27,18 @@ const cardActions: CardActionContext = {
   compareStatus: requireElement('#compare-status', HTMLParagraphElement),
 };
 
-const page: CatalogPage = {
+const view: CatalogView = {
   list,
-  template: requireElement('#device-card-template', HTMLTemplateElement),
+  cardTemplate: requireElement('#device-card-template', HTMLTemplateElement),
+  skeletonTemplate: requireElement('#skeleton-card-template', HTMLTemplateElement),
   status: requireElement('#catalog-status', HTMLParagraphElement),
   statsList: requireElement('#stats-list', HTMLDListElement),
+  empty: requireElement('#catalog-empty', HTMLDivElement),
+  emptyMessage: requireElement('#catalog-empty-message', HTMLParagraphElement),
+  resetButton: requireElement('#catalog-reset', HTMLButtonElement),
+  error: requireElement('#catalog-error', HTMLDivElement),
+  errorMessage: requireElement('#catalog-error-message', HTMLParagraphElement),
+  retryButton: requireElement('#catalog-retry', HTMLButtonElement),
   favorites: cardActions.favorites,
   compared: cardActions.compared,
 };
@@ -43,7 +51,7 @@ const session: CatalogSession = {
 function reload(state: FilterState): void {
   session.state = state;
   syncUrl(state);
-  void loadCatalog(service, page, session, nextSignal());
+  void loadCatalog(service, view, session, nextSignal());
 }
 
 function applyForm(): void {
@@ -54,7 +62,7 @@ function applyForm(): void {
   }
   session.state = state;
   syncUrl(state);
-  showCatalog(page, session);
+  showCatalog(view, session);
 }
 
 const applyFormLater = debounce(applyForm, SEARCH_DELAY_MS);
@@ -76,10 +84,15 @@ form.addEventListener('submit', (event) => {
 });
 
 form.addEventListener('reset', () => {
-  if (list.contains(document.activeElement)) {
+  if (document.activeElement === view.resetButton) {
     searchField.focus();
   }
   reload(DEFAULT_STATE);
+});
+
+view.retryButton.addEventListener('click', () => {
+  view.status.focus();
+  reload(readFilterState(new FormData(form)));
 });
 
 list.addEventListener('click', (event) => handleCatalogClick(event, list, cardActions));

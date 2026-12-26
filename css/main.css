@@ -489,10 +489,6 @@
     list-style: none;
   }
 
-  .device-list[aria-busy="true"] {
-    opacity: 0.5;
-  }
-
   .device-list__item {
     display: grid;
     grid-row: span 5;
@@ -501,10 +497,7 @@
     margin: 0;
   }
 
-  .device-list__empty {
-    grid-column: 1 / -1;
-    max-inline-size: none;
-    margin: 0;
+  .notice {
     padding: var(--space-xl) var(--space-l);
     border: var(--border-width) dashed var(--color-border);
     border-radius: var(--radius-m);
@@ -512,12 +505,18 @@
     text-align: center;
   }
 
-  .device-list__message {
+  .notice--error {
+    border-style: solid;
+    border-color: var(--color-error);
+    color: var(--color-text);
+  }
+
+  .notice__message {
     max-inline-size: none;
     margin: 0;
   }
 
-  .device-list__message + .button {
+  .notice__message + .button {
     margin-block-start: var(--space-m);
   }
 
@@ -665,6 +664,69 @@
 
   .device-card:has([data-in-stock="false"]) .price {
     color: var(--color-text-muted);
+  }
+
+  /* --- Скелетна картка --- */
+
+  .device-card--skeleton::before {
+    background-color: var(--color-border-subtle);
+  }
+
+  .skeleton {
+    border-radius: var(--radius-s);
+    background-color: var(--color-border-subtle);
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+  }
+
+  .skeleton--title {
+    block-size: calc(2 * var(--font-size-l) * var(--line-height-tight));
+  }
+
+  .skeleton--image {
+    aspect-ratio: 1 / 1;
+  }
+
+  .skeleton--specs {
+    block-size: calc(3 * (var(--font-size-s) * var(--line-height) + var(--space-s)) + 8 * var(--font-size-m) * var(--line-height));
+    background-color: transparent;
+    background-image: repeating-linear-gradient(var(--color-border-subtle) 0 1rem, transparent 1rem 2rem);
+  }
+
+  .skeleton--toggle {
+    inline-size: 10rem;
+    block-size: 2.625rem;
+  }
+
+  .skeleton--badge {
+    inline-size: 5.5rem;
+    block-size: 1.6875rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .skeleton--wide {
+    inline-size: 8.5rem;
+  }
+
+  .skeleton--price {
+    inline-size: 7rem;
+    block-size: calc(var(--font-size-xl) * var(--line-height));
+  }
+
+  .skeleton--button {
+    inline-size: 7.5rem;
+    block-size: 2.625rem;
+  }
+
+  @keyframes skeleton-pulse {
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skeleton {
+      animation: none;
+    }
   }
 
   /* --- Сторінка деталей --- */

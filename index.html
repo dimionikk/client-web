@@ -100,12 +100,41 @@
 
         <section id="catalog" aria-labelledby="catalog-title">
             <h2 id="catalog-title">Пристрої</h2>
-            <p id="catalog-status" class="catalog-status" role="status"></p>
+            <p id="catalog-status" class="catalog-status" role="status" tabindex="-1"></p>
             <noscript>
                 <p>Каталог формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити пристрої.</p>
             </noscript>
+            <div id="catalog-error" class="notice notice--error" role="alert" hidden>
+                <p id="catalog-error-message" class="notice__message"></p>
+                <button id="catalog-retry" class="button" type="button">Спробувати ще раз</button>
+            </div>
+            <div id="catalog-empty" class="notice" hidden>
+                <p id="catalog-empty-message" class="notice__message"></p>
+                <button id="catalog-reset" class="button button--secondary" type="reset" form="filter-form">Скинути фільтри</button>
+            </div>
             <ul id="device-list" class="device-list"></ul>
             <p id="compare-status" class="compare-status" aria-live="polite"></p>
+            <template id="skeleton-card-template">
+                <li class="device-list__item" aria-hidden="true">
+                    <div class="device-card device-card--skeleton">
+                        <div class="skeleton skeleton--title"></div>
+                        <div class="skeleton skeleton--image"></div>
+                        <div class="skeleton skeleton--specs"></div>
+                        <div class="skeleton skeleton--toggle"></div>
+                        <div class="device-card__footer">
+                            <div class="device-card__badges">
+                                <div class="skeleton skeleton--badge"></div>
+                                <div class="skeleton skeleton--badge skeleton--wide"></div>
+                            </div>
+                            <div class="skeleton skeleton--price"></div>
+                            <div class="device-card__actions">
+                                <div class="skeleton skeleton--button"></div>
+                                <div class="skeleton skeleton--button"></div>
+                            </div>
+                        </div>
+                    </div>
+                </li>
+            </template>
             <template id="device-card-template">
                 <li class="device-list__item">
                     <article class="device-card">

@@ -18,11 +18,18 @@ const cardActions = {
     favoritesCounter: requireElement('#favorites-counter', HTMLParagraphElement),
     compareStatus: requireElement('#compare-status', HTMLParagraphElement),
 };
-const page = {
+const view = {
     list,
-    template: requireElement('#device-card-template', HTMLTemplateElement),
+    cardTemplate: requireElement('#device-card-template', HTMLTemplateElement),
+    skeletonTemplate: requireElement('#skeleton-card-template', HTMLTemplateElement),
     status: requireElement('#catalog-status', HTMLParagraphElement),
     statsList: requireElement('#stats-list', HTMLDListElement),
+    empty: requireElement('#catalog-empty', HTMLDivElement),
+    emptyMessage: requireElement('#catalog-empty-message', HTMLParagraphElement),
+    resetButton: requireElement('#catalog-reset', HTMLButtonElement),
+    error: requireElement('#catalog-error', HTMLDivElement),
+    errorMessage: requireElement('#catalog-error-message', HTMLParagraphElement),
+    retryButton: requireElement('#catalog-retry', HTMLButtonElement),
     favorites: cardActions.favorites,
     compared: cardActions.compared,
 };
@@ -33,7 +40,7 @@ const session = {
 function reload(state) {
     session.state = state;
     syncUrl(state);
-    void loadCatalog(service, page, session, nextSignal());
+    void loadCatalog(service, view, session, nextSignal());
 }
 function applyForm() {
     const state = readFilterState(new FormData(form));
@@ -43,7 +50,7 @@ function applyForm() {
     }
     session.state = state;
     syncUrl(state);
-    showCatalog(page, session);
+    showCatalog(view, session);
 }
 const applyFormLater = debounce(applyForm, SEARCH_DELAY_MS);
 form.addEventListener('input', (event) => {
@@ -60,10 +67,14 @@ form.addEventListener('submit', (event) => {
     event.preventDefault();
 });
 form.addEventListener('reset', () => {
-    if (list.contains(document.activeElement)) {
+    if (document.activeElement === view.resetButton) {
         searchField.focus();
     }
     reload(DEFAULT_STATE);
+});
+view.retryButton.addEventListener('click', () => {
+    view.status.focus();
+    reload(readFilterState(new FormData(form)));
 });
 list.addEventListener('click', (event) => handleCatalogClick(event, list, cardActions));
 writeFilterState(form, session.state);
