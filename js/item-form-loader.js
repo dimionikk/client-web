@@ -1,6 +1,7 @@
 import { NOT_FOUND_TITLE, renderNotFound, updatePageMeta } from './details.js';
-import { NotFoundError, getLoadErrorText } from './errors.js';
+import { NotFoundError } from './errors.js';
 import { connectItemForm } from './item-form.js';
+import { describeError } from './load-state.js';
 const LOADING_TEXT = 'Завантаження…';
 function showLoading({ form, status }) {
     form.inert = true;
@@ -21,7 +22,7 @@ export async function openNewItemForm(service, page) {
         finishLoading(page);
     }
     catch (error) {
-        page.status.textContent = getLoadErrorText(error);
+        page.status.textContent = describeError(error).message;
         console.error(error);
     }
 }
@@ -44,7 +45,7 @@ export async function openEditItemForm(service, id, page) {
             showNotFound(page);
             return;
         }
-        page.status.textContent = getLoadErrorText(error);
+        page.status.textContent = describeError(error).message;
         console.error(error);
     }
 }

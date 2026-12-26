@@ -1,8 +1,9 @@
 import { NOT_FOUND_TITLE, renderNotFound, updatePageMeta } from './details.js';
-import { NotFoundError, getLoadErrorText } from './errors.js';
+import { NotFoundError } from './errors.js';
 import type { GadgetService } from './gadget-service.js';
 import { connectItemForm } from './item-form.js';
 import type { ItemFormElements } from './item-form.js';
+import { describeError } from './load-state.js';
 
 export interface NewItemPage extends ItemFormElements {
   status: HTMLElement;
@@ -38,7 +39,7 @@ export async function openNewItemForm(service: GadgetService, page: NewItemPage)
     connectItemForm(page, await service.getGadgets(), null);
     finishLoading(page);
   } catch (error) {
-    page.status.textContent = getLoadErrorText(error);
+    page.status.textContent = describeError(error).message;
     console.error(error);
   }
 }
@@ -65,7 +66,7 @@ export async function openEditItemForm(
       showNotFound(page);
       return;
     }
-    page.status.textContent = getLoadErrorText(error);
+    page.status.textContent = describeError(error).message;
     console.error(error);
   }
 }

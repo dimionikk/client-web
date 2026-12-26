@@ -3,18 +3,17 @@ import type { CardActionContext } from './actions.js';
 import { loadCatalog, needsReload, showCatalog } from './catalog-loader.js';
 import type { CatalogSession } from './catalog-loader.js';
 import type { CatalogView } from './catalog-view.js';
+import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { parseFilterState, readFilterState, syncUrl, writeFilterState } from './filters.js';
 import { createLatestRequest } from './latest-request.js';
-import { createMockService, readMockOptions } from './mock-service.js';
-import { createRetryingService } from './retry-service.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 
-const service = createRetryingService(createMockService(readMockOptions(window.location.search)));
+const service = createService(new URL(window.location.href));
 const nextSignal = createLatestRequest();
 
 const form = requireElement('#filter-form', HTMLFormElement);

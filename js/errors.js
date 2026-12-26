@@ -39,9 +39,4 @@ export function isAbortError(error) {
     return isTimeoutError(error)
         || (error instanceof DOMException && error.name === 'AbortError');
 }
-export function getLoadErrorText(error) {
-    return isTimeoutError(error)
-        ? 'Сервіс відповідає надто довго. Перевірте з’єднання й спробуйте оновити сторінку.'
-        : 'Сервіс тимчасово недоступний. Спробуйте оновити сторінку за хвилину.';
-}
 //# sourceMappingURL=errors.js.map

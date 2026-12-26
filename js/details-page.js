@@ -1,9 +1,8 @@
+import { createService } from './create-service.js';
 import { openDetailsPage } from './details-loader.js';
 import { readItemId } from './details.js';
 import { requireElement } from './dom.js';
-import { createMockService, readMockOptions } from './mock-service.js';
-import { createRetryingService } from './retry-service.js';
-const service = createRetryingService(createMockService(readMockOptions(window.location.search)));
+const service = createService(new URL(window.location.href));
 const view = {
     container: requireElement('#details', HTMLDivElement),
     status: requireElement('#details-status', HTMLParagraphElement),

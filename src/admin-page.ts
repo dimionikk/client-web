@@ -1,8 +1,8 @@
+import { createService } from './create-service.js';
 import { requireElement } from './dom.js';
 import { openNewItemForm } from './item-form-loader.js';
-import { createMockService, readMockOptions } from './mock-service.js';
 
-const service = createMockService(readMockOptions(window.location.search));
+const service = createService(new URL(window.location.href));
 
 void openNewItemForm(service, {
   form: requireElement('#item-form', HTMLFormElement),
