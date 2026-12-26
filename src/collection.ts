@@ -12,6 +12,11 @@ export interface CatalogStats {
   inStock: number;
 }
 
+export interface PriceRange {
+  min: number;
+  max: number;
+}
+
 export type LookupResult =
   | { status: 'found'; item: Gadget }
   | { status: 'not-found'; id: string | null };
@@ -114,6 +119,15 @@ export function lookupItem(items: readonly Gadget[], id: string | null): LookupR
   return item === undefined
     ? { status: 'not-found', id }
     : { status: 'found', item };
+}
+
+export function getSimilarPriceRange(price: number): PriceRange {
+  const difference = price * SIMILAR_PRICE_RANGE;
+  return { min: price - difference, max: price + difference };
+}
+
+export function filterByPrice(items: readonly Gadget[], { min, max }: PriceRange): Gadget[] {
+  return items.filter((item) => item.price >= min && item.price <= max);
 }
 
 export function findSimilar(

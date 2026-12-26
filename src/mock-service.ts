@@ -1,4 +1,4 @@
-import { filterByCategory, filterByQuery, lookupItem } from './collection.js';
+import { filterByCategory, filterByPrice, filterByQuery, lookupItem } from './collection.js';
 import { devices } from './data.js';
 import { delay } from './delay.js';
 import { NotFoundError, ServiceError } from './errors.js';
@@ -73,6 +73,10 @@ export function createMockService(options: MockOptions = DEFAULT_MOCK_OPTIONS): 
     },
     async getGadgetsByCategory(category, signal): Promise<readonly Gadget[]> {
       const items = filterByCategory(devices, category);
+      return parseList(await respond(items, options, signal), isGadget);
+    },
+    async getGadgetsByPrice(category, range, signal): Promise<readonly Gadget[]> {
+      const items = filterByPrice(filterByCategory(devices, category), range);
       return parseList(await respond(items, options, signal), isGadget);
     },
     async searchGadgets(query, signal): Promise<readonly Gadget[]> {

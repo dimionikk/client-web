@@ -77,6 +77,13 @@ export function lookupItem(items, id) {
         ? { status: 'not-found', id }
         : { status: 'found', item };
 }
+export function getSimilarPriceRange(price) {
+    const difference = price * SIMILAR_PRICE_RANGE;
+    return { min: price - difference, max: price + difference };
+}
+export function filterByPrice(items, { min, max }) {
+    return items.filter((item) => item.price >= min && item.price <= max);
+}
 export function findSimilar(items, target, limit) {
     const getDifference = (item) => Math.abs(item.price - target.price);
     return items
