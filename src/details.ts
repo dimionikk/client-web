@@ -14,21 +14,14 @@ import {
 import { renderReviews } from './reviews.js';
 import type { Gadget, Variant } from './types/gadget.js';
 
-export interface DetailsPageElements {
+export interface DetailsTarget {
   container: HTMLElement;
-  status: HTMLElement;
-  breadcrumb: HTMLElement;
   detailsTemplate: HTMLTemplateElement;
   reviewTemplate: HTMLTemplateElement;
   cardTemplate: HTMLTemplateElement;
-  notFoundTemplate: HTMLTemplateElement;
-  failureTemplate: HTMLTemplateElement;
 }
 
 export const NOT_FOUND_TITLE = 'Позицію не знайдено';
-
-const LOAD_FAILURE_TITLE = 'Не вдалося завантажити пристрій';
-const LOADING_TEXT = 'Завантаження…';
 
 export function readItemId(search: string): string | null {
   return new URLSearchParams(search).get('id');
@@ -85,9 +78,9 @@ function renderSimilar(
   list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
 
-function renderDetails(
+export function renderDetails(
   { item: device, reviews, sameCategory, similar }: DetailsData,
-  { container, detailsTemplate, reviewTemplate, cardTemplate }: DetailsPageElements,
+  { container, detailsTemplate, reviewTemplate, cardTemplate }: DetailsTarget,
 ): void {
   const fragment = document.importNode(detailsTemplate.content, true);
 
@@ -160,35 +153,4 @@ export function renderNotFound(container: HTMLElement, template: HTMLTemplateEle
 export function updatePageMeta(title: string, breadcrumb: HTMLElement): void {
   document.title = formatPageTitle(title);
   breadcrumb.textContent = title;
-}
-
-function finishLoading({ container, status }: DetailsPageElements): void {
-  container.removeAttribute('aria-busy');
-  status.textContent = '';
-}
-
-export function renderLoading({ container, status }: DetailsPageElements): void {
-  container.setAttribute('aria-busy', 'true');
-  status.textContent = LOADING_TEXT;
-}
-
-export function renderDetailsPage(data: DetailsData, page: DetailsPageElements): void {
-  renderDetails(data, page);
-  updatePageMeta(data.item.title, page.breadcrumb);
-  finishLoading(page);
-}
-
-export function renderNotFoundPage(page: DetailsPageElements): void {
-  renderNotFound(page.container, page.notFoundTemplate);
-  updatePageMeta(NOT_FOUND_TITLE, page.breadcrumb);
-  finishLoading(page);
-}
-
-export function renderLoadFailure(page: DetailsPageElements, text: string): void {
-  const fragment = document.importNode(page.failureTemplate.content, true);
-  requireElement('.load-failure__title', HTMLHeadingElement, fragment).textContent = LOAD_FAILURE_TITLE;
-  requireElement('.load-failure__text', HTMLParagraphElement, fragment).textContent = text;
-  page.container.replaceChildren(fragment);
-  updatePageMeta(LOAD_FAILURE_TITLE, page.breadcrumb);
-  finishLoading(page);
 }

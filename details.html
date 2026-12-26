@@ -42,7 +42,15 @@
             <p>Сторінка формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити дані пристрою.</p>
         </noscript>
 
-        <p id="details-status" class="load-status" role="status"></p>
+        <p id="details-status" class="load-status" role="status" tabindex="-1"></p>
+        <div id="details-error" hidden>
+            <h1>Не вдалося завантажити пристрій</h1>
+            <div class="notice notice--error" role="alert">
+                <p id="details-error-message" class="notice__message"></p>
+                <button id="details-retry" class="button" type="button">Спробувати ще раз</button>
+            </div>
+            <p><a href="index.html">Повернутися до каталогу</a></p>
+        </div>
         <div id="details" class="details"></div>
 
         <template id="details-template">
@@ -257,12 +265,6 @@
                     </div>
                 </article>
             </li>
-        </template>
-
-        <template id="load-failure-template">
-            <h1 class="load-failure__title"></h1>
-            <p class="load-failure__text" role="alert"></p>
-            <p><a href="index.html">Повернутися до каталогу</a></p>
         </template>
 
         <template id="not-found-template">

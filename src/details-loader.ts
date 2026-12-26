@@ -1,14 +1,10 @@
-import { findSimilar } from './collection.js';
-import {
-  renderDetailsPage,
-  renderLoading,
-  renderLoadFailure,
-  renderNotFoundPage,
-} from './details.js';
-import type { DetailsPageElements } from './details.js';
-import { NotFoundError, getLoadErrorText } from './errors.js';
+import { findSimilar, getSimilarPriceRange } from './collection.js';
+import { renderDetailsState } from './details-view.js';
+import type { DetailsView } from './details-view.js';
+import { NotFoundError } from './errors.js';
 import { connectReviewForm } from './feedback.js';
 import type { GadgetService } from './gadget-service.js';
+import { describeError } from './load-state.js';
 import type { Gadget } from './types/gadget.js';
 import type { Review } from './types/review.js';
 
@@ -34,36 +30,39 @@ export async function loadDetails(
     throw itemResult.reason;
   }
   const item = itemResult.value;
-  const sameCategory = await service.getGadgetsByCategory(item.category, signal);
+  const [sameCategory, inPriceRange] = await Promise.all([
+    service.getGadgetsByCategory(item.category, signal),
+    service.getGadgetsByPrice(item.category, getSimilarPriceRange(item.price), signal),
+  ]);
   return {
     item,
     reviews: reviewsResult.status === 'fulfilled' ? reviewsResult.value : null,
     sameCategory,
-    similar: findSimilar(sameCategory, item, SIMILAR_LIMIT),
+    similar: findSimilar(inPriceRange, item, SIMILAR_LIMIT),
   };
 }
 
 export async function openDetailsPage(
   service: GadgetService,
   id: string | null,
-  page: DetailsPageElements,
+  view: DetailsView,
 ): Promise<void> {
   if (!id) {
-    renderNotFoundPage(page);
+    renderDetailsState(view, { status: 'not-found' });
     return;
   }
   const startedAt = performance.now();
-  renderLoading(page);
+  renderDetailsState(view, { status: 'loading' });
   try {
-    renderDetailsPage(await loadDetails(service, id), page);
+    renderDetailsState(view, { status: 'success', data: await loadDetails(service, id) });
     connectReviewForm();
     console.log(`Сторінку деталей завантажено за ${Math.round(performance.now() - startedAt)} мс`);
   } catch (error) {
     if (error instanceof NotFoundError) {
-      renderNotFoundPage(page);
+      renderDetailsState(view, { status: 'not-found' });
       return;
     }
-    renderLoadFailure(page, getLoadErrorText(error));
+    renderDetailsState(view, { status: 'error', ...describeError(error) });
     console.error(error);
   }
 }

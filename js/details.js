@@ -4,8 +4,6 @@ import { requireElement } from './dom.js';
 import { formatCategory, formatDate, formatPageTitle, formatPrice, formatStock, splitSpecs, } from './format.js';
 import { renderReviews } from './reviews.js';
 export const NOT_FOUND_TITLE = 'Позицію не знайдено';
-const LOAD_FAILURE_TITLE = 'Не вдалося завантажити пристрій';
-const LOADING_TEXT = 'Завантаження…';
 export function readItemId(search) {
     return new URLSearchParams(search).get('id');
 }
@@ -47,7 +45,7 @@ function renderSimilar(root, similar, template) {
     list.append(...similar.map((item) => createCard(item, template, { ...context, query: '' })));
     list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
-function renderDetails({ item: device, reviews, sameCategory, similar }, { container, detailsTemplate, reviewTemplate, cardTemplate }) {
+export function renderDetails({ item: device, reviews, sameCategory, similar }, { container, detailsTemplate, reviewTemplate, cardTemplate }) {
     const fragment = document.importNode(detailsTemplate.content, true);
     requireElement('.details__title', HTMLHeadingElement, fragment).textContent = device.title;
     if (device.image === null) {
@@ -104,31 +102,5 @@ export function renderNotFound(container, template) {
 export function updatePageMeta(title, breadcrumb) {
     document.title = formatPageTitle(title);
     breadcrumb.textContent = title;
-}
-function finishLoading({ container, status }) {
-    container.removeAttribute('aria-busy');
-    status.textContent = '';
-}
-export function renderLoading({ container, status }) {
-    container.setAttribute('aria-busy', 'true');
-    status.textContent = LOADING_TEXT;
-}
-export function renderDetailsPage(data, page) {
-    renderDetails(data, page);
-    updatePageMeta(data.item.title, page.breadcrumb);
-    finishLoading(page);
-}
-export function renderNotFoundPage(page) {
-    renderNotFound(page.container, page.notFoundTemplate);
-    updatePageMeta(NOT_FOUND_TITLE, page.breadcrumb);
-    finishLoading(page);
-}
-export function renderLoadFailure(page, text) {
-    const fragment = document.importNode(page.failureTemplate.content, true);
-    requireElement('.load-failure__title', HTMLHeadingElement, fragment).textContent = LOAD_FAILURE_TITLE;
-    requireElement('.load-failure__text', HTMLParagraphElement, fragment).textContent = text;
-    page.container.replaceChildren(fragment);
-    updatePageMeta(LOAD_FAILURE_TITLE, page.breadcrumb);
-    finishLoading(page);
 }
 //# sourceMappingURL=details.js.map

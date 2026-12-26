@@ -4,7 +4,6 @@ import { applyFilters, normalize } from './collection.js';
 import type { GadgetService } from './gadget-service.js';
 import { describeError, toListState } from './load-state.js';
 import type { LoadState } from './load-state.js';
-import { requestWithRetry } from './retry.js';
 import type { FilterState } from './types/filter-state.js';
 import type { Gadget } from './types/gadget.js';
 
@@ -34,10 +33,7 @@ export async function loadCatalog(
   session.data = { status: 'loading' };
   showCatalog(view, session);
   try {
-    session.data = toListState(await requestWithRetry(
-      (requestSignal) => service.searchGadgets(query, requestSignal),
-      signal,
-    ));
+    session.data = toListState(await service.searchGadgets(query, signal));
   } catch (error) {
     if (signal.aborted) {
       return;

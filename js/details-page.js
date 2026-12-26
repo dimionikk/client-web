@@ -2,8 +2,9 @@ import { openDetailsPage } from './details-loader.js';
 import { readItemId } from './details.js';
 import { requireElement } from './dom.js';
 import { createMockService, readMockOptions } from './mock-service.js';
-const service = createMockService(readMockOptions(window.location.search));
-void openDetailsPage(service, readItemId(window.location.search), {
+import { createRetryingService } from './retry-service.js';
+const service = createRetryingService(createMockService(readMockOptions(window.location.search)));
+const view = {
     container: requireElement('#details', HTMLDivElement),
     status: requireElement('#details-status', HTMLParagraphElement),
     breadcrumb: requireElement('#breadcrumb-current', HTMLLIElement),
@@ -11,6 +12,16 @@ void openDetailsPage(service, readItemId(window.location.search), {
     reviewTemplate: requireElement('#review-template', HTMLTemplateElement),
     cardTemplate: requireElement('#device-card-template', HTMLTemplateElement),
     notFoundTemplate: requireElement('#not-found-template', HTMLTemplateElement),
-    failureTemplate: requireElement('#load-failure-template', HTMLTemplateElement),
+    error: requireElement('#details-error', HTMLDivElement),
+    errorMessage: requireElement('#details-error-message', HTMLParagraphElement),
+    retryButton: requireElement('#details-retry', HTMLButtonElement),
+};
+function open() {
+    void openDetailsPage(service, readItemId(window.location.search), view);
+}
+view.retryButton.addEventListener('click', () => {
+    view.status.focus();
+    open();
 });
+open();
 //# sourceMappingURL=details-page.js.map

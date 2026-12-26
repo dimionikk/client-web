@@ -88,7 +88,6 @@ export function findSimilar(items, target, limit) {
     const getDifference = (item) => Math.abs(item.price - target.price);
     return items
         .filter((item) => item.id !== target.id)
-        .filter((item) => getDifference(item) <= target.price * SIMILAR_PRICE_RANGE)
         .toSorted((a, b) => getDifference(a) - getDifference(b))
         .slice(0, limit);
 }

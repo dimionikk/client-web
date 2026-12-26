@@ -1,7 +1,6 @@
 import { renderCatalogState } from './catalog-view.js';
 import { applyFilters, normalize } from './collection.js';
 import { describeError, toListState } from './load-state.js';
-import { requestWithRetry } from './retry.js';
 export function needsReload({ state, data }, nextState) {
     return data.status === 'error' || normalize(nextState.query) !== normalize(state.query);
 }
@@ -16,7 +15,7 @@ export async function loadCatalog(service, view, session, signal) {
     session.data = { status: 'loading' };
     showCatalog(view, session);
     try {
-        session.data = toListState(await requestWithRetry((requestSignal) => service.searchGadgets(query, requestSignal), signal));
+        session.data = toListState(await service.searchGadgets(query, signal));
     }
     catch (error) {
         if (signal.aborted) {

@@ -52,7 +52,7 @@ export async function retry<T>(
 
 export function requestWithRetry<T>(
   request: (signal: AbortSignal) => Promise<T>,
-  signal: AbortSignal,
+  signal?: AbortSignal,
 ): Promise<T> {
   return retry(() => request(withTimeout(signal, REQUEST_TIMEOUT_MS)), {
     attempts: RETRY_ATTEMPTS,

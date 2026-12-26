@@ -498,6 +498,7 @@
   }
 
   .notice {
+    margin-block: var(--space-m);
     padding: var(--space-xl) var(--space-l);
     border: var(--border-width) dashed var(--color-border);
     border-radius: var(--radius-m);

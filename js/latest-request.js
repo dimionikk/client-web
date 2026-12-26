@@ -7,6 +7,7 @@ export function createLatestRequest() {
     };
 }
 export function withTimeout(signal, ms) {
-    return AbortSignal.any([signal, AbortSignal.timeout(ms)]);
+    const timeout = AbortSignal.timeout(ms);
+    return signal === undefined ? timeout : AbortSignal.any([signal, timeout]);
 }
 //# sourceMappingURL=latest-request.js.map
