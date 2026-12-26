@@ -1,4 +1,4 @@
-import { ServiceError } from './errors.js';
+import { ParseError } from './errors.js';
 import { isDeviceType, isRating } from './guards.js';
 import type { Gadget, Variant } from './types/gadget.js';
 import type { Review } from './types/review.js';
@@ -58,13 +58,21 @@ export function isReview(value: unknown): value is Review {
     && isDateText(value.createdAt);
 }
 
+function parseJson(json: string): unknown {
+  try {
+    return JSON.parse(json);
+  } catch (error) {
+    throw new ParseError({ cause: error });
+  }
+}
+
 export function parseList<T>(
   json: string,
   isItem: (value: unknown) => value is T,
 ): T[] {
-  const data: unknown = JSON.parse(json);
+  const data = parseJson(json);
   if (!Array.isArray(data)) {
-    return [];
+    throw new ParseError();
   }
   const values: readonly unknown[] = data;
   return values.filter(isItem);
@@ -74,9 +82,9 @@ export function parseOne<T>(
   json: string,
   isItem: (value: unknown) => value is T,
 ): T {
-  const data: unknown = JSON.parse(json);
+  const data = parseJson(json);
   if (!isItem(data)) {
-    throw new ServiceError('Сервіс повернув некоректні дані');
+    throw new ParseError();
   }
   return data;
 }

@@ -1,5 +1,6 @@
 import { renderCatalog, renderLoadError } from './catalog.js';
 import { applyFilters, calculateStats, countByCategory, normalize } from './collection.js';
+import { REQUEST_TIMEOUT_MS } from './config.js';
 import { getLoadErrorText, isAbortError } from './errors.js';
 import { formatFoundCount } from './format.js';
 import type { GadgetService } from './gadget-service.js';
@@ -26,8 +27,6 @@ export interface CatalogPage {
   favorites: ReadonlySet<string>;
   compared: ReadonlySet<string>;
 }
-
-export const REQUEST_TIMEOUT_MS = 5000;
 
 const LOADING_TEXT = 'Завантаження…';
 const FAILED_TEXT = 'Не вдалося завантажити каталог.';

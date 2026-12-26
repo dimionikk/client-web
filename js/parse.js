@@ -1,4 +1,4 @@
-import { ServiceError } from './errors.js';
+import { ParseError } from './errors.js';
 import { isDeviceType, isRating } from './guards.js';
 export function isRecord(value) {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -47,18 +47,26 @@ export function isReview(value) {
         && isString(value.text)
         && isDateText(value.createdAt);
 }
+function parseJson(json) {
+    try {
+        return JSON.parse(json);
+    }
+    catch (error) {
+        throw new ParseError({ cause: error });
+    }
+}
 export function parseList(json, isItem) {
-    const data = JSON.parse(json);
+    const data = parseJson(json);
     if (!Array.isArray(data)) {
-        return [];
+        throw new ParseError();
     }
     const values = data;
     return values.filter(isItem);
 }
 export function parseOne(json, isItem) {
-    const data = JSON.parse(json);
+    const data = parseJson(json);
     if (!isItem(data)) {
-        throw new ServiceError('Сервіс повернув некоректні дані');
+        throw new ParseError();
     }
     return data;
 }

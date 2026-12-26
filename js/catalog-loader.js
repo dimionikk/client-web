@@ -1,10 +1,10 @@
 import { renderCatalog, renderLoadError } from './catalog.js';
 import { applyFilters, calculateStats, countByCategory, normalize } from './collection.js';
+import { REQUEST_TIMEOUT_MS } from './config.js';
 import { getLoadErrorText, isAbortError } from './errors.js';
 import { formatFoundCount } from './format.js';
 import { withTimeout } from './latest-request.js';
 import { clearStats, renderStats } from './stats.js';
-export const REQUEST_TIMEOUT_MS = 5000;
 const LOADING_TEXT = 'Завантаження…';
 const FAILED_TEXT = 'Не вдалося завантажити каталог.';
 export function needsReload({ state, data }, nextState) {
