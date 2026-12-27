@@ -12,6 +12,7 @@ void openEditItemForm(service, readItemId(window.location.search), {
   form: requireElement('#item-form', HTMLFormElement),
   summary: requireElement('#item-form-summary', HTMLElement),
   preview: requireElement('#item-preview', HTMLElement),
-  status: requireElement('#item-form-status', HTMLParagraphElement),
+  saveStatus: requireElement('#item-save-status', HTMLParagraphElement),
+  loadStatus: requireElement('#item-form-status', HTMLParagraphElement),
   notFoundTemplate: requireElement('#not-found-template', HTMLTemplateElement),
 });

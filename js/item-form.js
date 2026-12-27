@@ -1,15 +1,13 @@
 import { requireElement } from './dom.js';
 import { fillForm, formDataToItem } from './form-data.js';
+import { runOperation } from './form-state.js';
 import { clearFormErrors, handleChange, handleFocusOut, handleInput, renderErrorSummary, showUnknownValue, validateForm, } from './form-validation.js';
 import { toIsoDate } from './format.js';
-import { handlePreviewClick, renderPreview } from './preview.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
-function getImageField(form) {
-    return requireElement('[name="image"]', HTMLInputElement, form);
-}
+const SAVING_TEXT = 'Збереження…';
 function createItemValidation(form, items, device) {
     const titleField = requireElement('[name="title"]', HTMLInputElement, form);
-    const imageField = getImageField(form);
+    const imageField = requireElement('[name="image"]', HTMLInputElement, form);
     return {
         rules: createItemRules({ titleMinLength: titleField.minLength }),
         dependents: ITEM_DEPENDENTS,
@@ -22,35 +20,26 @@ function createItemValidation(form, items, device) {
         }),
     };
 }
-function showErrors({ summary, preview }, errors) {
+function showErrors(summary, errors) {
     renderErrorSummary(summary, errors);
-    preview.hidden = true;
     summary.focus();
 }
-function submitItemForm(elements, validation, device) {
-    const { form, summary, preview } = elements;
+function readItemForm({ form, summary }, validation, device) {
     const errors = validateForm(form, validation.rules, validation.getContext());
     if (errors.length > 0) {
-        showErrors(elements, errors);
-        return;
+        showErrors(summary, errors);
+        return null;
     }
     const result = formDataToItem(new FormData(form), device);
     if (!result.ok) {
-        showErrors(elements, showUnknownValue(form, result.field));
-        return;
+        showErrors(summary, showUnknownValue(form, result.field));
+        return null;
     }
     renderErrorSummary(summary, []);
-    const imageFile = getImageField(form).files?.[0] ?? null;
-    renderPreview(preview, { id: device?.id ?? null, ...result.item }, imageFile);
-    preview.focus();
+    return result.item;
 }
-function resetItemForm({ form, summary, preview }) {
-    clearFormErrors(form);
-    renderErrorSummary(summary, []);
-    preview.hidden = true;
-}
-export function connectItemForm(elements, items, device) {
-    const { form, preview } = elements;
+export function connectItemForm(elements, items, device, save) {
+    const { form, summary, saveStatus } = elements;
     const validation = createItemValidation(form, items, device);
     form.noValidate = true;
     if (device !== null) {
@@ -61,15 +50,20 @@ export function connectItemForm(elements, items, device) {
     form.addEventListener('change', (event) => handleChange(event.target, validation));
     form.addEventListener('submit', (event) => {
         event.preventDefault();
-        submitItemForm(elements, validation, device);
+        saveStatus.textContent = '';
+        const item = readItemForm(elements, validation, device);
+        if (item !== null) {
+            void runOperation(elements, SAVING_TEXT, () => save(item));
+        }
     });
     form.addEventListener('reset', (event) => {
         if (device !== null) {
             event.preventDefault();
             fillForm(form, device);
         }
-        resetItemForm(elements);
+        clearFormErrors(form);
+        renderErrorSummary(summary, []);
+        saveStatus.textContent = '';
     });
-    preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
 }
 //# sourceMappingURL=item-form.js.map

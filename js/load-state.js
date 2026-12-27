@@ -1,6 +1,6 @@
 import { HttpError, NetworkError, NotFoundError, ParseError, isTimeoutError } from './errors.js';
 import { isRetryable } from './retry.js';
-const UNKNOWN_ERROR_TEXT = 'Не вдалося завантажити дані.';
+const UNKNOWN_ERROR_TEXT = 'Не вдалося виконати запит.';
 export function describeError(error) {
     if (error instanceof NotFoundError) {
         return { message: 'Позицію не знайдено', canRetry: false };

@@ -13,7 +13,7 @@ export type LoadState<T> =
   | { status: 'empty' }
   | { status: 'error' } & ErrorInfo;
 
-const UNKNOWN_ERROR_TEXT = 'Не вдалося завантажити дані.';
+const UNKNOWN_ERROR_TEXT = 'Не вдалося виконати запит.';
 
 export function describeError(error: unknown): ErrorInfo {
   if (error instanceof NotFoundError) {

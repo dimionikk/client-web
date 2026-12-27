@@ -155,8 +155,16 @@ export function formatPageTitle(name: string): string {
   return `${name} – GadgetHub`;
 }
 
-export function buildDetailsUrl(id: string, baseUrl: string): string {
-  const url = new URL('details.html', baseUrl);
+function buildItemUrl(page: string, id: string, baseUrl: string): string {
+  const url = new URL(page, baseUrl);
   url.searchParams.set('id', id);
   return url.href;
+}
+
+export function buildDetailsUrl(id: string, baseUrl: string): string {
+  return buildItemUrl('details.html', id, baseUrl);
+}
+
+export function buildEditUrl(id: string, baseUrl: string): string {
+  return buildItemUrl('admin-edit.html', id, baseUrl);
 }

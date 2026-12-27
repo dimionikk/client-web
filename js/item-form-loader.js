@@ -1,28 +1,40 @@
 import { NOT_FOUND_TITLE, renderNotFound, updatePageMeta } from './details.js';
 import { NotFoundError } from './errors.js';
+import { buildDetailsUrl } from './format.js';
 import { connectItemForm } from './item-form.js';
+import { renderItemsTable } from './items-table.js';
 import { describeError } from './load-state.js';
+import { openPage } from './navigation.js';
+import { handlePreviewClick, renderPreview } from './preview.js';
 const LOADING_TEXT = 'Завантаження…';
-function showLoading({ form, status }) {
+function showLoading({ form, loadStatus }) {
     form.inert = true;
-    status.textContent = LOADING_TEXT;
+    loadStatus.textContent = LOADING_TEXT;
 }
-function finishLoading({ form, status }) {
+function finishLoading({ form, loadStatus }) {
     form.inert = false;
-    status.textContent = '';
+    loadStatus.textContent = '';
 }
 function showNotFound({ container, breadcrumb, notFoundTemplate }) {
     renderNotFound(container, notFoundTemplate);
     updatePageMeta(NOT_FOUND_TITLE, breadcrumb);
 }
-export async function openNewItemForm(service, page) {
+async function createItem(service, { form }, item) {
+    const created = await service.createGadget(item);
+    await openPage(buildDetailsUrl(created.id, document.baseURI));
+    form.reset();
+    return '';
+}
+export async function openCreatePage(service, page) {
     showLoading(page);
     try {
-        connectItemForm(page, await service.getGadgets(), null);
+        const items = await service.getGadgets();
+        renderItemsTable(page.tableBody, page.rowTemplate, items);
+        connectItemForm(page, items, null, (item) => createItem(service, page, item));
         finishLoading(page);
     }
     catch (error) {
-        page.status.textContent = describeError(error).message;
+        page.loadStatus.textContent = describeError(error).message;
         console.error(error);
     }
 }
@@ -35,9 +47,19 @@ export async function openEditItemForm(service, id, page) {
     try {
         const [device, items] = await Promise.all([service.getGadget(id), service.getGadgets()]);
         const pageTitle = `Редагування: ${device.title}`;
+        const { form, preview } = page;
         page.title.textContent = pageTitle;
         updatePageMeta(pageTitle, page.breadcrumb);
-        connectItemForm(page, items, device);
+        for (const type of ['submit', 'reset']) {
+            form.addEventListener(type, () => {
+                preview.hidden = true;
+            });
+        }
+        preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
+        connectItemForm(page, items, device, async (item) => {
+            renderPreview(preview, { id: device.id, ...item }, null);
+            return '';
+        });
         finishLoading(page);
     }
     catch (error) {
@@ -45,7 +67,7 @@ export async function openEditItemForm(service, id, page) {
             showNotFound(page);
             return;
         }
-        page.status.textContent = describeError(error).message;
+        page.loadStatus.textContent = describeError(error).message;
         console.error(error);
     }
 }

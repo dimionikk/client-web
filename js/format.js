@@ -118,9 +118,15 @@ export function formatStock(inStock) {
 export function formatPageTitle(name) {
     return `${name} – GadgetHub`;
 }
-export function buildDetailsUrl(id, baseUrl) {
-    const url = new URL('details.html', baseUrl);
+function buildItemUrl(page, id, baseUrl) {
+    const url = new URL(page, baseUrl);
     url.searchParams.set('id', id);
     return url.href;
+}
+export function buildDetailsUrl(id, baseUrl) {
+    return buildItemUrl('details.html', id, baseUrl);
+}
+export function buildEditUrl(id, baseUrl) {
+    return buildItemUrl('admin-edit.html', id, baseUrl);
 }
 //# sourceMappingURL=format.js.map

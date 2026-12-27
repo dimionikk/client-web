@@ -104,7 +104,7 @@
                         <label class="form__label" for="item-image">Зображення</label>
                         <input class="form__field" type="file" id="item-image" name="image" accept="image/avif,image/webp,image/jpeg"
                             aria-describedby="item-image-hint item-image-error">
-                        <p id="item-image-hint" class="form__hint">Залиште поле порожнім, щоб не змінювати поточне зображення. Файл AVIF, WebP або JPEG.</p>
+                        <p id="item-image-hint" class="form__hint">Залиште поле порожнім, щоб не змінювати поточне зображення. Файл AVIF, WebP або JPEG із папки images.</p>
                         <p id="item-image-error" class="form__error"></p>
                     </div>
                     <div class="form__item">
@@ -141,6 +141,7 @@
                     <a href="admin.html">Повернутися до адміністрування</a>
                 </p>
             </form>
+            <p id="item-save-status" class="save-status" role="status"></p>
 
             <section id="item-preview" class="preview" tabindex="-1" aria-labelledby="item-preview-title" hidden>
                 <h2 id="item-preview-title">Попередній перегляд</h2>

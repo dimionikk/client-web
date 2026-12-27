@@ -973,6 +973,10 @@
     color: var(--color-text-muted);
   }
 
+  .save-status:not(:empty) {
+    margin-block-start: var(--space-m);
+  }
+
   .form[inert] {
     opacity: 0.5;
   }
@@ -1189,6 +1193,11 @@
   .button:hover {
     border-color: var(--color-accent-hover);
     background-color: var(--color-accent-hover);
+  }
+
+  .button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   .button--secondary {

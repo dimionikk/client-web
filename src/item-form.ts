@@ -1,5 +1,7 @@
 import { requireElement } from './dom.js';
 import { fillForm, formDataToItem } from './form-data.js';
+import { runOperation } from './form-state.js';
+import type { OperationView } from './form-state.js';
 import {
   clearFormErrors,
   handleChange,
@@ -11,19 +13,16 @@ import {
 } from './form-validation.js';
 import type { FieldError, FormValidation } from './form-validation.js';
 import { toIsoDate } from './format.js';
-import { handlePreviewClick, renderPreview } from './preview.js';
-import type { Gadget } from './types/gadget.js';
+import type { Gadget, NewGadget } from './types/gadget.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
 
-export interface ItemFormElements {
-  form: HTMLFormElement;
+export interface ItemFormElements extends OperationView {
   summary: HTMLElement;
-  preview: HTMLElement;
 }
 
-function getImageField(form: HTMLFormElement): HTMLInputElement {
-  return requireElement('[name="image"]', HTMLInputElement, form);
-}
+export type SaveItem = (item: NewGadget) => Promise<string>;
+
+const SAVING_TEXT = 'Збереження…';
 
 function createItemValidation(
   form: HTMLFormElement,
@@ -31,7 +30,7 @@ function createItemValidation(
   device: Gadget | null,
 ): FormValidation {
   const titleField = requireElement('[name="title"]', HTMLInputElement, form);
-  const imageField = getImageField(form);
+  const imageField = requireElement('[name="image"]', HTMLInputElement, form);
   return {
     rules: createItemRules({ titleMinLength: titleField.minLength }),
     dependents: ITEM_DEPENDENTS,
@@ -45,48 +44,37 @@ function createItemValidation(
   };
 }
 
-function showErrors({ summary, preview }: ItemFormElements, errors: readonly FieldError[]): void {
+function showErrors(summary: HTMLElement, errors: readonly FieldError[]): void {
   renderErrorSummary(summary, errors);
-  preview.hidden = true;
   summary.focus();
 }
 
-function submitItemForm(
-  elements: ItemFormElements,
+function readItemForm(
+  { form, summary }: ItemFormElements,
   validation: FormValidation,
   device: Gadget | null,
-): void {
-  const { form, summary, preview } = elements;
+): NewGadget | null {
   const errors = validateForm(form, validation.rules, validation.getContext());
   if (errors.length > 0) {
-    showErrors(elements, errors);
-    return;
+    showErrors(summary, errors);
+    return null;
   }
-
   const result = formDataToItem(new FormData(form), device);
   if (!result.ok) {
-    showErrors(elements, showUnknownValue(form, result.field));
-    return;
+    showErrors(summary, showUnknownValue(form, result.field));
+    return null;
   }
-
   renderErrorSummary(summary, []);
-  const imageFile = getImageField(form).files?.[0] ?? null;
-  renderPreview(preview, { id: device?.id ?? null, ...result.item }, imageFile);
-  preview.focus();
-}
-
-function resetItemForm({ form, summary, preview }: ItemFormElements): void {
-  clearFormErrors(form);
-  renderErrorSummary(summary, []);
-  preview.hidden = true;
+  return result.item;
 }
 
 export function connectItemForm(
   elements: ItemFormElements,
   items: readonly Gadget[],
   device: Gadget | null,
+  save: SaveItem,
 ): void {
-  const { form, preview } = elements;
+  const { form, summary, saveStatus } = elements;
   const validation = createItemValidation(form, items, device);
 
   form.noValidate = true;
@@ -100,7 +88,11 @@ export function connectItemForm(
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    submitItemForm(elements, validation, device);
+    saveStatus.textContent = '';
+    const item = readItemForm(elements, validation, device);
+    if (item !== null) {
+      void runOperation(elements, SAVING_TEXT, () => save(item));
+    }
   });
 
   form.addEventListener('reset', (event) => {
@@ -108,8 +100,8 @@ export function connectItemForm(
       event.preventDefault();
       fillForm(form, device);
     }
-    resetItemForm(elements);
+    clearFormErrors(form);
+    renderErrorSummary(summary, []);
+    saveStatus.textContent = '';
   });
-
-  preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
 }
