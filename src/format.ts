@@ -1,4 +1,4 @@
-import type { FilterState } from './types/filter-state.js';
+import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { DeviceType } from './types/gadget.js';
 
 export interface PluralForms {
@@ -93,8 +93,9 @@ export function formatCharCount(count: number): string {
   return `${count} ${pluralize(count, charForms)}`;
 }
 
-export function formatFoundCount(count: number): string {
-  return `Знайдено ${count} ${pluralize(count, deviceForms)}`;
+export function formatPageStatus({ total, page, pages }: Omit<Page<unknown>, 'data'>): string {
+  const found = `Знайдено ${total} ${pluralize(total, deviceForms)}`;
+  return pages > 1 ? `${found}, сторінка ${page} з ${pages}` : found;
 }
 
 export function formatCategory(category: DeviceType): string {
@@ -114,13 +115,25 @@ export function formatCategory(category: DeviceType): string {
   }
 }
 
-export function formatNoResults(query: string, category: FilterState['category']): string {
+function formatPriceRange(
+  { priceMin, priceMax }: Pick<CatalogQuery, 'priceMin' | 'priceMax'>,
+): string {
+  const from = priceMin === null ? [] : [`від ${formatPrice(priceMin)}`];
+  const to = priceMax === null ? [] : [`до ${formatPrice(priceMax)}`];
+  return [...from, ...to].join(' ');
+}
+
+export function formatNoResults({ query, category, ...prices }: CatalogQuery): string {
   const conditions: string[] = [];
   if (query.trim() !== '') {
     conditions.push(`за запитом «${query.trim()}»`);
   }
   if (category !== 'all') {
     conditions.push(`у категорії «${formatCategory(category)}»`);
+  }
+  const range = formatPriceRange(prices);
+  if (range !== '') {
+    conditions.push(`з ціною ${range}`);
   }
   const text = [...conditions, 'нічого не знайдено.'].join(' ');
   return text.charAt(0).toLocaleUpperCase('uk-UA') + text.slice(1);

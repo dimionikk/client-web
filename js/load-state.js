@@ -21,7 +21,7 @@ export function describeError(error) {
     }
     return { message: UNKNOWN_ERROR_TEXT, canRetry: true };
 }
-export function toListState(items) {
-    return items.length === 0 ? { status: 'empty' } : { status: 'success', data: items };
+export function toPageState(page) {
+    return page.total === 0 ? { status: 'empty' } : { status: 'success', data: page };
 }
 //# sourceMappingURL=load-state.js.map

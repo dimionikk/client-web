@@ -1,5 +1,4 @@
 import { buildCatalogParams } from './catalog-query.js';
-import { normalize } from './collection.js';
 import { HttpError, NetworkError, NotFoundError, ParseError, isAbortError } from './errors.js';
 import type { GadgetService } from './gadget-service.js';
 import { isGadget, isReview, parseList, parseOne, parsePageResponse } from './parse.js';
@@ -22,20 +21,6 @@ export function buildUrl(
     url.searchParams.set(name, value);
   }
   return url;
-}
-
-export function buildSearchParams(query: string): Record<string, string> {
-  const needle = normalize(query);
-  if (needle === '') {
-    return {};
-  }
-  const where = {
-    or: [
-      { title: { contains: needle } },
-      { specs: { contains: needle } },
-    ],
-  };
-  return { _where: JSON.stringify(where) };
 }
 
 export function createRequestInit(
@@ -122,9 +107,6 @@ export function createHttpService(baseUrl: string, fetchFn: FetchFn = fetch): Ga
     getGadgetsByPrice(category, { min, max }, signal): Promise<readonly Gadget[]> {
       const params = { category, 'price:gte': String(min), 'price:lte': String(max) };
       return getList('gadgets', params, isGadget, signal);
-    },
-    searchGadgets(query, signal): Promise<readonly Gadget[]> {
-      return getList('gadgets', buildSearchParams(query), isGadget, signal);
     },
     async getPage(query, signal): Promise<Page<Gadget>> {
       const init = createRequestInit('GET', undefined, signal);

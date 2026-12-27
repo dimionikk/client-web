@@ -497,6 +497,50 @@
     margin: 0;
   }
 
+  /* --- Сторінки каталогу --- */
+
+  .pagination {
+    margin-block-start: var(--space-l);
+  }
+
+  .pagination__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s);
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pagination__item {
+    margin: 0;
+  }
+
+  .pagination__link {
+    display: block;
+    min-inline-size: 2.75rem;
+    padding: var(--space-s) var(--space-m);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-s);
+    background-color: var(--color-surface);
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .pagination__link:not(.pagination__link--current):hover {
+    border-color: var(--color-accent);
+    background-color: var(--color-surface-alt);
+  }
+
+  .pagination__link--current {
+    border-color: var(--color-accent);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+  }
+
   .notice {
     margin-block: var(--space-m);
     padding: var(--space-xl) var(--space-l);
@@ -1191,6 +1235,7 @@
   }
 
   .filters__search,
+  .filters__price,
   .filters__sort,
   .filters__actions {
     margin: 0;
@@ -1198,6 +1243,10 @@
 
   .filters__search {
     flex: 2 1 16rem;
+  }
+
+  .filters__price {
+    flex: 1 1 8rem;
   }
 
   .filters__sort {

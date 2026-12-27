@@ -1,29 +1,87 @@
+import { buildCatalogUrl, hasSameFilters, readCatalogQuery, } from './catalog-query.js';
 import { renderCatalogState } from './catalog-view.js';
-import { applyFilters, normalize } from './collection.js';
-import { describeError, toListState } from './load-state.js';
-export function needsReload({ state, data }, nextState) {
-    return data.status === 'error' || normalize(nextState.query) !== normalize(state.query);
+import { fillFilterForm, readQueryFromForm } from './filter-form.js';
+import { createLatestRequest } from './latest-request.js';
+import { describeError, toPageState } from './load-state.js';
+import { readLinkTarget } from './pagination-view.js';
+import { DEFAULT_QUERY } from './types/catalog-query.js';
+function updateAddress(query, action) {
+    const url = buildCatalogUrl(query, window.location.href);
+    if (action === 'keep' || url.href === window.location.href) {
+        return;
+    }
+    if (action === 'push') {
+        history.pushState(null, '', url);
+    }
+    else {
+        history.replaceState(null, '', url);
+    }
 }
-export function showCatalog(view, { state, data }) {
-    const viewState = data.status === 'success'
-        ? toListState(applyFilters(data.data, state))
-        : data;
-    renderCatalogState(view, viewState, state);
-}
-export async function loadCatalog(service, view, session, signal) {
-    const { query } = session.state;
-    session.data = { status: 'loading' };
-    showCatalog(view, session);
+async function loadCatalog(session, query, action) {
+    const { service, view } = session;
+    const signal = session.nextSignal();
+    session.query = query;
+    updateAddress(query, action);
+    renderCatalogState(view, { status: 'loading' }, query);
     try {
-        session.data = toListState(await service.searchGadgets(query, signal));
+        const page = await service.getPage(query, signal);
+        session.query = { ...query, page: page.page };
+        if (page.page !== query.page) {
+            updateAddress(session.query, 'replace');
+        }
+        renderCatalogState(view, toPageState(page), session.query);
     }
     catch (error) {
         if (signal.aborted) {
             return;
         }
-        session.data = { status: 'error', ...describeError(error) };
+        renderCatalogState(view, { status: 'error', ...describeError(error) }, query);
         console.error(error);
     }
-    showCatalog(view, session);
+}
+export function openCatalog(service, view) {
+    const query = readCatalogQuery(new URLSearchParams(window.location.search));
+    const session = { service, view, nextSignal: createLatestRequest(), query };
+    fillFilterForm(view.form, query);
+    void loadCatalog(session, query, 'replace');
+    return session;
+}
+export function searchCatalog(session) {
+    const query = readQueryFromForm(session.view.form);
+    if (!hasSameFilters(query, session.query)) {
+        void loadCatalog(session, query, 'replace');
+    }
+}
+export function filterCatalog(session) {
+    const query = readQueryFromForm(session.view.form);
+    fillFilterForm(session.view.form, query);
+    if (!hasSameFilters(query, session.query)) {
+        void loadCatalog(session, query, 'push');
+    }
+}
+export function resetCatalog(session) {
+    const { searchField, resetButton } = session.view;
+    if (document.activeElement === resetButton) {
+        searchField.focus();
+    }
+    void loadCatalog(session, DEFAULT_QUERY, 'push');
+}
+export function restoreCatalog(session) {
+    const query = readCatalogQuery(new URLSearchParams(window.location.search));
+    fillFilterForm(session.view.form, query);
+    void loadCatalog(session, query, 'keep');
+}
+export function retryCatalog(session) {
+    session.view.status.focus();
+    void loadCatalog(session, session.query, 'keep');
+}
+export function handlePaginationClick(event, session) {
+    const target = readLinkTarget(event);
+    if (target === null) {
+        return;
+    }
+    event.preventDefault();
+    void loadCatalog(session, readCatalogQuery(target.searchParams), 'push');
+    session.view.title.focus();
 }
 //# sourceMappingURL=catalog-loader.js.map

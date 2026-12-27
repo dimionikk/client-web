@@ -66,8 +66,9 @@ export function formatCompareLimit(limit) {
 export function formatCharCount(count) {
     return `${count} ${pluralize(count, charForms)}`;
 }
-export function formatFoundCount(count) {
-    return `Знайдено ${count} ${pluralize(count, deviceForms)}`;
+export function formatPageStatus({ total, page, pages }) {
+    const found = `Знайдено ${total} ${pluralize(total, deviceForms)}`;
+    return pages > 1 ? `${found}, сторінка ${page} з ${pages}` : found;
 }
 export function formatCategory(category) {
     switch (category) {
@@ -85,13 +86,22 @@ export function formatCategory(category) {
         }
     }
 }
-export function formatNoResults(query, category) {
+function formatPriceRange({ priceMin, priceMax }) {
+    const from = priceMin === null ? [] : [`від ${formatPrice(priceMin)}`];
+    const to = priceMax === null ? [] : [`до ${formatPrice(priceMax)}`];
+    return [...from, ...to].join(' ');
+}
+export function formatNoResults({ query, category, ...prices }) {
     const conditions = [];
     if (query.trim() !== '') {
         conditions.push(`за запитом «${query.trim()}»`);
     }
     if (category !== 'all') {
         conditions.push(`у категорії «${formatCategory(category)}»`);
+    }
+    const range = formatPriceRange(prices);
+    if (range !== '') {
+        conditions.push(`з ціною ${range}`);
     }
     const text = [...conditions, 'нічого не знайдено.'].join(' ');
     return text.charAt(0).toLocaleUpperCase('uk-UA') + text.slice(1);

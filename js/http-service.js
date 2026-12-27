@@ -1,5 +1,4 @@
 import { buildCatalogParams } from './catalog-query.js';
-import { normalize } from './collection.js';
 import { HttpError, NetworkError, NotFoundError, ParseError, isAbortError } from './errors.js';
 import { isGadget, isReview, parseList, parseOne, parsePageResponse } from './parse.js';
 import { PER_PAGE } from './types/catalog-query.js';
@@ -9,19 +8,6 @@ export function buildUrl(baseUrl, path, params = {}) {
         url.searchParams.set(name, value);
     }
     return url;
-}
-export function buildSearchParams(query) {
-    const needle = normalize(query);
-    if (needle === '') {
-        return {};
-    }
-    const where = {
-        or: [
-            { title: { contains: needle } },
-            { specs: { contains: needle } },
-        ],
-    };
-    return { _where: JSON.stringify(where) };
 }
 export function createRequestInit(method, body, signal) {
     const headers = { Accept: 'application/json' };
@@ -83,9 +69,6 @@ export function createHttpService(baseUrl, fetchFn = fetch) {
         getGadgetsByPrice(category, { min, max }, signal) {
             const params = { category, 'price:gte': String(min), 'price:lte': String(max) };
             return getList('gadgets', params, isGadget, signal);
-        },
-        searchGadgets(query, signal) {
-            return getList('gadgets', buildSearchParams(query), isGadget, signal);
         },
         async getPage(query, signal) {
             const init = createRequestInit('GET', undefined, signal);

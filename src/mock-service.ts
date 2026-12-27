@@ -105,9 +105,6 @@ export function createMockService(options: MockOptions = DEFAULT_MOCK_OPTIONS): 
       );
       return parseList(json, isGadget);
     },
-    async searchGadgets(query, signal): Promise<readonly Gadget[]> {
-      return parseList(await respond(() => filterByQuery(items, query), options, signal), isGadget);
-    },
     async getPage(query, signal): Promise<Page<Gadget>> {
       const json = await respond(() => selectItems(items, query), options, signal);
       return paginate(parseList(json, isGadget), query.page, PER_PAGE);

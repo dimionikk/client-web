@@ -24,7 +24,7 @@
         <search class="site-header__search">
             <form class="form site-search" action="index.html">
                 <label class="form__label site-search__label" for="site-search">Пошук пристрою</label>
-                <input class="form__field site-search__field" type="search" id="site-search" name="query">
+                <input class="form__field site-search__field" type="search" id="site-search" name="q">
                 <button class="button" type="submit">Знайти</button>
             </form>
         </search>
@@ -39,7 +39,17 @@
             <form id="filter-form" class="form filters">
                 <p class="form__item filters__search">
                     <label class="form__label" for="search">Пошук за назвою й характеристиками</label>
-                    <input class="form__field filters__field" type="search" id="search" name="query">
+                    <input class="form__field filters__field" type="search" id="search" name="q">
+                </p>
+
+                <p class="form__item filters__price">
+                    <label class="form__label" for="price-min">Ціна від, ₴</label>
+                    <input class="form__field filters__field" type="number" id="price-min" name="priceMin" min="0" step="any">
+                </p>
+
+                <p class="form__item filters__price">
+                    <label class="form__label" for="price-max">Ціна до, ₴</label>
+                    <input class="form__field filters__field" type="number" id="price-max" name="priceMax" min="0" step="any">
                 </p>
 
                 <p class="form__item filters__sort">
@@ -69,7 +79,7 @@
         </section>
 
         <section id="stats" class="stats" aria-labelledby="stats-title">
-            <h2 id="stats-title">Статистика</h2>
+            <h2 id="stats-title">На цій сторінці</h2>
             <dl id="stats-list" class="stats__list">
                 <div class="stats__item">
                     <dt class="stats__label">Кількість</dt>
@@ -99,7 +109,7 @@
         </section>
 
         <section id="catalog" aria-labelledby="catalog-title">
-            <h2 id="catalog-title">Пристрої</h2>
+            <h2 id="catalog-title" tabindex="-1">Пристрої</h2>
             <p id="catalog-status" class="catalog-status" role="status" tabindex="-1"></p>
             <noscript>
                 <p>Каталог формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити пристрої.</p>
@@ -113,6 +123,9 @@
                 <button id="catalog-reset" class="button button--secondary" type="reset" form="filter-form">Скинути фільтри</button>
             </div>
             <ul id="device-list" class="device-list"></ul>
+            <nav id="pagination" class="pagination" aria-label="Сторінки каталогу" hidden>
+                <ul class="pagination__list"></ul>
+            </nav>
             <p id="compare-status" class="compare-status" aria-live="polite"></p>
             <template id="skeleton-card-template">
                 <li class="device-list__item" aria-hidden="true">

@@ -16,10 +16,6 @@ export interface GadgetService {
     range: PriceRange,
     signal?: AbortSignal,
   ): Promise<readonly Gadget[]>;
-  searchGadgets(
-    query: string,
-    signal?: AbortSignal,
-  ): Promise<readonly Gadget[]>;
   getPage(query: CatalogQuery, signal?: AbortSignal): Promise<Page<Gadget>>;
   createGadget(item: NewGadget, signal?: AbortSignal): Promise<Gadget>;
   updateGadget(

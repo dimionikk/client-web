@@ -1,24 +1,22 @@
 import { handleCatalogClick } from './actions.js';
 import type { CardActionContext } from './actions.js';
-import { loadCatalog, needsReload, showCatalog } from './catalog-loader.js';
-import type { CatalogSession } from './catalog-loader.js';
+import {
+  filterCatalog,
+  handlePaginationClick,
+  openCatalog,
+  resetCatalog,
+  restoreCatalog,
+  retryCatalog,
+  searchCatalog,
+} from './catalog-loader.js';
 import type { CatalogView } from './catalog-view.js';
 import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { parseFilterState, readFilterState, syncUrl, writeFilterState } from './filters.js';
-import { createLatestRequest } from './latest-request.js';
-import { DEFAULT_STATE } from './types/filter-state.js';
-import type { FilterState } from './types/filter-state.js';
 
 const SEARCH_DELAY_MS = 250;
 
-const service = createService(new URL(window.location.href));
-const nextSignal = createLatestRequest();
-
 const form = requireElement('#filter-form', HTMLFormElement);
-const searchField = requireElement('#search', HTMLInputElement, form);
-const list = requireElement('#device-list', HTMLUListElement);
 
 const cardActions: CardActionContext = {
   favorites: new Set(),
@@ -28,7 +26,11 @@ const cardActions: CardActionContext = {
 };
 
 const view: CatalogView = {
-  list,
+  form,
+  searchField: requireElement('#search', HTMLInputElement, form),
+  title: requireElement('#catalog-title', HTMLHeadingElement),
+  list: requireElement('#device-list', HTMLUListElement),
+  pagination: requireElement('#pagination', HTMLElement),
   cardTemplate: requireElement('#device-card-template', HTMLTemplateElement),
   skeletonTemplate: requireElement('#skeleton-card-template', HTMLTemplateElement),
   status: requireElement('#catalog-status', HTMLParagraphElement),
@@ -43,59 +45,24 @@ const view: CatalogView = {
   compared: cardActions.compared,
 };
 
-const session: CatalogSession = {
-  state: parseFilterState(window.location.search),
-  data: { status: 'loading' },
-};
-
-function reload(state: FilterState): void {
-  session.state = state;
-  syncUrl(state);
-  void loadCatalog(service, view, session, nextSignal());
-}
-
-function applyForm(): void {
-  const state = readFilterState(new FormData(form));
-  if (needsReload(session, state)) {
-    reload(state);
-    return;
-  }
-  session.state = state;
-  syncUrl(state);
-  showCatalog(view, session);
-}
-
-const applyFormLater = debounce(applyForm, SEARCH_DELAY_MS);
+const session = openCatalog(createService(new URL(window.location.href)), view);
+const searchLater = debounce(() => searchCatalog(session), SEARCH_DELAY_MS);
 
 form.addEventListener('input', (event) => {
-  if (event.target === searchField) {
-    applyFormLater();
+  if (event.target === view.searchField) {
+    searchLater();
   }
 });
 
 form.addEventListener('change', (event) => {
-  if (event.target !== searchField) {
-    applyForm();
+  if (event.target !== view.searchField) {
+    filterCatalog(session);
   }
 });
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-});
-
-form.addEventListener('reset', () => {
-  if (document.activeElement === view.resetButton) {
-    searchField.focus();
-  }
-  reload(DEFAULT_STATE);
-});
-
-view.retryButton.addEventListener('click', () => {
-  view.status.focus();
-  reload(readFilterState(new FormData(form)));
-});
-
-list.addEventListener('click', (event) => handleCatalogClick(event, list, cardActions));
-
-writeFilterState(form, session.state);
-reload(session.state);
+form.addEventListener('submit', (event) => event.preventDefault());
+form.addEventListener('reset', () => resetCatalog(session));
+view.retryButton.addEventListener('click', () => retryCatalog(session));
+view.pagination.addEventListener('click', (event) => handlePaginationClick(event, session));
+view.list.addEventListener('click', (event) => handleCatalogClick(event, view.list, cardActions));
+window.addEventListener('popstate', () => restoreCatalog(session));

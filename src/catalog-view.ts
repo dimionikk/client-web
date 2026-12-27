@@ -1,14 +1,20 @@
 import { createCard } from './card.js';
 import type { CardView } from './card.js';
-import { calculateStats, countByCategory, normalize } from './collection.js';
-import { formatFoundCount, formatNoResults } from './format.js';
+import { buildCatalogUrl, buildWhere } from './catalog-query.js';
+import { calculateStats, countByCategory } from './collection.js';
+import { formatNoResults, formatPageStatus } from './format.js';
 import type { ErrorInfo, LoadState } from './load-state.js';
+import { renderPagination } from './pagination-view.js';
 import { clearStats, renderStats } from './stats.js';
-import type { FilterState } from './types/filter-state.js';
+import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { Gadget } from './types/gadget.js';
 
 export interface CatalogView extends Omit<CardView, 'query'> {
+  form: HTMLFormElement;
+  searchField: HTMLInputElement;
+  title: HTMLElement;
   list: HTMLUListElement;
+  pagination: HTMLElement;
   cardTemplate: HTMLTemplateElement;
   skeletonTemplate: HTMLTemplateElement;
   status: HTMLElement;
@@ -39,17 +45,23 @@ function renderItemsStats({ statsList }: CatalogView, items: readonly Gadget[]):
   renderStats(statsList, calculateStats(items), countByCategory(items));
 }
 
-function renderItems(view: CatalogView, items: readonly Gadget[], query: string): void {
-  const cards = items.map((item) => createCard(item, view.cardTemplate, { ...view, query }));
+function renderPage(view: CatalogView, page: Page<Gadget>, query: CatalogQuery): void {
+  const cardView = { ...view, query: query.query };
+  const cards = page.data.map((item) => createCard(item, view.cardTemplate, cardView));
   view.list.replaceChildren(...cards);
-  view.status.textContent = formatFoundCount(items.length);
-  renderItemsStats(view, items);
+  view.status.textContent = formatPageStatus(page);
+  renderItemsStats(view, page.data);
+  renderPagination(
+    view.pagination,
+    page,
+    (number) => buildCatalogUrl({ ...query, page: number }, window.location.href).href,
+  );
 }
 
-function renderEmpty(view: CatalogView, { query, category }: FilterState): void {
-  const hasFilters = normalize(query) !== '' || category !== 'all';
+function renderEmpty(view: CatalogView, query: CatalogQuery): void {
+  const hasFilters = buildWhere(query) !== null;
   view.list.replaceChildren();
-  view.emptyMessage.textContent = hasFilters ? formatNoResults(query, category) : EMPTY_CATALOG_TEXT;
+  view.emptyMessage.textContent = hasFilters ? formatNoResults(query) : EMPTY_CATALOG_TEXT;
   view.resetButton.hidden = !hasFilters;
   view.empty.hidden = false;
   view.status.textContent = EMPTY_TEXT;
@@ -67,22 +79,23 @@ function renderError(view: CatalogView, { message, canRetry }: ErrorInfo): void 
 
 export function renderCatalogState(
   view: CatalogView,
-  state: LoadState<readonly Gadget[]>,
-  filters: FilterState,
+  state: LoadState<Page<Gadget>>,
+  query: CatalogQuery,
 ): void {
   view.list.setAttribute('aria-busy', String(state.status === 'loading'));
   view.empty.hidden = true;
   view.error.hidden = true;
+  view.pagination.hidden = true;
 
   switch (state.status) {
     case 'loading':
       renderLoading(view);
       break;
     case 'success':
-      renderItems(view, state.data, filters.query);
+      renderPage(view, state.data, query);
       break;
     case 'empty':
-      renderEmpty(view, filters);
+      renderEmpty(view, query);
       break;
     case 'error':
       renderError(view, state);

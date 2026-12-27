@@ -1,6 +1,5 @@
 import { splitSpecs } from './format.js';
-import type { SortKey } from './types/catalog-query.js';
-import type { FilterState } from './types/filter-state.js';
+import type { CatalogQuery, SortKey } from './types/catalog-query.js';
 import type { DeviceType, Gadget, GadgetSuggestion } from './types/gadget.js';
 
 export type Comparator<T> = (a: T, b: T) => number;
@@ -42,7 +41,7 @@ export function filterByQuery(items: readonly Gadget[], query: string): Gadget[]
   return items.filter((item) => matchesQuery(item, query));
 }
 
-export function filterByCategory(items: readonly Gadget[], category: FilterState['category']): Gadget[] {
+export function filterByCategory(items: readonly Gadget[], category: CatalogQuery['category']): Gadget[] {
   return items.filter((item) => category === 'all' || item.category === category);
 }
 
@@ -76,7 +75,7 @@ export function getComparator(sortKey: SortKey): Comparator<Gadget> {
 
 export function applyFilters(
   items: readonly Gadget[],
-  { category, sort }: Pick<FilterState, 'category' | 'sort'>,
+  { category, sort }: Pick<CatalogQuery, 'category' | 'sort'>,
 ): Gadget[] {
   return filterByCategory(items, category).toSorted(getComparator(sort));
 }

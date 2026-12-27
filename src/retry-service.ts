@@ -21,10 +21,6 @@ export function createRetryingService(service: GadgetService): GadgetService {
       (requestSignal) => service.getGadgetsByPrice(category, range, requestSignal),
       signal,
     ),
-    searchGadgets: (query, signal) => requestWithRetry(
-      (requestSignal) => service.searchGadgets(query, requestSignal),
-      signal,
-    ),
     getPage: (query, signal) => requestWithRetry(
       (requestSignal) => service.getPage(query, requestSignal),
       signal,

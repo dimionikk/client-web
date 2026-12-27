@@ -1,6 +1,8 @@
 import { createCard } from './card.js';
-import { calculateStats, countByCategory, normalize } from './collection.js';
-import { formatFoundCount, formatNoResults } from './format.js';
+import { buildCatalogUrl, buildWhere } from './catalog-query.js';
+import { calculateStats, countByCategory } from './collection.js';
+import { formatNoResults, formatPageStatus } from './format.js';
+import { renderPagination } from './pagination-view.js';
 import { clearStats, renderStats } from './stats.js';
 const SKELETON_COUNT = 6;
 const LOADING_TEXT = 'Завантаження…';
@@ -14,16 +16,18 @@ function renderLoading({ list, skeletonTemplate, status }) {
 function renderItemsStats({ statsList }, items) {
     renderStats(statsList, calculateStats(items), countByCategory(items));
 }
-function renderItems(view, items, query) {
-    const cards = items.map((item) => createCard(item, view.cardTemplate, { ...view, query }));
+function renderPage(view, page, query) {
+    const cardView = { ...view, query: query.query };
+    const cards = page.data.map((item) => createCard(item, view.cardTemplate, cardView));
     view.list.replaceChildren(...cards);
-    view.status.textContent = formatFoundCount(items.length);
-    renderItemsStats(view, items);
+    view.status.textContent = formatPageStatus(page);
+    renderItemsStats(view, page.data);
+    renderPagination(view.pagination, page, (number) => buildCatalogUrl({ ...query, page: number }, window.location.href).href);
 }
-function renderEmpty(view, { query, category }) {
-    const hasFilters = normalize(query) !== '' || category !== 'all';
+function renderEmpty(view, query) {
+    const hasFilters = buildWhere(query) !== null;
     view.list.replaceChildren();
-    view.emptyMessage.textContent = hasFilters ? formatNoResults(query, category) : EMPTY_CATALOG_TEXT;
+    view.emptyMessage.textContent = hasFilters ? formatNoResults(query) : EMPTY_CATALOG_TEXT;
     view.resetButton.hidden = !hasFilters;
     view.empty.hidden = false;
     view.status.textContent = EMPTY_TEXT;
@@ -37,19 +41,20 @@ function renderError(view, { message, canRetry }) {
     view.status.textContent = '';
     clearStats(view.statsList);
 }
-export function renderCatalogState(view, state, filters) {
+export function renderCatalogState(view, state, query) {
     view.list.setAttribute('aria-busy', String(state.status === 'loading'));
     view.empty.hidden = true;
     view.error.hidden = true;
+    view.pagination.hidden = true;
     switch (state.status) {
         case 'loading':
             renderLoading(view);
             break;
         case 'success':
-            renderItems(view, state.data, filters.query);
+            renderPage(view, state.data, query);
             break;
         case 'empty':
-            renderEmpty(view, filters);
+            renderEmpty(view, query);
             break;
         case 'error':
             renderError(view, state);
