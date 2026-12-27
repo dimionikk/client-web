@@ -1,5 +1,5 @@
-import { SORT_KEYS } from './types/filter-state.js';
-import type { FilterState, SortKey } from './types/filter-state.js';
+import { SORT_KEYS } from './types/catalog-query.js';
+import type { CatalogQuery, SortKey } from './types/catalog-query.js';
 import { DEVICE_TYPES } from './types/gadget.js';
 import type { DeviceType } from './types/gadget.js';
 import { RATINGS } from './types/review.js';
@@ -9,7 +9,7 @@ export function isDeviceType(value: unknown): value is DeviceType {
   return DEVICE_TYPES.some((type) => type === value);
 }
 
-export function isCategoryFilter(value: string): value is FilterState['category'] {
+export function isCategoryFilter(value: string): value is CatalogQuery['category'] {
   return value === 'all' || isDeviceType(value);
 }
 

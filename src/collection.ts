@@ -1,5 +1,6 @@
 import { splitSpecs } from './format.js';
-import type { FilterState, SortKey } from './types/filter-state.js';
+import type { SortKey } from './types/catalog-query.js';
+import type { FilterState } from './types/filter-state.js';
 import type { DeviceType, Gadget, GadgetSuggestion } from './types/gadget.js';
 
 export type Comparator<T> = (a: T, b: T) => number;

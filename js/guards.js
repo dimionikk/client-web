@@ -1,4 +1,4 @@
-import { SORT_KEYS } from './types/filter-state.js';
+import { SORT_KEYS } from './types/catalog-query.js';
 import { DEVICE_TYPES } from './types/gadget.js';
 import { RATINGS } from './types/review.js';
 export function isDeviceType(value) {
