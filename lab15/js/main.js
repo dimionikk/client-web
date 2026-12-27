@@ -1,0 +1,53 @@
+import { handleCatalogClick } from './actions.js';
+import { filterCatalog, handlePaginationClick, openCatalog, resetCatalog, restoreCatalog, retryCatalog, searchCatalog, } from './catalog-loader.js';
+import { createService } from './create-service.js';
+import { debounce } from './debounce.js';
+import { requireElement } from './dom.js';
+import { showNotice } from './notice.js';
+const SEARCH_DELAY_MS = 250;
+const form = requireElement('#filter-form', HTMLFormElement);
+const cardActions = {
+    favorites: new Set(),
+    compared: new Set(),
+    favoritesCounter: requireElement('#favorites-counter', HTMLParagraphElement),
+    compareStatus: requireElement('#compare-status', HTMLParagraphElement),
+};
+const view = {
+    form,
+    searchField: requireElement('#search', HTMLInputElement, form),
+    title: requireElement('#catalog-title', HTMLHeadingElement),
+    list: requireElement('#device-list', HTMLUListElement),
+    pagination: requireElement('#pagination', HTMLElement),
+    cardTemplate: requireElement('#device-card-template', HTMLTemplateElement),
+    skeletonTemplate: requireElement('#skeleton-card-template', HTMLTemplateElement),
+    status: requireElement('#catalog-status', HTMLParagraphElement),
+    statsList: requireElement('#stats-list', HTMLDListElement),
+    empty: requireElement('#catalog-empty', HTMLDivElement),
+    emptyMessage: requireElement('#catalog-empty-message', HTMLParagraphElement),
+    resetButton: requireElement('#catalog-reset', HTMLButtonElement),
+    error: requireElement('#catalog-error', HTMLDivElement),
+    errorMessage: requireElement('#catalog-error-message', HTMLParagraphElement),
+    retryButton: requireElement('#catalog-retry', HTMLButtonElement),
+    favorites: cardActions.favorites,
+    compared: cardActions.compared,
+};
+showNotice(requireElement('#page-notice', HTMLParagraphElement));
+const session = openCatalog(createService(new URL(window.location.href)), view);
+const searchLater = debounce(() => searchCatalog(session), SEARCH_DELAY_MS);
+form.addEventListener('input', (event) => {
+    if (event.target === view.searchField) {
+        searchLater();
+    }
+});
+form.addEventListener('change', (event) => {
+    if (event.target !== view.searchField) {
+        filterCatalog(session);
+    }
+});
+form.addEventListener('submit', (event) => event.preventDefault());
+form.addEventListener('reset', () => resetCatalog(session));
+view.retryButton.addEventListener('click', () => retryCatalog(session));
+view.pagination.addEventListener('click', (event) => handlePaginationClick(event, session));
+view.list.addEventListener('click', (event) => handleCatalogClick(event, view.list, cardActions));
+window.addEventListener('popstate', () => restoreCatalog(session));
+//# sourceMappingURL=main.js.map
