@@ -1193,6 +1193,45 @@
     color: var(--color-accent-hover);
   }
 
+  .button--danger {
+    border-color: var(--color-error);
+    background-color: var(--color-error);
+  }
+
+  .button--danger:hover {
+    border-color: var(--color-error);
+    background-color: var(--color-surface);
+    color: var(--color-error);
+  }
+
+  /* --- Діалог --- */
+
+  .dialog {
+    max-inline-size: min(28rem, calc(100% - 2 * var(--space-m)));
+    margin: auto;
+    padding: var(--space-l);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-m);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.5);
+  }
+
+  .dialog__title {
+    margin-block-start: 0;
+  }
+
+  .dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-s) var(--space-m);
+    margin: 0;
+  }
+
   /* --- Пошук у шапці --- */
 
   .site-search {

@@ -161,6 +161,10 @@ function buildItemUrl(page: string, id: string, baseUrl: string): string {
   return url.href;
 }
 
+export function buildCatalogPageUrl(baseUrl: string): string {
+  return new URL('index.html', baseUrl).href;
+}
+
 export function buildDetailsUrl(id: string, baseUrl: string): string {
   return buildItemUrl('details.html', id, baseUrl);
 }

@@ -138,10 +138,23 @@
                 <p class="form__actions">
                     <button class="button" type="submit">Зберегти зміни</button>
                     <button class="button button--secondary" type="reset">Скасувати зміни</button>
+                    <button id="item-delete" class="button button--danger" type="button">Видалити пристрій</button>
                     <a href="admin.html">Повернутися до адміністрування</a>
                 </p>
             </form>
             <p id="item-save-status" class="save-status" role="status"></p>
+
+            <dialog id="delete-dialog" class="dialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+                <form method="dialog">
+                    <h2 id="delete-title" class="dialog__title">Видалити пристрій?</h2>
+                    <p id="delete-text">Пристрій «<span id="delete-name"></span>» і відгуки про нього буде видалено.
+                        Цю дію не можна скасувати.</p>
+                    <p class="dialog__actions">
+                        <button class="button button--secondary" value="cancel">Скасувати</button>
+                        <button class="button button--danger" value="confirm">Видалити</button>
+                    </p>
+                </form>
+            </dialog>
         </div>
 
         <template id="not-found-template">

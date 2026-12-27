@@ -13,5 +13,8 @@ void openEditPage(service, readItemId(window.location.search), {
   summary: requireElement('#item-form-summary', HTMLElement),
   saveStatus: requireElement('#item-save-status', HTMLParagraphElement),
   loadStatus: requireElement('#item-form-status', HTMLParagraphElement),
+  deleteButton: requireElement('#item-delete', HTMLButtonElement),
+  dialog: requireElement('#delete-dialog', HTMLDialogElement),
+  dialogName: requireElement('#delete-name', HTMLSpanElement),
   notFoundTemplate: requireElement('#not-found-template', HTMLTemplateElement),
 });

@@ -1,13 +1,14 @@
 import { NOT_FOUND_TITLE, renderNotFound, updatePageMeta } from './details.js';
 import { NotFoundError } from './errors.js';
-import { fillItemForm } from './form-state.js';
-import { buildDetailsUrl } from './format.js';
+import { fillItemForm, runOperation } from './form-state.js';
+import { buildCatalogPageUrl, buildDetailsUrl } from './format.js';
 import { diffItem, isEmptyPatch } from './item-diff.js';
 import { connectItemForm } from './item-form.js';
 import { renderItemsTable } from './items-table.js';
 import { describeError } from './load-state.js';
 import { openPage } from './navigation.js';
 const LOADING_TEXT = 'Завантаження…';
+const DELETING_TEXT = 'Видалення…';
 const SAVED_TEXT = 'Зміни збережено';
 const UNCHANGED_TEXT = 'Змін немає';
 function showLoading({ form, loadStatus }) {
@@ -43,8 +44,18 @@ async function updateItem(service, page, session, item) {
     if (isEmptyPatch(patch)) {
         return UNCHANGED_TEXT;
     }
+    session.device = await service.updateGadget(session.device.id, patch);
+    showItem(page, session.device);
+    return SAVED_TEXT;
+}
+async function removeItem(service, id) {
+    await service.deleteGadget(id);
+    await openPage(buildCatalogPageUrl(document.baseURI));
+    return '';
+}
+async function catchNotFound(page, operation) {
     try {
-        session.device = await service.updateGadget(session.device.id, patch);
+        return await operation;
     }
     catch (error) {
         if (error instanceof NotFoundError) {
@@ -54,8 +65,19 @@ async function updateItem(service, page, session, item) {
         }
         throw error;
     }
-    showItem(page, session.device);
-    return SAVED_TEXT;
+}
+function connectDeleteDialog(service, page, session) {
+    const { deleteButton, dialog, dialogName } = page;
+    deleteButton.addEventListener('click', () => {
+        dialogName.textContent = session.device.title;
+        dialog.returnValue = '';
+        dialog.showModal();
+    });
+    dialog.addEventListener('close', () => {
+        if (dialog.returnValue === 'confirm') {
+            void runOperation(page, DELETING_TEXT, () => catchNotFound(page, removeItem(service, session.device.id)));
+        }
+    });
 }
 export async function openCreatePage(service, page) {
     showLoading(page);
@@ -79,7 +101,8 @@ export async function openEditPage(service, id, page) {
         const [device, items] = await Promise.all([service.getGadget(id), service.getGadgets()]);
         const session = { items, device };
         showItem(page, device);
-        connectItemForm(page, session, (item) => updateItem(service, page, session, item));
+        connectItemForm(page, session, (item) => catchNotFound(page, updateItem(service, page, session, item)));
+        connectDeleteDialog(service, page, session);
         finishLoading(page);
     }
     catch (error) {

@@ -123,6 +123,9 @@ function buildItemUrl(page, id, baseUrl) {
     url.searchParams.set('id', id);
     return url.href;
 }
+export function buildCatalogPageUrl(baseUrl) {
+    return new URL('index.html', baseUrl).href;
+}
 export function buildDetailsUrl(id, baseUrl) {
     return buildItemUrl('details.html', id, baseUrl);
 }
