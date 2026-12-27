@@ -1,7 +1,16 @@
 import { ParseError } from './errors.js';
 import { isDeviceType, isRating } from './guards.js';
+import type { Page } from './types/catalog-query.js';
 import type { Gadget, Variant } from './types/gadget.js';
 import type { Review } from './types/review.js';
+
+export interface PageResponse {
+  first: number;
+  prev: number | null;
+  pages: number;
+  items: number;
+  data: readonly unknown[];
+}
 
 export function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -58,6 +67,15 @@ export function isReview(value: unknown): value is Review {
     && isDateText(value.createdAt);
 }
 
+export function isPageResponse(value: unknown): value is PageResponse {
+  return isRecord(value)
+    && isNumber(value.first)
+    && (value.prev === null || isNumber(value.prev))
+    && isNumber(value.pages)
+    && isNumber(value.items)
+    && Array.isArray(value.data);
+}
+
 function parseJson(json: string): unknown {
   try {
     return JSON.parse(json);
@@ -87,4 +105,20 @@ export function parseOne<T>(
     throw new ParseError();
   }
   return data;
+}
+
+export function parsePageResponse<T>(
+  json: string,
+  isItem: (value: unknown) => value is T,
+): Page<T> | null {
+  const response = parseJson(json);
+  if (!isPageResponse(response)) {
+    return null;
+  }
+  return {
+    data: response.data.filter(isItem),
+    page: response.prev === null ? response.first : response.prev + 1,
+    pages: response.pages,
+    total: response.items,
+  };
 }

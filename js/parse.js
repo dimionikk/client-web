@@ -47,6 +47,14 @@ export function isReview(value) {
         && isString(value.text)
         && isDateText(value.createdAt);
 }
+export function isPageResponse(value) {
+    return isRecord(value)
+        && isNumber(value.first)
+        && (value.prev === null || isNumber(value.prev))
+        && isNumber(value.pages)
+        && isNumber(value.items)
+        && Array.isArray(value.data);
+}
 function parseJson(json) {
     try {
         return JSON.parse(json);
@@ -69,5 +77,17 @@ export function parseOne(json, isItem) {
         throw new ParseError();
     }
     return data;
+}
+export function parsePageResponse(json, isItem) {
+    const response = parseJson(json);
+    if (!isPageResponse(response)) {
+        return null;
+    }
+    return {
+        data: response.data.filter(isItem),
+        page: response.prev === null ? response.first : response.prev + 1,
+        pages: response.pages,
+        total: response.items,
+    };
 }
 //# sourceMappingURL=parse.js.map
