@@ -327,6 +327,68 @@
           "price": 5500
         }
       ]
+    },
+    {
+      "id": "g13",
+      "title": "Apple iPad Air 11 M3",
+      "model": "A3266",
+      "category": "tablet",
+      "price": 28000,
+      "releaseYear": 2025,
+      "addedAt": "2026-06-15",
+      "image": null,
+      "imageAlt": null,
+      "specs": "Екран 11\" Liquid Retina\nПроцесор Apple M3\nПам’ять 8/128 ГБ\nВага 460 г",
+      "description": "Легкий планшет із процесором від ноутбука: вистачає для навчання, малювання стилусом і монтажу відео.",
+      "inStock": true,
+      "variants": [
+        {
+          "name": "Air 11 M3, 8/128 ГБ",
+          "keySpec": "Екран 11\"",
+          "price": 28000
+        },
+        {
+          "name": "Air 11 M3, 8/256 ГБ",
+          "keySpec": "Екран 11\"",
+          "price": 33000
+        },
+        {
+          "name": "Air 13 M3, 8/128 ГБ",
+          "keySpec": "Екран 13\"",
+          "price": 38000
+        }
+      ]
+    },
+    {
+      "id": "g14",
+      "title": "Samsung Galaxy Tab S10 FE",
+      "model": "SM-X520",
+      "category": "tablet",
+      "price": 24000,
+      "releaseYear": 2025,
+      "addedAt": "2025-07-08",
+      "image": null,
+      "imageAlt": null,
+      "specs": "Екран 10,9\" IPS 90 Гц\nПроцесор Exynos 1580\nПам’ять 8/128 ГБ\nВага 497 г",
+      "description": "Планшет для конспектів і фільмів: стилус S Pen у комплекті, а корпус захищено від води й пилу за стандартом IP68.",
+      "inStock": false,
+      "variants": [
+        {
+          "name": "Tab S10 FE, 8/128 ГБ",
+          "keySpec": "Екран 10,9\", 8000 мА·год",
+          "price": 24000
+        },
+        {
+          "name": "Tab S10 FE, 12/256 ГБ",
+          "keySpec": "Екран 10,9\", 8000 мА·год",
+          "price": 29000
+        },
+        {
+          "name": "Tab S10 FE+, 8/128 ГБ",
+          "keySpec": "Екран 13,1\", 10 090 мА·год",
+          "price": 32000
+        }
+      ]
     }
   ],
   "reviews": [
