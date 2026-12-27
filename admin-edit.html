@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description"
-        content="Навчальна імітація редагування пристрою в каталозі GadgetHub">
+        content="Редагування пристрою в каталозі GadgetHub">
     <title>Редагування пристрою – GadgetHub</title>
     <link rel="icon" href="favicon.ico">
     <link rel="stylesheet" href="css/main.css">
-    <script type="module" src="js/admin-edit-page.js"></script>
+    <script type="module" src="js/edit-page.js"></script>
 </head>
 
 <body class="page">
@@ -38,7 +38,7 @@
             </ol>
         </nav>
 
-        <div id="edit" class="edit">
+        <div id="edit" class="edit" tabindex="-1">
             <h1 id="edit-title">Редагування пристрою</h1>
 
             <p id="item-form-status" class="load-status" role="status"></p>
@@ -142,52 +142,13 @@
                 </p>
             </form>
             <p id="item-save-status" class="save-status" role="status"></p>
-
-            <section id="item-preview" class="preview" tabindex="-1" aria-labelledby="item-preview-title" hidden>
-                <h2 id="item-preview-title">Попередній перегляд</h2>
-                <p>Зміни ще не збережено: так вона виглядатиме в каталозі, а нижче – дані, які буде надіслано на сервер.</p>
-                <ul class="device-list preview__card"></ul>
-                <pre class="preview__json"></pre>
-                <template id="device-card-template">
-                    <li class="device-list__item">
-                        <article class="device-card">
-                            <h3 class="device-card__title"><a class="device-card__link" href="details.html"></a></h3>
-                            <img class="device-card__image" alt="" width="800" height="600" loading="lazy">
-                            <dl class="device-card__specs">
-                                <dt>Рік випуску</dt>
-                                <dd><time class="device-card__year" datetime=""></time></dd>
-                                <dt>Додано</dt>
-                                <dd><time class="device-card__added" datetime=""></time></dd>
-                                <dt>Характеристики</dt>
-                            </dl>
-                            <div class="device-card__about">
-                                <button class="button button--secondary device-card__toggle" type="button"
-                                    data-action="toggle-description" aria-expanded="false" aria-controls="">Показати опис</button>
-                                <p class="device-card__description" hidden></p>
-                            </div>
-                            <div class="device-card__footer">
-                                <p class="device-card__badges">
-                                    <span class="badge device-card__category"></span>
-                                    <span class="badge device-card__stock"></span>
-                                </p>
-                                <p class="price device-card__price"><data value=""></data></p>
-                                <div class="device-card__actions">
-                                    <button class="button button--secondary device-card__favorite" type="button"
-                                        data-action="favorite" aria-pressed="false">У вибране</button>
-                                    <button class="button button--secondary device-card__compare" type="button"
-                                        data-action="compare" aria-pressed="false">Порівняти</button>
-                                </div>
-                            </div>
-                        </article>
-                    </li>
-                </template>
-            </section>
         </div>
 
         <template id="not-found-template">
             <h1 class="not-found__title"></h1>
-            <p>Пристрою з таким ідентифікатором немає в каталозі. Можливо, адресу введено з помилкою.</p>
-            <p><a href="admin.html">Повернутися до адміністрування</a></p>
+            <p>Пристрою з таким ідентифікатором немає в каталозі. Можливо, адресу введено з помилкою або
+                пристрій уже видалено.</p>
+            <p><a href="index.html">Повернутися до каталогу</a></p>
         </template>
     </main>
 

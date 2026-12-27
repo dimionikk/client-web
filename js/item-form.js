@@ -1,22 +1,22 @@
 import { requireElement } from './dom.js';
-import { fillForm, formDataToItem } from './form-data.js';
-import { runOperation } from './form-state.js';
+import { formDataToItem } from './form-data.js';
+import { fillItemForm, runOperation } from './form-state.js';
 import { clearFormErrors, handleChange, handleFocusOut, handleInput, renderErrorSummary, showUnknownValue, validateForm, } from './form-validation.js';
 import { toIsoDate } from './format.js';
 import { ITEM_DEPENDENTS, createItemRules } from './validators.js';
 const SAVING_TEXT = 'Збереження…';
-function createItemValidation(form, items, device) {
+function createItemValidation(form, session) {
     const titleField = requireElement('[name="title"]', HTMLInputElement, form);
     const imageField = requireElement('[name="image"]', HTMLInputElement, form);
     return {
         rules: createItemRules({ titleMinLength: titleField.minLength }),
         dependents: ITEM_DEPENDENTS,
         getContext: () => ({
-            items,
-            currentId: device?.id ?? null,
+            items: session.items,
+            currentId: session.device?.id ?? null,
             today: toIsoDate(new Date()),
             image: imageField.value,
-            currentImage: device?.image ?? null,
+            currentImage: session.device?.image ?? null,
         }),
     };
 }
@@ -38,28 +38,25 @@ function readItemForm({ form, summary }, validation, device) {
     renderErrorSummary(summary, []);
     return result.item;
 }
-export function connectItemForm(elements, items, device, save) {
+export function connectItemForm(elements, session, save) {
     const { form, summary, saveStatus } = elements;
-    const validation = createItemValidation(form, items, device);
+    const validation = createItemValidation(form, session);
     form.noValidate = true;
-    if (device !== null) {
-        fillForm(form, device);
-    }
     form.addEventListener('input', (event) => handleInput(event.target, validation));
     form.addEventListener('focusout', (event) => handleFocusOut(event.target, validation, event.relatedTarget));
     form.addEventListener('change', (event) => handleChange(event.target, validation));
     form.addEventListener('submit', (event) => {
         event.preventDefault();
         saveStatus.textContent = '';
-        const item = readItemForm(elements, validation, device);
+        const item = readItemForm(elements, validation, session.device);
         if (item !== null) {
             void runOperation(elements, SAVING_TEXT, () => save(item));
         }
     });
     form.addEventListener('reset', (event) => {
-        if (device !== null) {
+        if (session.device !== null) {
             event.preventDefault();
-            fillForm(form, device);
+            fillItemForm(form, session.device);
         }
         clearFormErrors(form);
         renderErrorSummary(summary, []);

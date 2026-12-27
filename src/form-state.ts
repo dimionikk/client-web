@@ -1,4 +1,7 @@
+import { requireElement } from './dom.js';
+import { isFormField } from './form-fields.js';
 import { describeError } from './load-state.js';
+import type { Gadget } from './types/gadget.js';
 
 export interface OperationView {
   form: HTMLFormElement;
@@ -27,4 +30,30 @@ export async function runOperation(
   } finally {
     setPending(form, false);
   }
+}
+
+function toFieldValues(item: Gadget): ReadonlyMap<string, string> {
+  return new Map([
+    ['id', item.id],
+    ['title', item.title],
+    ['model', item.model],
+    ['category', item.category],
+    ['price', String(item.price)],
+    ['releaseYear', String(item.releaseYear)],
+    ['addedAt', item.addedAt],
+    ['image', ''],
+    ['imageAlt', item.imageAlt ?? ''],
+    ['specs', item.specs],
+    ['description', item.description ?? ''],
+  ]);
+}
+
+export function fillItemForm(form: HTMLFormElement, item: Gadget): void {
+  for (const [name, value] of toFieldValues(item)) {
+    const field = form.elements.namedItem(name);
+    if (field instanceof RadioNodeList || isFormField(field)) {
+      field.value = value;
+    }
+  }
+  requireElement('[name="inStock"]', HTMLInputElement, form).checked = item.inStock;
 }

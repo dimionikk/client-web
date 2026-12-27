@@ -1147,23 +1147,6 @@
     font-weight: 600;
   }
 
-  .preview {
-    display: grid;
-    gap: var(--space-m);
-    max-inline-size: 48rem;
-    margin-block-start: var(--space-xl);
-  }
-
-  .preview__json {
-    margin: 0;
-    padding: var(--space-m);
-    overflow: auto;
-    border: var(--border-width) solid var(--color-border-subtle);
-    border-radius: var(--radius-m);
-    background-color: var(--color-surface-alt);
-    font-size: var(--font-size-s);
-  }
-
   .form__hint {
     margin-block: var(--space-xs) 0;
     color: var(--color-text-muted);

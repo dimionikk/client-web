@@ -1,5 +1,3 @@
-import { requireElement } from './dom.js';
-import { isFormField } from './form-fields.js';
 import { parseOptionalNumber, readText } from './form-values.js';
 import { isDeviceType } from './guards.js';
 const IMAGE_FOLDER = 'images/';
@@ -49,29 +47,5 @@ export function formDataToItem(data, existing = null) {
             variants: existing?.variants ?? [],
         },
     };
-}
-function toFieldValues(item) {
-    return new Map([
-        ['id', item.id],
-        ['title', item.title],
-        ['model', item.model],
-        ['category', item.category],
-        ['price', String(item.price)],
-        ['releaseYear', String(item.releaseYear)],
-        ['addedAt', item.addedAt],
-        ['image', ''],
-        ['imageAlt', item.imageAlt ?? ''],
-        ['specs', item.specs],
-        ['description', item.description ?? ''],
-    ]);
-}
-export function fillForm(form, item) {
-    for (const [name, value] of toFieldValues(item)) {
-        const field = form.elements.namedItem(name);
-        if (field instanceof RadioNodeList || isFormField(field)) {
-            field.value = value;
-        }
-    }
-    requireElement('[name="inStock"]', HTMLInputElement, form).checked = item.inStock;
 }
 //# sourceMappingURL=form-data.js.map

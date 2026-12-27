@@ -1,14 +1,15 @@
 import { NOT_FOUND_TITLE, renderNotFound, updatePageMeta } from './details.js';
 import { NotFoundError } from './errors.js';
+import { fillItemForm } from './form-state.js';
 import { buildDetailsUrl } from './format.js';
 import type { GadgetService } from './gadget-service.js';
+import { diffItem, isEmptyPatch } from './item-diff.js';
 import { connectItemForm } from './item-form.js';
-import type { ItemFormElements } from './item-form.js';
+import type { ItemFormElements, ItemFormSession } from './item-form.js';
 import { renderItemsTable } from './items-table.js';
 import { describeError } from './load-state.js';
 import { openPage } from './navigation.js';
-import { handlePreviewClick, renderPreview } from './preview.js';
-import type { NewGadget } from './types/gadget.js';
+import type { Gadget, NewGadget } from './types/gadget.js';
 
 interface ItemPage extends ItemFormElements {
   loadStatus: HTMLElement;
@@ -23,11 +24,16 @@ export interface EditItemPage extends ItemPage {
   container: HTMLElement;
   title: HTMLElement;
   breadcrumb: HTMLElement;
-  preview: HTMLElement;
   notFoundTemplate: HTMLTemplateElement;
 }
 
+interface EditItemSession extends ItemFormSession {
+  device: Gadget;
+}
+
 const LOADING_TEXT = 'Завантаження…';
+const SAVED_TEXT = 'Зміни збережено';
+const UNCHANGED_TEXT = 'Змін немає';
 
 function showLoading({ form, loadStatus }: ItemPage): void {
   form.inert = true;
@@ -39,9 +45,21 @@ function finishLoading({ form, loadStatus }: ItemPage): void {
   loadStatus.textContent = '';
 }
 
+function showLoadError({ loadStatus }: ItemPage, error: unknown): void {
+  loadStatus.textContent = describeError(error).message;
+  console.error(error);
+}
+
 function showNotFound({ container, breadcrumb, notFoundTemplate }: EditItemPage): void {
   renderNotFound(container, notFoundTemplate);
   updatePageMeta(NOT_FOUND_TITLE, breadcrumb);
+}
+
+function showItem({ form, title, breadcrumb }: EditItemPage, item: Gadget): void {
+  const pageTitle = `Редагування: ${item.title}`;
+  title.textContent = pageTitle;
+  updatePageMeta(pageTitle, breadcrumb);
+  fillItemForm(form, item);
 }
 
 async function createItem(
@@ -55,20 +73,43 @@ async function createItem(
   return '';
 }
 
+async function updateItem(
+  service: GadgetService,
+  page: EditItemPage,
+  session: EditItemSession,
+  item: NewGadget,
+): Promise<string> {
+  const patch = diffItem(session.device, item);
+  if (isEmptyPatch(patch)) {
+    return UNCHANGED_TEXT;
+  }
+  try {
+    session.device = await service.updateGadget(session.device.id, patch);
+  } catch (error) {
+    if (error instanceof NotFoundError) {
+      showNotFound(page);
+      page.container.focus();
+      return '';
+    }
+    throw error;
+  }
+  showItem(page, session.device);
+  return SAVED_TEXT;
+}
+
 export async function openCreatePage(service: GadgetService, page: CreateItemPage): Promise<void> {
   showLoading(page);
   try {
     const items = await service.getGadgets();
     renderItemsTable(page.tableBody, page.rowTemplate, items);
-    connectItemForm(page, items, null, (item) => createItem(service, page, item));
+    connectItemForm(page, { items, device: null }, (item) => createItem(service, page, item));
     finishLoading(page);
   } catch (error) {
-    page.loadStatus.textContent = describeError(error).message;
-    console.error(error);
+    showLoadError(page, error);
   }
 }
 
-export async function openEditItemForm(
+export async function openEditPage(
   service: GadgetService,
   id: string | null,
   page: EditItemPage,
@@ -80,27 +121,15 @@ export async function openEditItemForm(
   showLoading(page);
   try {
     const [device, items] = await Promise.all([service.getGadget(id), service.getGadgets()]);
-    const pageTitle = `Редагування: ${device.title}`;
-    const { form, preview } = page;
-    page.title.textContent = pageTitle;
-    updatePageMeta(pageTitle, page.breadcrumb);
-    for (const type of ['submit', 'reset']) {
-      form.addEventListener(type, () => {
-        preview.hidden = true;
-      });
-    }
-    preview.addEventListener('click', (event) => handlePreviewClick(event, preview));
-    connectItemForm(page, items, device, async (item) => {
-      renderPreview(preview, { id: device.id, ...item }, null);
-      return '';
-    });
+    const session = { items, device };
+    showItem(page, device);
+    connectItemForm(page, session, (item) => updateItem(service, page, session, item));
     finishLoading(page);
   } catch (error) {
     if (error instanceof NotFoundError) {
       showNotFound(page);
       return;
     }
-    page.loadStatus.textContent = describeError(error).message;
-    console.error(error);
+    showLoadError(page, error);
   }
 }

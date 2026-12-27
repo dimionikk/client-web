@@ -1,5 +1,3 @@
-import { requireElement } from './dom.js';
-import { isFormField } from './form-fields.js';
 import { parseOptionalNumber, readText } from './form-values.js';
 import { isDeviceType } from './guards.js';
 import type { Gadget, NewGadget } from './types/gadget.js';
@@ -60,30 +58,4 @@ export function formDataToItem(data: FormData, existing: Gadget | null = null): 
       variants: existing?.variants ?? [],
     },
   };
-}
-
-function toFieldValues(item: Gadget): ReadonlyMap<string, string> {
-  return new Map([
-    ['id', item.id],
-    ['title', item.title],
-    ['model', item.model],
-    ['category', item.category],
-    ['price', String(item.price)],
-    ['releaseYear', String(item.releaseYear)],
-    ['addedAt', item.addedAt],
-    ['image', ''],
-    ['imageAlt', item.imageAlt ?? ''],
-    ['specs', item.specs],
-    ['description', item.description ?? ''],
-  ]);
-}
-
-export function fillForm(form: HTMLFormElement, item: Gadget): void {
-  for (const [name, value] of toFieldValues(item)) {
-    const field = form.elements.namedItem(name);
-    if (field instanceof RadioNodeList || isFormField(field)) {
-      field.value = value;
-    }
-  }
-  requireElement('[name="inStock"]', HTMLInputElement, form).checked = item.inStock;
 }
