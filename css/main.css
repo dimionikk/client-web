@@ -569,6 +569,7 @@
   }
 
   .device-card__specs {
+    grid-row: 3;
     margin: 0;
   }
 
@@ -586,6 +587,7 @@
   }
 
   .device-card__about {
+    grid-row: 4;
     display: flex;
     flex-direction: column;
     align-items: start;
@@ -632,6 +634,7 @@
   }
 
   .device-card__footer {
+    grid-row: 5;
     display: flex;
     flex-direction: column;
     gap: var(--space-s);
