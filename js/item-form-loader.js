@@ -7,6 +7,7 @@ import { connectItemForm } from './item-form.js';
 import { renderItemsTable } from './items-table.js';
 import { describeError } from './load-state.js';
 import { openPage } from './navigation.js';
+import { addNotice } from './notice.js';
 const LOADING_TEXT = 'Завантаження…';
 const DELETING_TEXT = 'Видалення…';
 const SAVED_TEXT = 'Зміни збережено';
@@ -35,7 +36,7 @@ function showItem({ form, title, breadcrumb }, item) {
 }
 async function createItem(service, { form }, item) {
     const created = await service.createGadget(item);
-    await openPage(buildDetailsUrl(created.id, document.baseURI));
+    await openPage(addNotice(buildDetailsUrl(created.id, document.baseURI), 'created'));
     form.reset();
     return '';
 }
@@ -50,7 +51,7 @@ async function updateItem(service, page, session, item) {
 }
 async function removeItem(service, id) {
     await service.deleteGadget(id);
-    await openPage(buildCatalogPageUrl(document.baseURI));
+    await openPage(addNotice(buildCatalogPageUrl(document.baseURI), 'deleted'));
     return '';
 }
 async function catchNotFound(page, operation) {

@@ -1112,6 +1112,11 @@
     border-color: var(--color-error);
   }
 
+  .page-notice {
+    margin: 0;
+  }
+
+  .page-notice:not(:empty),
   .review-status:not(:empty) {
     max-inline-size: 48rem;
     margin-block-start: var(--space-l);
@@ -1121,6 +1126,10 @@
     border-radius: var(--radius-m);
     background-color: var(--color-surface);
     font-weight: 600;
+  }
+
+  .page-notice:not(:empty) {
+    margin-block-end: var(--space-m);
   }
 
   .error-summary {

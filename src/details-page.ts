@@ -3,6 +3,7 @@ import { openDetailsPage } from './details-loader.js';
 import type { DetailsView } from './details-view.js';
 import { readItemId } from './details.js';
 import { requireElement } from './dom.js';
+import { showNotice } from './notice.js';
 
 const service = createService(new URL(window.location.href));
 
@@ -28,4 +29,5 @@ view.retryButton.addEventListener('click', () => {
   open();
 });
 
+showNotice(requireElement('#page-notice', HTMLParagraphElement));
 open();

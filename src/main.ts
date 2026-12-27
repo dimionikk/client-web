@@ -13,6 +13,7 @@ import type { CatalogView } from './catalog-view.js';
 import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
+import { showNotice } from './notice.js';
 
 const SEARCH_DELAY_MS = 250;
 
@@ -44,6 +45,8 @@ const view: CatalogView = {
   favorites: cardActions.favorites,
   compared: cardActions.compared,
 };
+
+showNotice(requireElement('#page-notice', HTMLParagraphElement));
 
 const session = openCatalog(createService(new URL(window.location.href)), view);
 const searchLater = debounce(() => searchCatalog(session), SEARCH_DELAY_MS);

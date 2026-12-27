@@ -2,6 +2,7 @@ import { createService } from './create-service.js';
 import { openDetailsPage } from './details-loader.js';
 import { readItemId } from './details.js';
 import { requireElement } from './dom.js';
+import { showNotice } from './notice.js';
 const service = createService(new URL(window.location.href));
 const view = {
     container: requireElement('#details', HTMLDivElement),
@@ -22,5 +23,6 @@ view.retryButton.addEventListener('click', () => {
     view.status.focus();
     open();
 });
+showNotice(requireElement('#page-notice', HTMLParagraphElement));
 open();
 //# sourceMappingURL=details-page.js.map

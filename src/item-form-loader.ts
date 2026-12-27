@@ -9,6 +9,7 @@ import type { ItemFormElements, ItemFormSession } from './item-form.js';
 import { renderItemsTable } from './items-table.js';
 import { describeError } from './load-state.js';
 import { openPage } from './navigation.js';
+import { addNotice } from './notice.js';
 import type { Gadget, NewGadget } from './types/gadget.js';
 
 interface ItemPage extends ItemFormElements {
@@ -72,7 +73,7 @@ async function createItem(
   item: NewGadget,
 ): Promise<string> {
   const created = await service.createGadget(item);
-  await openPage(buildDetailsUrl(created.id, document.baseURI));
+  await openPage(addNotice(buildDetailsUrl(created.id, document.baseURI), 'created'));
   form.reset();
   return '';
 }
@@ -94,7 +95,7 @@ async function updateItem(
 
 async function removeItem(service: GadgetService, id: string): Promise<string> {
   await service.deleteGadget(id);
-  await openPage(buildCatalogPageUrl(document.baseURI));
+  await openPage(addNotice(buildCatalogPageUrl(document.baseURI), 'deleted'));
   return '';
 }
 
