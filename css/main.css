@@ -593,9 +593,8 @@
   }
 
   .device-list__item {
+    container: card / inline-size;
     display: grid;
-    grid-row: span 5;
-    grid-template-rows: subgrid;
     max-inline-size: none;
     margin: 0;
   }
@@ -671,8 +670,8 @@
   .device-card {
     position: relative;
     display: grid;
-    grid-row: span 5;
-    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto auto;
     row-gap: var(--space-m);
     padding: var(--space-l);
     border: var(--border-width) solid var(--color-border-subtle);
@@ -693,8 +692,14 @@
 
   .device-card__title {
     margin: 0;
-    font-size: var(--font-size-l);
+    font-size: clamp(1rem, 0.75rem + 2cqi, 1.5rem);
     overflow-wrap: anywhere;
+  }
+
+  @media (width >= 48rem) {
+    .device-card__title {
+      min-block-size: 2lh;
+    }
   }
 
   .device-card__link {
@@ -815,6 +820,48 @@
 
   .device-card:has([data-in-stock="false"]) .price {
     color: var(--color-text-muted);
+  }
+
+  @container card (width < 15rem) {
+    .device-card {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: var(--space-xs) var(--space-s);
+      padding: var(--space-m);
+    }
+
+    .device-card:not(:has(.device-card__image)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .device-card__image {
+      grid-row: 1 / -1;
+      grid-column: 1;
+    }
+
+    .device-card__title {
+      grid-row: 1;
+      grid-column-end: -1;
+      min-block-size: 0;
+    }
+
+    .device-card__footer {
+      grid-row: 2;
+      grid-column-end: -1;
+      padding: 0;
+      border: 0;
+    }
+
+    .device-card__price {
+      font-size: var(--font-size-l);
+    }
+
+    .device-card__specs,
+    .device-card__about,
+    .device-card__badges,
+    .device-card__actions {
+      display: none;
+    }
   }
 
   /* --- Скелетна картка --- */
