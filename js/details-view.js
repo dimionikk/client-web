@@ -1,5 +1,6 @@
 import { NOT_FOUND_TITLE, renderDetails, renderNotFound } from './details.js';
 import { updatePageMeta, updatePageTitle } from './page-meta.js';
+import { addProductData } from './structured-data.js';
 const LOADING_TEXT = 'Завантаження…';
 const LOADING_TITLE = 'Пристрій з каталогу';
 const ERROR_TITLE = 'Не вдалося завантажити пристрій';
@@ -31,6 +32,7 @@ export function renderDetailsState(view, state) {
             renderDetails(state.data, view);
             showTitle(view, state.data.item.title);
             updatePageMeta(state.data.item);
+            addProductData(state.data.item);
             break;
         case 'not-found':
             renderNotFound(view.container, view.notFoundTemplate);

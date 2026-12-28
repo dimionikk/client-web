@@ -3,6 +3,7 @@ import { NOT_FOUND_TITLE, renderDetails, renderNotFound } from './details.js';
 import type { DetailsTarget } from './details.js';
 import type { ErrorInfo, LoadState } from './load-state.js';
 import { updatePageMeta, updatePageTitle } from './page-meta.js';
+import { addProductData } from './structured-data.js';
 
 export interface DetailsView extends DetailsTarget {
   title: HTMLElement;
@@ -54,6 +55,7 @@ export function renderDetailsState(view: DetailsView, state: DetailsState): void
       renderDetails(state.data, view);
       showTitle(view, state.data.item.title);
       updatePageMeta(state.data.item);
+      addProductData(state.data.item);
       break;
     case 'not-found':
       renderNotFound(view.container, view.notFoundTemplate);
