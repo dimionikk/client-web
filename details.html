@@ -74,7 +74,13 @@
             <div class="details__main">
                 <div class="product">
                     <figure class="figure product__figure">
-                        <img class="figure__image details__image" alt="" width="800" height="600">
+                        <picture>
+                            <source class="details__source-wide" media="(width >= 48rem)" type="image/webp"
+                                sizes="(width >= 75rem) 26.5rem, (width >= 64rem) 35vw, 46vw" width="800" height="600">
+                            <source class="details__source-square" type="image/webp"
+                                sizes="(width >= 29rem) 26rem, 91vw" width="600" height="600">
+                            <img class="figure__image details__image" alt="" width="640" height="480" fetchpriority="high">
+                        </picture>
                     </figure>
 
                     <section id="characteristics" class="product__specs" aria-labelledby="characteristics-title">

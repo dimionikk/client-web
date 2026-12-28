@@ -910,6 +910,7 @@
   }
 
   .figure__image {
+    inline-size: 100%;
     border: var(--border-width) solid var(--color-border-subtle);
     border-radius: var(--radius-m);
   }
@@ -987,7 +988,14 @@
   }
 
   .product__figure {
+    max-inline-size: 26rem;
     margin: 0;
+  }
+
+  @media (width >= 48rem) {
+    .product__figure {
+      max-inline-size: 40rem;
+    }
   }
 
   .product__title {

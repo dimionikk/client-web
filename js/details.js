@@ -2,6 +2,7 @@ import { handleCatalogClick } from './actions.js';
 import { createCard } from './card.js';
 import { requireElement } from './dom.js';
 import { formatCategory, formatDate, formatPageTitle, formatPrice, formatStock, splitSpecs, } from './format.js';
+import { IMAGE_WIDTHS, buildSquareSrcset, buildSrcset, hasImageSet } from './images.js';
 import { renderReviews } from './reviews.js';
 export const NOT_FOUND_TITLE = 'Позицію не знайдено';
 export function readItemId(search) {
@@ -45,6 +46,21 @@ function renderSimilar(root, similar, template) {
     list.append(...similar.map((item) => createCard(item, template, { ...context, query: '' })));
     list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
+function fillPicture(root, device, src) {
+    const wide = requireElement('.details__source-wide', HTMLSourceElement, root);
+    const square = requireElement('.details__source-square', HTMLSourceElement, root);
+    if (hasImageSet(device)) {
+        wide.srcset = buildSrcset(device.id, IMAGE_WIDTHS);
+        square.srcset = buildSquareSrcset(device.id);
+    }
+    else {
+        wide.remove();
+        square.remove();
+    }
+    const image = requireElement('.details__image', HTMLImageElement, root);
+    image.alt = device.imageAlt ?? '';
+    image.src = src;
+}
 export function renderDetails({ item: device, reviews, sameCategory, similar }, { container, detailsTemplate, reviewTemplate, cardTemplate }) {
     const fragment = document.importNode(detailsTemplate.content, true);
     requireElement('.details__title', HTMLHeadingElement, fragment).textContent = device.title;
@@ -52,9 +68,7 @@ export function renderDetails({ item: device, reviews, sameCategory, similar }, 
         requireElement('.product__figure', HTMLElement, fragment).remove();
     }
     else {
-        const image = requireElement('.details__image', HTMLImageElement, fragment);
-        image.src = device.image;
-        image.alt = device.imageAlt ?? '';
+        fillPicture(fragment, device, device.image);
     }
     requireElement('.details__category', HTMLSpanElement, fragment)
         .textContent = formatCategory(device.category);

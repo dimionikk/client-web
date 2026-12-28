@@ -11,6 +11,7 @@ import {
   formatStock,
   splitSpecs,
 } from './format.js';
+import { IMAGE_WIDTHS, buildSquareSrcset, buildSrcset, hasImageSet } from './images.js';
 import { renderReviews } from './reviews.js';
 import type { Gadget, Variant } from './types/gadget.js';
 
@@ -78,6 +79,21 @@ function renderSimilar(
   list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
 
+function fillPicture(root: ParentNode, device: Gadget, src: string): void {
+  const wide = requireElement('.details__source-wide', HTMLSourceElement, root);
+  const square = requireElement('.details__source-square', HTMLSourceElement, root);
+  if (hasImageSet(device)) {
+    wide.srcset = buildSrcset(device.id, IMAGE_WIDTHS);
+    square.srcset = buildSquareSrcset(device.id);
+  } else {
+    wide.remove();
+    square.remove();
+  }
+  const image = requireElement('.details__image', HTMLImageElement, root);
+  image.alt = device.imageAlt ?? '';
+  image.src = src;
+}
+
 export function renderDetails(
   { item: device, reviews, sameCategory, similar }: DetailsData,
   { container, detailsTemplate, reviewTemplate, cardTemplate }: DetailsTarget,
@@ -89,9 +105,7 @@ export function renderDetails(
   if (device.image === null) {
     requireElement('.product__figure', HTMLElement, fragment).remove();
   } else {
-    const image = requireElement('.details__image', HTMLImageElement, fragment);
-    image.src = device.image;
-    image.alt = device.imageAlt ?? '';
+    fillPicture(fragment, device, device.image);
   }
 
   requireElement('.details__category', HTMLSpanElement, fragment)
