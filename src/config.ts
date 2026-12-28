@@ -1,5 +1,7 @@
 export type DataSource = 'api' | 'mock';
 
+export const SITE_URL = 'https://dimionikk.github.io/client-web/lab17/';
+
 export const API_BASE_URL = 'http://localhost:3000/';
 
 export const REQUEST_TIMEOUT_MS = 5000;

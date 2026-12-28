@@ -1,7 +1,8 @@
 import type { DetailsData } from './details-loader.js';
-import { NOT_FOUND_TITLE, renderDetails, renderNotFound, updatePageMeta } from './details.js';
+import { NOT_FOUND_TITLE, renderDetails, renderNotFound } from './details.js';
 import type { DetailsTarget } from './details.js';
 import type { ErrorInfo, LoadState } from './load-state.js';
+import { updatePageMeta, updatePageTitle } from './page-meta.js';
 
 export interface DetailsView extends DetailsTarget {
   title: HTMLElement;
@@ -23,7 +24,7 @@ const ERROR_TITLE = 'Не вдалося завантажити пристрій
 
 function showTitle({ title, breadcrumb }: DetailsView, text: string): void {
   title.textContent = text;
-  updatePageMeta(text, breadcrumb);
+  updatePageTitle(text, breadcrumb);
 }
 
 function renderLoading(view: DetailsView): void {
@@ -52,6 +53,7 @@ export function renderDetailsState(view: DetailsView, state: DetailsState): void
     case 'success':
       renderDetails(state.data, view);
       showTitle(view, state.data.item.title);
+      updatePageMeta(state.data.item);
       break;
     case 'not-found':
       renderNotFound(view.container, view.notFoundTemplate);

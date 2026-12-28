@@ -1,10 +1,11 @@
-import { NOT_FOUND_TITLE, renderDetails, renderNotFound, updatePageMeta } from './details.js';
+import { NOT_FOUND_TITLE, renderDetails, renderNotFound } from './details.js';
+import { updatePageMeta, updatePageTitle } from './page-meta.js';
 const LOADING_TEXT = 'Завантаження…';
 const LOADING_TITLE = 'Пристрій з каталогу';
 const ERROR_TITLE = 'Не вдалося завантажити пристрій';
 function showTitle({ title, breadcrumb }, text) {
     title.textContent = text;
-    updatePageMeta(text, breadcrumb);
+    updatePageTitle(text, breadcrumb);
 }
 function renderLoading(view) {
     view.container.replaceChildren();
@@ -29,6 +30,7 @@ export function renderDetailsState(view, state) {
         case 'success':
             renderDetails(state.data, view);
             showTitle(view, state.data.item.title);
+            updatePageMeta(state.data.item);
             break;
         case 'not-found':
             renderNotFound(view.container, view.notFoundTemplate);

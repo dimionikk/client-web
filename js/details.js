@@ -1,7 +1,7 @@
 import { handleCatalogClick } from './actions.js';
 import { createCard } from './card.js';
 import { requireElement } from './dom.js';
-import { formatCategory, formatDate, formatPageTitle, formatPrice, formatStock, splitSpecs, } from './format.js';
+import { formatCategory, formatDate, formatPrice, formatStock, splitSpecs, } from './format.js';
 import { IMAGE_WIDTHS, buildSquareSrcset, buildSrcset, hasImageSet } from './images.js';
 import { renderReviews } from './reviews.js';
 export const NOT_FOUND_TITLE = 'Позицію не знайдено';
@@ -109,9 +109,5 @@ export function renderDetails({ item: device, reviews, sameCategory, similar }, 
 }
 export function renderNotFound(container, template) {
     container.replaceChildren(document.importNode(template.content, true));
-}
-export function updatePageMeta(title, breadcrumb) {
-    document.title = formatPageTitle(title);
-    breadcrumb.textContent = title;
 }
 //# sourceMappingURL=details.js.map

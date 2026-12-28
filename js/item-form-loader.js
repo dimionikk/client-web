@@ -1,4 +1,4 @@
-import { NOT_FOUND_TITLE, renderNotFound, updatePageMeta } from './details.js';
+import { NOT_FOUND_TITLE, renderNotFound } from './details.js';
 import { NotFoundError } from './errors.js';
 import { fillItemForm, runOperation } from './form-state.js';
 import { buildCatalogPageUrl, buildDetailsUrl } from './format.js';
@@ -8,6 +8,7 @@ import { renderItemsTable } from './items-table.js';
 import { describeError } from './load-state.js';
 import { openPage } from './navigation.js';
 import { addNotice } from './notice.js';
+import { updatePageTitle } from './page-meta.js';
 const LOADING_TEXT = 'Завантаження…';
 const DELETING_TEXT = 'Видалення…';
 const SAVED_TEXT = 'Зміни збережено';
@@ -26,12 +27,12 @@ function showLoadError({ loadStatus }, error) {
 }
 function showNotFound({ container, breadcrumb, notFoundTemplate }) {
     renderNotFound(container, notFoundTemplate);
-    updatePageMeta(NOT_FOUND_TITLE, breadcrumb);
+    updatePageTitle(NOT_FOUND_TITLE, breadcrumb);
 }
 function showItem({ form, title, breadcrumb }, item) {
     const pageTitle = `Редагування: ${item.title}`;
     title.textContent = pageTitle;
-    updatePageMeta(pageTitle, breadcrumb);
+    updatePageTitle(pageTitle, breadcrumb);
     fillItemForm(form, item);
 }
 async function createItem(service, { form }, item) {

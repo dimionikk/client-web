@@ -6,7 +6,6 @@ import { requireElement } from './dom.js';
 import {
   formatCategory,
   formatDate,
-  formatPageTitle,
   formatPrice,
   formatStock,
   splitSpecs,
@@ -158,9 +157,4 @@ export function renderDetails(
 
 export function renderNotFound(container: HTMLElement, template: HTMLTemplateElement): void {
   container.replaceChildren(document.importNode(template.content, true));
-}
-
-export function updatePageMeta(title: string, breadcrumb: HTMLElement): void {
-  document.title = formatPageTitle(title);
-  breadcrumb.textContent = title;
 }

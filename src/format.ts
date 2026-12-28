@@ -1,5 +1,5 @@
 import type { CatalogQuery, Page } from './types/catalog-query.js';
-import type { DeviceType } from './types/gadget.js';
+import type { DeviceType, Gadget } from './types/gadget.js';
 
 export interface PluralForms {
   one: string;
@@ -153,6 +153,12 @@ export function formatStock(inStock: boolean): string {
 
 export function formatPageTitle(name: string): string {
   return `${name} – GadgetHub`;
+}
+
+export function formatPageDescription(
+  { title, price, specs, description }: Pick<Gadget, 'title' | 'price' | 'specs' | 'description'>,
+): string {
+  return `${title}, ${formatPrice(price)}. ${description ?? splitSpecs(specs).join(', ')}`;
 }
 
 function buildItemUrl(page: string, id: string, baseUrl: string): string {

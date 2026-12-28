@@ -1,4 +1,4 @@
-import { NOT_FOUND_TITLE, renderNotFound, updatePageMeta } from './details.js';
+import { NOT_FOUND_TITLE, renderNotFound } from './details.js';
 import { NotFoundError } from './errors.js';
 import { fillItemForm, runOperation } from './form-state.js';
 import { buildCatalogPageUrl, buildDetailsUrl } from './format.js';
@@ -10,6 +10,7 @@ import { renderItemsTable } from './items-table.js';
 import { describeError } from './load-state.js';
 import { openPage } from './navigation.js';
 import { addNotice } from './notice.js';
+import { updatePageTitle } from './page-meta.js';
 import type { Gadget, NewGadget } from './types/gadget.js';
 
 interface ItemPage extends ItemFormElements {
@@ -57,13 +58,13 @@ function showLoadError({ loadStatus }: ItemPage, error: unknown): void {
 
 function showNotFound({ container, breadcrumb, notFoundTemplate }: EditItemPage): void {
   renderNotFound(container, notFoundTemplate);
-  updatePageMeta(NOT_FOUND_TITLE, breadcrumb);
+  updatePageTitle(NOT_FOUND_TITLE, breadcrumb);
 }
 
 function showItem({ form, title, breadcrumb }: EditItemPage, item: Gadget): void {
   const pageTitle = `Редагування: ${item.title}`;
   title.textContent = pageTitle;
-  updatePageMeta(pageTitle, breadcrumb);
+  updatePageTitle(pageTitle, breadcrumb);
   fillItemForm(form, item);
 }
 

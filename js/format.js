@@ -118,6 +118,9 @@ export function formatStock(inStock) {
 export function formatPageTitle(name) {
     return `${name} – GadgetHub`;
 }
+export function formatPageDescription({ title, price, specs, description }) {
+    return `${title}, ${formatPrice(price)}. ${description ?? splitSpecs(specs).join(', ')}`;
+}
 function buildItemUrl(page, id, baseUrl) {
     const url = new URL(page, baseUrl);
     url.searchParams.set('id', id);
