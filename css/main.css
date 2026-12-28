@@ -2,7 +2,7 @@
   Точки перелому. Базові стилі описують вузький екран.
 
   48rem – назва сайту, навігація й пошук стають у шапці в один рядок.
-          На вужчому екрані (до ≈46rem) пошук переноситься під навігацію.
+          Вужче за 726 px (≈45rem) пошук переноситься під навігацію.
   64rem – у каталозі вміщуються панель фільтрів 16rem і два стовпці карток,
           на сторінці деталей – фото й характеристики по 20rem і колонка
           «Схожі пристрої» 14rem. Разом із проміжками це 62rem.
@@ -323,6 +323,49 @@
     max-inline-size: var(--page-width);
     margin-inline: auto;
     padding-block: var(--space-l) var(--space-xl);
+  }
+
+  /* --- Каркас каталогу --- */
+
+  .catalog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "filters"
+      "stats"
+      "catalog";
+    gap: var(--space-xl);
+    margin-block-start: var(--space-l);
+  }
+
+  @media (width >= 64rem) {
+    .catalog-layout {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      grid-template-areas:
+        "filters stats"
+        "filters catalog";
+    }
+  }
+
+  .catalog-layout__filters {
+    grid-area: filters;
+  }
+
+  .catalog-layout__stats {
+    grid-area: stats;
+  }
+
+  .catalog-layout__catalog {
+    grid-area: catalog;
+  }
+
+  .catalog-layout > section {
+    margin-block: 0;
+  }
+
+  .catalog-layout h2 {
+    margin-block-start: 0;
   }
 
   /* --- Шапка й навігація --- */
@@ -1305,7 +1348,8 @@
   }
 
   .filters__price {
-    flex: 1 1 6rem;
+    flex: 1 1 5rem;
+    white-space: nowrap;
   }
 
   .filters__sort {
