@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Каталог гаджетів і техніки: телефони, ноутбуки, навушники з цінами та характеристиками">
+    <title>Каталог – GadgetHub</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="css/main.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+
+<body class="page">
+    <header id="site-header" class="site-header">
+        <p class="site-header__name">GadgetHub</p>
+        <button class="button button--secondary site-header__menu-button" type="button"
+            popovertarget="site-nav">Меню</button>
+        <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html" aria-current="page">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="about.html">Про проєкт</a></li>
+            </ul>
+        </nav>
+        <search class="site-header__search">
+            <form class="form site-search" action="index.html">
+                <label class="form__label site-search__label" for="site-search">Пошук пристрою</label>
+                <input class="form__field site-search__field" type="search" id="site-search" name="q">
+                <button class="button" type="submit">Знайти</button>
+            </form>
+        </search>
+        <p id="favorites-counter" class="site-header__favorites" aria-live="polite">У вибраному 0 пристроїв</p>
+    </header>
+
+    <main id="main" class="site-main">
+        <p id="page-notice" class="page-notice" role="status"></p>
+        <h1>Каталог гаджетів і техніки</h1>
+
+        <div class="catalog-layout">
+            <section id="filters" class="catalog-layout__filters" aria-labelledby="filters-title">
+                <h2 id="filters-title">Фільтри</h2>
+                <form id="filter-form" class="form filters">
+                    <p class="form__item filters__search">
+                        <label class="form__label" for="search">Пошук за назвою й характеристиками</label>
+                        <input class="form__field filters__field" type="search" id="search" name="q">
+                    </p>
+
+                    <p class="form__item filters__price">
+                        <label class="form__label" for="price-min">Ціна від, ₴</label>
+                        <input class="form__field filters__field" type="number" id="price-min" name="priceMin" min="0" step="any">
+                    </p>
+
+                    <p class="form__item filters__price">
+                        <label class="form__label" for="price-max">Ціна до, ₴</label>
+                        <input class="form__field filters__field" type="number" id="price-max" name="priceMax" min="0" step="any">
+                    </p>
+
+                    <p class="form__item filters__sort">
+                        <label class="form__label" for="sort">Сортувати</label>
+                        <select class="form__field filters__field" id="sort" name="sort">
+                            <option value="title-asc">за назвою</option>
+                            <option value="price-asc">за ціною: від дешевших</option>
+                            <option value="price-desc">за ціною: від дорожчих</option>
+                            <option value="year-desc">за роком випуску: від новіших</option>
+                            <option value="date-desc">за датою додавання: від нових</option>
+                        </select>
+                    </p>
+
+                    <p class="form__actions filters__actions">
+                        <button class="button button--secondary" type="reset">Скинути фільтри</button>
+                    </p>
+
+                    <fieldset class="chips filters__categories">
+                        <legend class="chips__legend">Тип пристрою</legend>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="all" checked> Усі</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="phone"> Телефон</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="laptop"> Ноутбук</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="headphones"> Навушники</label>
+                        <label class="chip"><input class="chip__input" type="radio" name="category" value="tablet"> Планшет</label>
+                    </fieldset>
+                </form>
+            </section>
+
+            <section id="stats" class="stats catalog-layout__stats" aria-labelledby="stats-title">
+                <h2 id="stats-title">На цій сторінці</h2>
+                <dl id="stats-list" class="stats__list">
+                    <div class="stats__item">
+                        <dt class="stats__label">Кількість</dt>
+                        <dd class="stats__value" data-stat="count">–</dd>
+                    </div>
+                    <div class="stats__item">
+                        <dt class="stats__label">Середня ціна</dt>
+                        <dd class="stats__value" data-stat="average">–</dd>
+                    </div>
+                    <div class="stats__item">
+                        <dt class="stats__label">Найнижча ціна</dt>
+                        <dd class="stats__value" data-stat="min">–</dd>
+                    </div>
+                    <div class="stats__item">
+                        <dt class="stats__label">Найвища ціна</dt>
+                        <dd class="stats__value" data-stat="max">–</dd>
+                    </div>
+                    <div class="stats__item">
+                        <dt class="stats__label">У наявності</dt>
+                        <dd class="stats__value" data-stat="in-stock">–</dd>
+                    </div>
+                    <div class="stats__item stats__item--wide">
+                        <dt class="stats__label">За типами</dt>
+                        <dd class="stats__value stats__value--text" data-stat="categories">–</dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section id="catalog" class="catalog-layout__catalog" aria-labelledby="catalog-title">
+                <h2 id="catalog-title" tabindex="-1">Пристрої</h2>
+                <p id="catalog-status" class="catalog-status" role="status" tabindex="-1"></p>
+                <noscript>
+                    <p>Каталог формується засобами JavaScript. Увімкніть JavaScript у браузері, щоб побачити пристрої.</p>
+                </noscript>
+                <div id="catalog-error" class="notice notice--error" role="alert" hidden>
+                    <p id="catalog-error-message" class="notice__message"></p>
+                    <button id="catalog-retry" class="button" type="button">Спробувати ще раз</button>
+                </div>
+                <div id="catalog-empty" class="notice" hidden>
+                    <p id="catalog-empty-message" class="notice__message"></p>
+                    <button id="catalog-reset" class="button button--secondary" type="reset" form="filter-form">Скинути фільтри</button>
+                </div>
+                <ul id="device-list" class="device-list"></ul>
+                <nav id="pagination" class="pagination" aria-label="Сторінки каталогу" hidden>
+                    <ul class="pagination__list"></ul>
+                </nav>
+                <p id="compare-status" class="compare-status" aria-live="polite"></p>
+                <template id="skeleton-card-template">
+                    <li class="device-list__item" aria-hidden="true">
+                        <div class="device-card device-card--skeleton">
+                            <div class="skeleton skeleton--title"></div>
+                            <div class="skeleton skeleton--image"></div>
+                            <div class="skeleton skeleton--specs"></div>
+                            <div class="skeleton skeleton--toggle"></div>
+                            <div class="device-card__footer">
+                                <div class="device-card__badges">
+                                    <div class="skeleton skeleton--badge"></div>
+                                    <div class="skeleton skeleton--badge skeleton--wide"></div>
+                                </div>
+                                <div class="skeleton skeleton--price"></div>
+                                <div class="device-card__actions">
+                                    <div class="skeleton skeleton--button"></div>
+                                    <div class="skeleton skeleton--button"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </template>
+                <template id="device-card-template">
+                    <li class="device-list__item">
+                        <article class="device-card">
+                            <h3 class="device-card__title"><a class="device-card__link" href="details.html"></a></h3>
+                            <img class="device-card__image" alt="">
+                            <dl class="device-card__specs">
+                                <dt>Рік випуску</dt>
+                                <dd><time class="device-card__year" datetime=""></time></dd>
+                                <dt>Додано</dt>
+                                <dd><time class="device-card__added" datetime=""></time></dd>
+                                <dt>Характеристики</dt>
+                            </dl>
+                            <div class="device-card__about">
+                                <button class="button button--secondary device-card__toggle" type="button"
+                                    data-action="toggle-description" aria-expanded="false" aria-controls="">Показати опис</button>
+                                <p class="device-card__description" hidden></p>
+                            </div>
+                            <div class="device-card__footer">
+                                <p class="device-card__badges">
+                                    <span class="badge device-card__category"></span>
+                                    <span class="badge device-card__stock"></span>
+                                </p>
+                                <p class="price device-card__price"><data value=""></data></p>
+                                <div class="device-card__actions">
+                                    <button class="button button--secondary device-card__favorite" type="button"
+                                        data-action="favorite" aria-pressed="false">У вибране</button>
+                                    <button class="button button--secondary device-card__compare" type="button"
+                                        data-action="compare" aria-pressed="false">Порівняти</button>
+                                </div>
+                            </div>
+                        </article>
+                    </li>
+                </template>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p class="site-footer__text">&copy; 2026 Образцов Дмитро</p>
+        <p class="site-footer__text"><a class="site-footer__link" href="admin.html">Адміністрування</a></p>
+    </footer>
+</body>
+
+</html>
