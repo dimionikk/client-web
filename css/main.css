@@ -122,6 +122,7 @@
   h3 {
     margin-block: var(--space-l) var(--space-s);
     line-height: var(--line-height-tight);
+    overflow-wrap: break-word;
   }
 
   h1 {
