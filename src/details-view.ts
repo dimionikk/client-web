@@ -4,6 +4,7 @@ import type { DetailsTarget } from './details.js';
 import type { ErrorInfo, LoadState } from './load-state.js';
 
 export interface DetailsView extends DetailsTarget {
+  title: HTMLElement;
   status: HTMLElement;
   breadcrumb: HTMLElement;
   notFoundTemplate: HTMLTemplateElement;
@@ -17,13 +18,18 @@ export type DetailsState =
   | { status: 'not-found' };
 
 const LOADING_TEXT = 'Завантаження…';
-const LOADING_TITLE = 'Пристрій';
+const LOADING_TITLE = 'Пристрій з каталогу';
 const ERROR_TITLE = 'Не вдалося завантажити пристрій';
 
-function renderLoading({ container, status, breadcrumb }: DetailsView): void {
-  container.replaceChildren();
-  status.textContent = LOADING_TEXT;
-  updatePageMeta(LOADING_TITLE, breadcrumb);
+function showTitle({ title, breadcrumb }: DetailsView, text: string): void {
+  title.textContent = text;
+  updatePageMeta(text, breadcrumb);
+}
+
+function renderLoading(view: DetailsView): void {
+  view.container.replaceChildren();
+  view.status.textContent = LOADING_TEXT;
+  showTitle(view, LOADING_TITLE);
 }
 
 function renderError(view: DetailsView, { message, canRetry }: ErrorInfo): void {
@@ -31,7 +37,7 @@ function renderError(view: DetailsView, { message, canRetry }: ErrorInfo): void 
   view.errorMessage.textContent = message;
   view.retryButton.hidden = !canRetry;
   view.error.hidden = false;
-  updatePageMeta(ERROR_TITLE, view.breadcrumb);
+  showTitle(view, ERROR_TITLE);
 }
 
 export function renderDetailsState(view: DetailsView, state: DetailsState): void {
@@ -45,11 +51,11 @@ export function renderDetailsState(view: DetailsView, state: DetailsState): void
       break;
     case 'success':
       renderDetails(state.data, view);
-      updatePageMeta(state.data.item.title, view.breadcrumb);
+      showTitle(view, state.data.item.title);
       break;
     case 'not-found':
       renderNotFound(view.container, view.notFoundTemplate);
-      updatePageMeta(NOT_FOUND_TITLE, view.breadcrumb);
+      showTitle(view, NOT_FOUND_TITLE);
       break;
     case 'error':
       renderError(view, state);

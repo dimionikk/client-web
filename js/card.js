@@ -15,6 +15,12 @@ function fillImage(image, item, src) {
     }
     image.src = src;
 }
+function nameButtons(card, titleId) {
+    for (const button of card.querySelectorAll('button')) {
+        button.id = `${button.dataset.action}-${titleId}`;
+        button.setAttribute('aria-labelledby', `${button.id} ${titleId}`);
+    }
+}
 export function createCard(item, template, view) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.device-list__item', HTMLLIElement, fragment);
@@ -27,6 +33,8 @@ export function createCard(item, template, view) {
     const link = requireElement('.device-card__link', HTMLAnchorElement, card);
     link.replaceChildren(...createHighlightedText(item.title, view.query));
     link.href = buildDetailsUrl(item.id, document.baseURI);
+    link.id = `title-${item.id}`;
+    nameButtons(card, link.id);
     const image = requireElement('.device-card__image', HTMLImageElement, card);
     if (item.image === null) {
         image.remove();

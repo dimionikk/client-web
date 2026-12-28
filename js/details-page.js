@@ -6,6 +6,7 @@ import { showNotice } from './notice.js';
 const service = createService(new URL(window.location.href));
 const view = {
     container: requireElement('#details', HTMLDivElement),
+    title: requireElement('#details-title', HTMLHeadingElement),
     status: requireElement('#details-status', HTMLParagraphElement),
     breadcrumb: requireElement('#breadcrumb-current', HTMLLIElement),
     detailsTemplate: requireElement('#details-template', HTMLTemplateElement),

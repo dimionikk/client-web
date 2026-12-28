@@ -93,6 +93,9 @@ export function resetCatalog(session: CatalogSession): void {
 
 export function restoreCatalog(session: CatalogSession): void {
   const query = readCatalogQuery(new URLSearchParams(window.location.search));
+  if (hasSameFilters(query, session.query) && query.page === session.query.page) {
+    return;
+  }
   fillFilterForm(session.view.form, query);
   void loadCatalog(session, query, 'keep');
 }

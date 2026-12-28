@@ -32,6 +32,13 @@ function fillImage(image: HTMLImageElement, item: Gadget, src: string): void {
   image.src = src;
 }
 
+function nameButtons(card: HTMLElement, titleId: string): void {
+  for (const button of card.querySelectorAll('button')) {
+    button.id = `${button.dataset.action}-${titleId}`;
+    button.setAttribute('aria-labelledby', `${button.id} ${titleId}`);
+  }
+}
+
 export function createCard(
   item: Gadget,
   template: HTMLTemplateElement,
@@ -51,6 +58,8 @@ export function createCard(
   const link = requireElement('.device-card__link', HTMLAnchorElement, card);
   link.replaceChildren(...createHighlightedText(item.title, view.query));
   link.href = buildDetailsUrl(item.id, document.baseURI);
+  link.id = `title-${item.id}`;
+  nameButtons(card, link.id);
 
   const image = requireElement('.device-card__image', HTMLImageElement, card);
   if (item.image === null) {

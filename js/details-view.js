@@ -1,18 +1,22 @@
 import { NOT_FOUND_TITLE, renderDetails, renderNotFound, updatePageMeta } from './details.js';
 const LOADING_TEXT = 'Завантаження…';
-const LOADING_TITLE = 'Пристрій';
+const LOADING_TITLE = 'Пристрій з каталогу';
 const ERROR_TITLE = 'Не вдалося завантажити пристрій';
-function renderLoading({ container, status, breadcrumb }) {
-    container.replaceChildren();
-    status.textContent = LOADING_TEXT;
-    updatePageMeta(LOADING_TITLE, breadcrumb);
+function showTitle({ title, breadcrumb }, text) {
+    title.textContent = text;
+    updatePageMeta(text, breadcrumb);
+}
+function renderLoading(view) {
+    view.container.replaceChildren();
+    view.status.textContent = LOADING_TEXT;
+    showTitle(view, LOADING_TITLE);
 }
 function renderError(view, { message, canRetry }) {
     view.container.replaceChildren();
     view.errorMessage.textContent = message;
     view.retryButton.hidden = !canRetry;
     view.error.hidden = false;
-    updatePageMeta(ERROR_TITLE, view.breadcrumb);
+    showTitle(view, ERROR_TITLE);
 }
 export function renderDetailsState(view, state) {
     view.container.setAttribute('aria-busy', String(state.status === 'loading'));
@@ -24,11 +28,11 @@ export function renderDetailsState(view, state) {
             break;
         case 'success':
             renderDetails(state.data, view);
-            updatePageMeta(state.data.item.title, view.breadcrumb);
+            showTitle(view, state.data.item.title);
             break;
         case 'not-found':
             renderNotFound(view.container, view.notFoundTemplate);
-            updatePageMeta(NOT_FOUND_TITLE, view.breadcrumb);
+            showTitle(view, NOT_FOUND_TITLE);
             break;
         case 'error':
             renderError(view, state);

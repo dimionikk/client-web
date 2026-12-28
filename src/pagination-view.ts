@@ -6,11 +6,12 @@ type PagePosition = Pick<Page<unknown>, 'page' | 'pages'>;
 const PREVIOUS_TEXT = 'Попередня';
 const NEXT_TEXT = 'Наступна';
 
-function createLink(text: string, href: string): HTMLAnchorElement {
+function createLink(text: string, label: string, href: string): HTMLAnchorElement {
   const link = document.createElement('a');
   link.className = 'pagination__link';
   link.href = href;
   link.textContent = text;
+  link.setAttribute('aria-label', label);
   return link;
 }
 
@@ -35,13 +36,15 @@ export function renderPagination(
   buildHref: (page: number) => string,
 ): void {
   const parts = Array.from({ length: pages }, (_, index) => index + 1).map(
-    (number) => (number === page ? createCurrent(number) : createLink(String(number), buildHref(number))),
+    (number) => (number === page
+      ? createCurrent(number)
+      : createLink(String(number), `Сторінка ${number}`, buildHref(number))),
   );
   if (page > 1) {
-    parts.unshift(createLink(PREVIOUS_TEXT, buildHref(page - 1)));
+    parts.unshift(createLink(PREVIOUS_TEXT, `${PREVIOUS_TEXT} сторінка`, buildHref(page - 1)));
   }
   if (page < pages) {
-    parts.push(createLink(NEXT_TEXT, buildHref(page + 1)));
+    parts.push(createLink(NEXT_TEXT, `${NEXT_TEXT} сторінка`, buildHref(page + 1)));
   }
   requireElement('.pagination__list', HTMLUListElement, nav).replaceChildren(...parts.map(createItem));
   nav.hidden = pages <= 1;

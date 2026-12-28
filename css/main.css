@@ -283,6 +283,22 @@
     min-block-size: 100dvh;
   }
 
+  .skip-link {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: var(--space-s);
+    inset-inline-start: var(--space-s);
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius-s);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+  }
+
+  .skip-link:not(:focus) {
+    transform: translateY(-200%);
+  }
+
   .site-header {
     grid-area: header;
   }
@@ -962,7 +978,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
-      "title"
       "toc"
       "main"
       "similar"
@@ -975,7 +990,6 @@
     .details {
       grid-template-columns: minmax(0, 1fr) 14rem;
       grid-template-areas:
-        "title  title"
         "toc    toc"
         "main   similar"
         "review similar"
@@ -985,10 +999,6 @@
 
   .details > * {
     grid-column: 1 / -1;
-  }
-
-  .details__title {
-    grid-area: title;
   }
 
   .details__toc {

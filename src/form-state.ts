@@ -15,21 +15,30 @@ export function setPending(form: HTMLFormElement, isPending: boolean): void {
   }
 }
 
+function returnFocus(element: Element | null): void {
+  if (document.activeElement === document.body && element instanceof HTMLElement) {
+    element.focus();
+  }
+}
+
 export async function runOperation(
   { form, saveStatus }: OperationView,
   pendingText: string,
   operation: () => Promise<string>,
 ): Promise<void> {
+  const focused = document.activeElement;
+  let result = '';
   setPending(form, true);
   saveStatus.textContent = pendingText;
   try {
-    saveStatus.textContent = await operation();
+    result = await operation();
   } catch (error) {
-    saveStatus.textContent = describeError(error).message;
+    result = describeError(error).message;
     console.error(error);
-  } finally {
-    setPending(form, false);
   }
+  setPending(form, false);
+  returnFocus(focused);
+  saveStatus.textContent = result;
 }
 
 function toFieldValues(item: Gadget): ReadonlyMap<string, string> {

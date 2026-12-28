@@ -100,8 +100,6 @@ export function renderDetails(
 ): void {
   const fragment = document.importNode(detailsTemplate.content, true);
 
-  requireElement('.details__title', HTMLHeadingElement, fragment).textContent = device.title;
-
   if (device.image === null) {
     requireElement('.product__figure', HTMLElement, fragment).remove();
   } else {
@@ -159,9 +157,7 @@ export function renderDetails(
 }
 
 export function renderNotFound(container: HTMLElement, template: HTMLTemplateElement): void {
-  const fragment = document.importNode(template.content, true);
-  requireElement('.not-found__title', HTMLHeadingElement, fragment).textContent = NOT_FOUND_TITLE;
-  container.replaceChildren(fragment);
+  container.replaceChildren(document.importNode(template.content, true));
 }
 
 export function updatePageMeta(title: string, breadcrumb: HTMLElement): void {

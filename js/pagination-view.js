@@ -1,11 +1,12 @@
 import { requireElement } from './dom.js';
 const PREVIOUS_TEXT = 'Попередня';
 const NEXT_TEXT = 'Наступна';
-function createLink(text, href) {
+function createLink(text, label, href) {
     const link = document.createElement('a');
     link.className = 'pagination__link';
     link.href = href;
     link.textContent = text;
+    link.setAttribute('aria-label', label);
     return link;
 }
 function createCurrent(page) {
@@ -22,12 +23,14 @@ function createItem(content) {
     return item;
 }
 export function renderPagination(nav, { page, pages }, buildHref) {
-    const parts = Array.from({ length: pages }, (_, index) => index + 1).map((number) => (number === page ? createCurrent(number) : createLink(String(number), buildHref(number))));
+    const parts = Array.from({ length: pages }, (_, index) => index + 1).map((number) => (number === page
+        ? createCurrent(number)
+        : createLink(String(number), `Сторінка ${number}`, buildHref(number))));
     if (page > 1) {
-        parts.unshift(createLink(PREVIOUS_TEXT, buildHref(page - 1)));
+        parts.unshift(createLink(PREVIOUS_TEXT, `${PREVIOUS_TEXT} сторінка`, buildHref(page - 1)));
     }
     if (page < pages) {
-        parts.push(createLink(NEXT_TEXT, buildHref(page + 1)));
+        parts.push(createLink(NEXT_TEXT, `${NEXT_TEXT} сторінка`, buildHref(page + 1)));
     }
     requireElement('.pagination__list', HTMLUListElement, nav).replaceChildren(...parts.map(createItem));
     nav.hidden = pages <= 1;
