@@ -1035,11 +1035,40 @@
     overflow-x: auto;
   }
 
+  .table-wrap--pinned table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .table-wrap--pinned tbody tr:nth-child(odd) {
+    background-color: var(--color-surface);
+  }
+
+  .table-wrap--pinned tbody tr:last-child > * {
+    border-block-end: 0;
+  }
+
+  .table-wrap--pinned th:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    border-inline-end: var(--border-width) solid var(--color-border);
+  }
+
+  .table-wrap--pinned tbody th {
+    background-color: inherit;
+  }
+
   .table-actions {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
     gap: var(--space-xs) var(--space-m);
     white-space: nowrap;
+  }
+
+  @media (width >= 64rem) {
+    .table-actions {
+      display: flex;
+      flex-wrap: wrap;
+    }
   }
 
   /* --- Часті запитання --- */
