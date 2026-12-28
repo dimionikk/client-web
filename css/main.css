@@ -851,17 +851,71 @@
 
   .details {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "toc"
+      "main"
+      "similar"
+      "review"
+      "back";
     column-gap: var(--space-xl);
+  }
+
+  @media (width >= 64rem) {
+    .details {
+      grid-template-columns: minmax(0, 1fr) 14rem;
+      grid-template-areas:
+        "title  title"
+        "toc    toc"
+        "main   similar"
+        "review similar"
+        "back   back";
+    }
   }
 
   .details > * {
     grid-column: 1 / -1;
   }
 
+  .details__title {
+    grid-area: title;
+  }
+
+  .details__toc {
+    grid-area: toc;
+  }
+
+  .details__main {
+    grid-area: main;
+  }
+
+  .details__similar {
+    grid-area: similar;
+    margin-block-start: var(--space-xl);
+  }
+
+  .details__review {
+    grid-area: review;
+  }
+
+  .details__back {
+    grid-area: back;
+  }
+
+  @media (width >= 64rem) {
+    .details__similar {
+      margin-block-start: 0;
+    }
+
+    .details__similar > h2 {
+      margin-block-start: 0;
+    }
+  }
+
   .product {
     display: grid;
-    grid-template-columns: subgrid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
     align-items: start;
     gap: var(--space-xl);
     margin-block-end: var(--space-xl);

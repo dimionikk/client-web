@@ -57,7 +57,7 @@
         <template id="details-template">
             <h1 class="details__title"></h1>
 
-            <nav class="toc" aria-labelledby="toc-title">
+            <nav class="toc details__toc" aria-labelledby="toc-title">
                 <h2 id="toc-title" class="toc__title">На цій сторінці</h2>
                 <ul class="toc__list">
                     <li class="toc__item"><a href="#characteristics">Характеристики</a></li>
@@ -69,83 +69,85 @@
                 </ul>
             </nav>
 
-            <div class="product">
-                <figure class="figure product__figure">
-                    <img class="figure__image details__image" alt="" width="800" height="600">
-                </figure>
+            <div class="details__main">
+                <div class="product">
+                    <figure class="figure product__figure">
+                        <img class="figure__image details__image" alt="" width="800" height="600">
+                    </figure>
 
-                <section id="characteristics" class="product__specs" aria-labelledby="characteristics-title">
-                    <h2 id="characteristics-title" class="product__title">Характеристики</h2>
-                    <dl class="specs">
-                        <div class="specs__row">
-                            <dt class="specs__term">Тип</dt>
-                            <dd class="specs__value"><span class="badge details__category"></span></dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Модель</dt>
-                            <dd class="specs__value details__model"></dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Ціна</dt>
-                            <dd class="specs__value price"><data class="details__price" value=""></data></dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Рік випуску</dt>
-                            <dd class="specs__value"><time class="details__year" datetime=""></time></dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Додано</dt>
-                            <dd class="specs__value"><time class="details__added" datetime=""></time></dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Параметри</dt>
-                            <dd class="specs__value">
-                                <ul class="specs__list details__specs"></ul>
-                            </dd>
-                        </div>
-                        <div class="specs__row">
-                            <dt class="specs__term">Наявність</dt>
-                            <dd class="specs__value"><span class="badge details__stock"></span></dd>
-                        </div>
-                    </dl>
+                    <section id="characteristics" class="product__specs" aria-labelledby="characteristics-title">
+                        <h2 id="characteristics-title" class="product__title">Характеристики</h2>
+                        <dl class="specs">
+                            <div class="specs__row">
+                                <dt class="specs__term">Тип</dt>
+                                <dd class="specs__value"><span class="badge details__category"></span></dd>
+                            </div>
+                            <div class="specs__row">
+                                <dt class="specs__term">Модель</dt>
+                                <dd class="specs__value details__model"></dd>
+                            </div>
+                            <div class="specs__row">
+                                <dt class="specs__term">Ціна</dt>
+                                <dd class="specs__value price"><data class="details__price" value=""></data></dd>
+                            </div>
+                            <div class="specs__row">
+                                <dt class="specs__term">Рік випуску</dt>
+                                <dd class="specs__value"><time class="details__year" datetime=""></time></dd>
+                            </div>
+                            <div class="specs__row">
+                                <dt class="specs__term">Додано</dt>
+                                <dd class="specs__value"><time class="details__added" datetime=""></time></dd>
+                            </div>
+                            <div class="specs__row">
+                                <dt class="specs__term">Параметри</dt>
+                                <dd class="specs__value">
+                                    <ul class="specs__list details__specs"></ul>
+                                </dd>
+                            </div>
+                            <div class="specs__row">
+                                <dt class="specs__term">Наявність</dt>
+                                <dd class="specs__value"><span class="badge details__stock"></span></dd>
+                            </div>
+                        </dl>
+                    </section>
+                </div>
+
+                <section id="description" aria-labelledby="description-title">
+                    <h2 id="description-title">Опис</h2>
+                    <p class="details__description"></p>
+                </section>
+
+                <section id="modifications" aria-labelledby="modifications-title">
+                    <h2 id="modifications-title">Модифікації</h2>
+                    <div class="table-wrap" tabindex="0" role="region" aria-labelledby="modifications-caption">
+                        <table>
+                            <caption id="modifications-caption" class="details__caption"></caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Модифікація</th>
+                                    <th scope="col">Ключова характеристика</th>
+                                    <th scope="col" class="u-numeric">Ціна</th>
+                                </tr>
+                            </thead>
+                            <tbody class="details__variants"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <section id="reviews" aria-labelledby="reviews-title">
+                    <h2 id="reviews-title">Відгуки покупців</h2>
+                    <p class="reviews__message"></p>
+                    <ul class="reviews__list"></ul>
                 </section>
             </div>
 
-            <section id="description" aria-labelledby="description-title">
-                <h2 id="description-title">Опис</h2>
-                <p class="details__description"></p>
-            </section>
-
-            <section id="modifications" aria-labelledby="modifications-title">
-                <h2 id="modifications-title">Модифікації</h2>
-                <div class="table-wrap" tabindex="0" role="region" aria-labelledby="modifications-caption">
-                    <table>
-                        <caption id="modifications-caption" class="details__caption"></caption>
-                        <thead>
-                            <tr>
-                                <th scope="col">Модифікація</th>
-                                <th scope="col">Ключова характеристика</th>
-                                <th scope="col" class="u-numeric">Ціна</th>
-                            </tr>
-                        </thead>
-                        <tbody class="details__variants"></tbody>
-                    </table>
-                </div>
-            </section>
-
-            <section id="reviews" aria-labelledby="reviews-title">
-                <h2 id="reviews-title">Відгуки покупців</h2>
-                <p class="reviews__message"></p>
-                <ul class="reviews__list"></ul>
-            </section>
-
-            <section id="similar" aria-labelledby="similar-title">
+            <section id="similar" class="details__similar" aria-labelledby="similar-title">
                 <h2 id="similar-title">Схожі пристрої</h2>
                 <p class="similar__message">Схожих пристроїв у близькому ціновому діапазоні немає</p>
                 <ul class="device-list similar__list"></ul>
             </section>
 
-            <section id="review" aria-labelledby="review-title">
+            <section id="review" class="details__review" aria-labelledby="review-title">
                 <h2 id="review-title">Написати відгук</h2>
                 <p>Поділіться враженнями про <span class="details__review-name"></span>.</p>
                 <section id="review-form-summary" class="error-summary" tabindex="-1" aria-labelledby="review-form-summary-title" hidden>
@@ -226,7 +228,7 @@
                 <p id="review-status" class="review-status" aria-live="polite"></p>
             </section>
 
-            <p><a href="index.html">Повернутися до каталогу</a></p>
+            <p class="details__back"><a href="index.html">Повернутися до каталогу</a></p>
         </template>
 
         <template id="review-template">
