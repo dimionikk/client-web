@@ -46,30 +46,30 @@
   :root {
     color-scheme: light dark;
 
-    --color-bg: #f4f5f7;
-    --color-surface: #ffffff;
-    --color-surface-alt: #eceef2;
-    --color-text: #1c2129;
-    --color-text-muted: #566070;
-    --color-accent: #1f5bd1;
-    --color-accent-hover: #1847a6;
-    --color-on-accent: #ffffff;
-    --color-border: #7a8391;
-    --color-border-subtle: #dde1e6;
-    --color-focus: #c2410c;
-    --color-error: #c62828;
-    --color-success: #23743b;
+    --color-bg: light-dark(#f4f5f7, #121419);
+    --color-surface: light-dark(#ffffff, #1b1f26);
+    --color-surface-alt: light-dark(#eceef2, #262b34);
+    --color-text: light-dark(#1c2129, #e6e9ee);
+    --color-text-muted: light-dark(#566070, #a2abb8);
+    --color-accent: light-dark(#1f5bd1, #7aa7ff);
+    --color-accent-hover: light-dark(#1847a6, #a3c2ff);
+    --color-on-accent: light-dark(#ffffff, #0e1116);
+    --color-border: light-dark(#7a8391, #7f8a99);
+    --color-border-subtle: light-dark(#dde1e6, #323844);
+    --color-focus: light-dark(#c2410c, #ff8f4d);
+    --color-error: light-dark(#c62828, #ff7070);
+    --color-success: light-dark(#23743b, #55c784);
     --color-image-bg: #ffffff;
-    --color-mark-bg: #ffe066;
-    --color-mark-text: #1c2129;
+    --color-mark-bg: light-dark(#ffe066, #f2c94c);
+    --color-mark-text: light-dark(#1c2129, #121419);
 
     --font-body: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
     --font-size-s: 0.875rem;
     --font-size-m: 1rem;
-    --font-size-l: 1.25rem;
-    --font-size-xl: 1.5rem;
-    --font-size-2xl: 2rem;
+    --font-size-l: clamp(1.125rem, 1.1rem + 0.25vw, 1.375rem);
+    --font-size-xl: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+    --font-size-2xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
     --line-height: 1.5;
     --line-height-tight: 1.2;
     --measure: 65ch;
@@ -78,8 +78,8 @@
     --space-xs: 0.25rem;
     --space-s: 0.5rem;
     --space-m: 1rem;
-    --space-l: 1.5rem;
-    --space-xl: 2.5rem;
+    --space-l: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+    --space-xl: clamp(1.75rem, 1.4rem + 1.6vw, 3rem);
 
     --border-width: 1px;
     --border-width-strong: 2px;
@@ -88,33 +88,9 @@
     --radius-m: 12px;
     --radius-pill: 999px;
 
-    --shadow-card: 0 1px 3px rgb(16 24 40 / 0.08), 0 4px 12px rgb(16 24 40 / 0.06);
-  }
-}
-
-/* ===== Темна тема ===== */
-
-@layer base {
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --color-bg: #121419;
-      --color-surface: #1b1f26;
-      --color-surface-alt: #262b34;
-      --color-text: #e6e9ee;
-      --color-text-muted: #a2abb8;
-      --color-accent: #7aa7ff;
-      --color-accent-hover: #a3c2ff;
-      --color-on-accent: #0e1116;
-      --color-border: #7f8a99;
-      --color-border-subtle: #323844;
-      --color-focus: #ff8f4d;
-      --color-error: #ff7070;
-      --color-success: #55c784;
-      --color-mark-bg: #f2c94c;
-      --color-mark-text: #121419;
-
-      --shadow-card: 0 1px 3px rgb(0 0 0 / 0.5), 0 4px 12px rgb(0 0 0 / 0.3);
-    }
+    --shadow-card:
+      0 1px 3px light-dark(rgb(16 24 40 / 0.08), rgb(0 0 0 / 0.5)),
+      0 4px 12px light-dark(rgb(16 24 40 / 0.06), rgb(0 0 0 / 0.3));
   }
 }
 
