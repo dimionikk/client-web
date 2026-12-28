@@ -1,6 +1,20 @@
 import { requireElement } from './dom.js';
 import { buildDetailsUrl, formatCategory, formatDate, formatPrice, formatStock, splitSpecs, } from './format.js';
 import { createHighlightedText } from './highlight.js';
+import { CARD_SIZES, IMAGE_WIDTHS, buildSrcset, hasImageSet } from './images.js';
+const IMAGE_WIDTH = 640;
+const IMAGE_HEIGHT = 480;
+function fillImage(image, item, src) {
+    image.loading = 'lazy';
+    image.width = IMAGE_WIDTH;
+    image.height = IMAGE_HEIGHT;
+    image.alt = item.imageAlt ?? '';
+    if (hasImageSet(item)) {
+        image.sizes = CARD_SIZES;
+        image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
+    }
+    image.src = src;
+}
 export function createCard(item, template, view) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.device-list__item', HTMLLIElement, fragment);
@@ -18,8 +32,7 @@ export function createCard(item, template, view) {
         image.remove();
     }
     else {
-        image.src = item.image;
-        image.alt = item.imageAlt ?? '';
+        fillImage(image, item, item.image);
     }
     const year = requireElement('.device-card__year', HTMLTimeElement, card);
     year.dateTime = String(item.releaseYear);

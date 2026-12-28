@@ -15,7 +15,7 @@
 | `price` | дробове число, грн | `number` | `<input type="number">` | `required`, `min="1"`, `max="200000"`, `step="0.01"` | – |
 | `releaseYear` | ціле число | `number` | `<input type="number">` | `required`, `min="2000"`, `step="1"` | не пізніше поточного року (`validateYearNotInFuture`) |
 | `addedAt` | дата у форматі `РРРР-ММ-ДД` | `string` | `<input type="date">` | `required`, `min="2024-01-01"`, `max="2027-12-31"` | не пізніше сьогоднішньої дати (`validateNotInFuture`) |
-| `image` | рядок, шлях до файлу зображення, або `null`; без нового файлу у формі редагування лишається поточне | `string \| null` | `<input type="file">` | `accept="image/avif,image/webp,image/jpeg"`; необов'язкове | – |
+| `image` | рядок, шлях до файлу зображення, або `null`; без нового файлу у формі редагування лишається поточне. Якщо шлях має вигляд `images/<id>-640.webp`, картка додає `srcset` з ширинами 320, 480, 640 і 800 px | `string \| null` | `<input type="file">` | `accept="image/avif,image/webp,image/jpeg"`; необов'язкове | – |
 | `imageAlt` | рядок або `null` | `string \| null` | `<input type="text">` | `maxlength="150"`; описує вміст зображення, а не повторює назву | обов'язкове, якщо обрано файл або в позиції вже є зображення (`validateImageAlt`, залежність від `image`) |
 | `specs` | рядок, у якому кожна характеристика записана з нового рядка (`\n`); порожні рядки відкидаються | `string` | `<textarea>` | `maxlength="300"`; кожна характеристика з нового рядка; необов'язкове | – |
 | `description` | рядок або `null` | `string \| null` | `<textarea>` | `maxlength="300"`; необов'язкове | – |
