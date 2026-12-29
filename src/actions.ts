@@ -1,6 +1,7 @@
 import { COMPARE_LIMIT } from './config.js';
 import { requireElement } from './dom.js';
 import { formatCompareCount, formatCompareLimit, formatFavoritesCount } from './format.js';
+import { canCompare } from './selection.js';
 
 export const CARD_ACTIONS = ['favorite', 'toggle-description', 'compare'] as const;
 
@@ -22,10 +23,6 @@ interface CardTarget {
 
 export function isCardAction(value: string | undefined): value is CardAction {
   return CARD_ACTIONS.some((action) => action === value);
-}
-
-export function canCompare(compared: ReadonlySet<string>, id: string): boolean {
-  return compared.has(id) || compared.size < COMPARE_LIMIT;
 }
 
 function toggleSelection(button: HTMLButtonElement, selected: Set<string>, id: string): void {

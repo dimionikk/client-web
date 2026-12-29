@@ -1,9 +1,9 @@
-import { canCompare } from './actions.js';
 import { requireElement } from './dom.js';
 import { buildDetailsUrl, formatCategory, formatDate, formatPrice, formatStock, splitSpecs, } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildSrcset, hasImageSet } from './images.js';
 import { setTransitionName } from './motion.js';
+import { canCompare } from './selection.js';
 const IMAGE_WIDTH = 640;
 const IMAGE_HEIGHT = 480;
 const FIRST_ROW_SIZE = 3;

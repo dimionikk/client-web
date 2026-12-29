@@ -1,4 +1,3 @@
-import { canCompare } from './actions.js';
 import { requireElement } from './dom.js';
 import {
   buildDetailsUrl,
@@ -11,6 +10,7 @@ import {
 import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildSrcset, hasImageSet } from './images.js';
 import { setTransitionName } from './motion.js';
+import { canCompare } from './selection.js';
 import type { Gadget } from './types/gadget.js';
 
 export interface CardView {
