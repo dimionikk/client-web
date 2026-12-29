@@ -10,6 +10,7 @@ import {
 } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildSrcset, hasImageSet } from './images.js';
+import { setTransitionName } from './motion.js';
 import type { Gadget } from './types/gadget.js';
 
 export interface CardView {
@@ -33,6 +34,7 @@ function fillImage(image: HTMLImageElement, item: Gadget, src: string): void {
     image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
   }
   image.src = src;
+  setTransitionName(image, item.id);
 }
 
 function nameButtons(card: HTMLElement, titleId: string): void {

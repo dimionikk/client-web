@@ -3,6 +3,7 @@ import { requireElement } from './dom.js';
 import { buildDetailsUrl, formatCategory, formatDate, formatPrice, formatStock, splitSpecs, } from './format.js';
 import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildSrcset, hasImageSet } from './images.js';
+import { setTransitionName } from './motion.js';
 const IMAGE_WIDTH = 640;
 const IMAGE_HEIGHT = 480;
 const FIRST_ROW_SIZE = 3;
@@ -16,6 +17,7 @@ function fillImage(image, item, src) {
         image.srcset = buildSrcset(item.id, IMAGE_WIDTHS);
     }
     image.src = src;
+    setTransitionName(image, item.id);
 }
 function nameButtons(card, titleId) {
     for (const button of card.querySelectorAll('button')) {

@@ -13,4 +13,7 @@ export async function updateWithTransition(update) {
     transition.ready.catch(() => undefined);
     await transition.finished;
 }
+export function setTransitionName(image, id) {
+    image.style.viewTransitionName = `item-${CSS.escape(id)}`;
+}
 //# sourceMappingURL=motion.js.map

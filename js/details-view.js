@@ -9,7 +9,6 @@ function showTitle({ title, breadcrumb }, text) {
     updatePageTitle(text, breadcrumb);
 }
 function renderLoading(view) {
-    view.container.replaceChildren();
     view.status.textContent = LOADING_TEXT;
     showTitle(view, LOADING_TITLE);
 }

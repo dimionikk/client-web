@@ -307,6 +307,11 @@
     animation-timing-function: var(--ease-out);
   }
 
+  :root:has(.details)::view-transition-group(*) {
+    animation-duration: var(--duration-slow);
+    animation-timing-function: var(--ease-in-out);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     ::view-transition-group(*),
     ::view-transition-old(*),
@@ -1165,6 +1170,7 @@
   }
 
   .details[aria-busy="true"] {
+    align-content: start;
     min-block-size: 100dvh;
   }
 

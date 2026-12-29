@@ -6,7 +6,7 @@ export const SQUARE_WIDTHS = [320, 480, 600] as const;
 export const CARD_SIZES =
   '(width >= 73rem) 13.5rem, (width >= 64rem) 30vw, (width >= 54rem) 26vw, (width >= 36rem) 41vw, 87vw';
 
-const DEFAULT_WIDTH = 640;
+export const DEFAULT_WIDTH = 640;
 const PHOTO_ID = /^g\d+$/;
 
 export function buildImagePath(id: string, width: number): string {

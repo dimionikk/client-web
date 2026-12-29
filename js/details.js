@@ -2,7 +2,9 @@ import { handleCatalogClick } from './actions.js';
 import { createCard } from './card.js';
 import { requireElement } from './dom.js';
 import { formatCategory, formatDate, formatPrice, formatStock, splitSpecs, } from './format.js';
-import { IMAGE_WIDTHS, buildSquareSrcset, buildSrcset, hasImageSet } from './images.js';
+import { hasImageSet } from './images.js';
+import { setTransitionName } from './motion.js';
+import { fillPhoto } from './photo.js';
 import { renderReviews } from './reviews.js';
 export const NOT_FOUND_TITLE = 'Позицію не знайдено';
 export function readItemId(search) {
@@ -47,20 +49,21 @@ function renderSimilar(root, similar, template) {
     list.append(...similar.map((item, index) => createCard(item, template, cardView, index)));
     list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
-function fillPicture(root, device, src) {
-    const wide = requireElement('.details__source-wide', HTMLSourceElement, root);
-    const square = requireElement('.details__source-square', HTMLSourceElement, root);
-    if (hasImageSet(device)) {
-        wide.srcset = buildSrcset(device.id, IMAGE_WIDTHS);
-        square.srcset = buildSquareSrcset(device.id);
+function renderPhoto(root, device, src, shownFigure) {
+    const image = requireElement('.details__image', HTMLImageElement, root);
+    if (!hasImageSet(device)) {
+        requireElement('.details__source-wide', HTMLSourceElement, root).remove();
+        requireElement('.details__source-square', HTMLSourceElement, root).remove();
+        image.src = src;
+        setTransitionName(image, device.id);
+    }
+    else if (shownFigure === null) {
+        fillPhoto(root, device.id);
     }
     else {
-        wide.remove();
-        square.remove();
+        requireElement('.product__figure', HTMLElement, root).replaceWith(shownFigure);
     }
-    const image = requireElement('.details__image', HTMLImageElement, root);
-    image.alt = device.imageAlt ?? '';
-    image.src = src;
+    requireElement('.details__image', HTMLImageElement, root).alt = device.imageAlt ?? '';
 }
 export function renderDetails({ item: device, reviews, sameCategory, similar }, { container, detailsTemplate, reviewTemplate, cardTemplate }) {
     const fragment = document.importNode(detailsTemplate.content, true);
@@ -68,7 +71,7 @@ export function renderDetails({ item: device, reviews, sameCategory, similar }, 
         requireElement('.product__figure', HTMLElement, fragment).remove();
     }
     else {
-        fillPicture(fragment, device, device.image);
+        renderPhoto(fragment, device, device.image, container.querySelector('.product__figure'));
     }
     requireElement('.details__category', HTMLSpanElement, fragment)
         .textContent = formatCategory(device.category);

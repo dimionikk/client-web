@@ -15,3 +15,7 @@ export async function updateWithTransition(update: () => void): Promise<void> {
   transition.ready.catch(() => undefined);
   await transition.finished;
 }
+
+export function setTransitionName(image: HTMLImageElement, id: string): void {
+  image.style.viewTransitionName = `item-${CSS.escape(id)}`;
+}

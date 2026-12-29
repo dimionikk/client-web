@@ -29,7 +29,6 @@ function showTitle({ title, breadcrumb }: DetailsView, text: string): void {
 }
 
 function renderLoading(view: DetailsView): void {
-  view.container.replaceChildren();
   view.status.textContent = LOADING_TEXT;
   showTitle(view, LOADING_TITLE);
 }

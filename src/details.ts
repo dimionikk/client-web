@@ -11,7 +11,9 @@ import {
   formatStock,
   splitSpecs,
 } from './format.js';
-import { IMAGE_WIDTHS, buildSquareSrcset, buildSrcset, hasImageSet } from './images.js';
+import { hasImageSet } from './images.js';
+import { setTransitionName } from './motion.js';
+import { fillPhoto } from './photo.js';
 import { renderReviews } from './reviews.js';
 import type { Gadget, Variant } from './types/gadget.js';
 
@@ -80,19 +82,19 @@ function renderSimilar(
   list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
 
-function fillPicture(root: ParentNode, device: Gadget, src: string): void {
-  const wide = requireElement('.details__source-wide', HTMLSourceElement, root);
-  const square = requireElement('.details__source-square', HTMLSourceElement, root);
-  if (hasImageSet(device)) {
-    wide.srcset = buildSrcset(device.id, IMAGE_WIDTHS);
-    square.srcset = buildSquareSrcset(device.id);
-  } else {
-    wide.remove();
-    square.remove();
-  }
+function renderPhoto(root: ParentNode, device: Gadget, src: string, shownFigure: Element | null): void {
   const image = requireElement('.details__image', HTMLImageElement, root);
-  image.alt = device.imageAlt ?? '';
-  image.src = src;
+  if (!hasImageSet(device)) {
+    requireElement('.details__source-wide', HTMLSourceElement, root).remove();
+    requireElement('.details__source-square', HTMLSourceElement, root).remove();
+    image.src = src;
+    setTransitionName(image, device.id);
+  } else if (shownFigure === null) {
+    fillPhoto(root, device.id);
+  } else {
+    requireElement('.product__figure', HTMLElement, root).replaceWith(shownFigure);
+  }
+  requireElement('.details__image', HTMLImageElement, root).alt = device.imageAlt ?? '';
 }
 
 export function renderDetails(
@@ -104,7 +106,7 @@ export function renderDetails(
   if (device.image === null) {
     requireElement('.product__figure', HTMLElement, fragment).remove();
   } else {
-    fillPicture(fragment, device, device.image);
+    renderPhoto(fragment, device, device.image, container.querySelector('.product__figure'));
   }
 
   requireElement('.details__category', HTMLSpanElement, fragment)
