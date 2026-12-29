@@ -297,6 +297,25 @@
   }
 }
 
+/* ===== Анімоване оновлення сторінки ===== */
+
+@layer base {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: var(--duration-normal);
+    animation-timing-function: var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none;
+    }
+  }
+}
+
 /* ===== Компоненти ===== */
 
 @layer components {
@@ -654,6 +673,7 @@
   }
 
   .compare-status:not(:empty) {
+    view-transition-name: compare-status;
     margin-block-start: var(--space-l);
     padding: var(--space-s) var(--space-m);
     border: var(--border-width) solid var(--color-accent);
@@ -676,9 +696,10 @@
     display: grid;
     max-inline-size: none;
     margin: 0;
+    view-transition-name: match-element;
   }
 
-  .device-list__item:not([aria-hidden="true"]) {
+  .device-list--entrance > .device-list__item:not([aria-hidden="true"]) {
     animation: card-in var(--duration-normal) var(--ease-out) both;
     animation-delay: calc(var(--index, 0) * var(--stagger-step));
   }
@@ -808,8 +829,13 @@
     background-color: var(--color-surface);
     box-shadow: var(--shadow-card);
     transition:
+      opacity var(--duration-fast) var(--ease-out),
       border-color var(--duration-fast) var(--ease-out),
       box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  .device-list[aria-busy="true"] .device-card:not(.device-card--skeleton) {
+    opacity: 0.5;
   }
 
   @media (hover: hover) {

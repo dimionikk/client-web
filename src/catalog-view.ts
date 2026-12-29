@@ -32,13 +32,33 @@ const LOADING_TEXT = 'Завантаження…';
 const EMPTY_TEXT = 'Нічого не знайдено';
 const EMPTY_CATALOG_TEXT = 'У каталозі поки немає пристроїв.';
 
+function readCardId(item: Element): string {
+  return item.querySelector<HTMLElement>('.device-card')?.dataset.id ?? '';
+}
+
+function renderCards(list: HTMLElement, items: readonly HTMLLIElement[]): void {
+  const shownItems = new Map(Array.from(list.children, (item) => [readCardId(item), item]));
+  const nextItems = items.map((item) => {
+    const shownItem = shownItems.get(readCardId(item));
+    if (shownItem === undefined) {
+      return item;
+    }
+    shownItem.replaceChildren(...item.children);
+    return shownItem;
+  });
+  list.replaceChildren(...nextItems);
+}
+
 function renderLoading({ list, skeletonTemplate, status }: CatalogView): void {
+  status.textContent = LOADING_TEXT;
+  if (list.querySelector('[data-id]') !== null) {
+    return;
+  }
   const skeletons = Array.from(
     { length: SKELETON_COUNT },
     () => document.importNode(skeletonTemplate.content, true),
   );
   list.replaceChildren(...skeletons);
-  status.textContent = LOADING_TEXT;
 }
 
 function renderItemsStats({ statsList }: CatalogView, items: readonly Gadget[]): void {
@@ -48,7 +68,7 @@ function renderItemsStats({ statsList }: CatalogView, items: readonly Gadget[]):
 function renderPage(view: CatalogView, page: Page<Gadget>, query: CatalogQuery): void {
   const cardView: CardView = { ...view, query: query.query, photoPriority: 'high' };
   const cards = page.data.map((item, index) => createCard(item, view.cardTemplate, cardView, index));
-  view.list.replaceChildren(...cards);
+  renderCards(view.list, cards);
   view.status.textContent = formatPageStatus(page);
   renderItemsStats(view, page.data);
   renderPagination(
@@ -82,10 +102,14 @@ export function renderCatalogState(
   state: LoadState<Page<Gadget>>,
   query: CatalogQuery,
 ): void {
-  view.list.setAttribute('aria-busy', String(state.status === 'loading'));
+  const isLoading = state.status === 'loading';
+  view.list.setAttribute('aria-busy', String(isLoading));
   view.empty.hidden = true;
   view.error.hidden = true;
-  view.pagination.hidden = true;
+  view.pagination.inert = isLoading;
+  if (!isLoading) {
+    view.pagination.hidden = true;
+  }
 
   switch (state.status) {
     case 'loading':

@@ -9,9 +9,11 @@ import { fillFilterForm, readQueryFromForm } from './filter-form.js';
 import type { GadgetService } from './gadget-service.js';
 import { createLatestRequest } from './latest-request.js';
 import { describeError, toPageState } from './load-state.js';
+import { updateWithTransition } from './motion.js';
 import { readLinkTarget } from './pagination-view.js';
 import { DEFAULT_QUERY } from './types/catalog-query.js';
-import type { CatalogQuery } from './types/catalog-query.js';
+import type { CatalogQuery, Page } from './types/catalog-query.js';
+import type { Gadget } from './types/gadget.js';
 
 type HistoryAction = 'push' | 'replace' | 'keep';
 
@@ -20,6 +22,7 @@ export interface CatalogSession {
   view: CatalogView;
   nextSignal: () => AbortSignal;
   query: CatalogQuery;
+  isFirstLoad: boolean;
 }
 
 function updateAddress(query: CatalogQuery, action: HistoryAction): void {
@@ -32,6 +35,21 @@ function updateAddress(query: CatalogQuery, action: HistoryAction): void {
   } else {
     history.replaceState(null, '', url);
   }
+}
+
+async function showPage(session: CatalogSession, page: Page<Gadget>, signal: AbortSignal): Promise<void> {
+  const { view, query, isFirstLoad } = session;
+  session.isFirstLoad = false;
+  if (isFirstLoad) {
+    renderCatalogState(view, toPageState(page), query);
+    return;
+  }
+  await updateWithTransition(() => {
+    if (!signal.aborted) {
+      view.list.classList.remove('device-list--entrance');
+      renderCatalogState(view, toPageState(page), query);
+    }
+  });
 }
 
 async function loadCatalog(
@@ -50,7 +68,7 @@ async function loadCatalog(
     if (page.page !== query.page) {
       updateAddress(session.query, 'replace');
     }
-    renderCatalogState(view, toPageState(page), session.query);
+    await showPage(session, page, signal);
   } catch (error) {
     if (signal.aborted) {
       return;
@@ -62,7 +80,7 @@ async function loadCatalog(
 
 export function openCatalog(service: GadgetService, view: CatalogView): CatalogSession {
   const query = readCatalogQuery(new URLSearchParams(window.location.search));
-  const session = { service, view, nextSignal: createLatestRequest(), query };
+  const session = { service, view, nextSignal: createLatestRequest(), query, isFirstLoad: true };
   fillFilterForm(view.form, query);
   void loadCatalog(session, query, 'replace');
   return session;

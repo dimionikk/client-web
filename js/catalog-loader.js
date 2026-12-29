@@ -3,6 +3,7 @@ import { renderCatalogState } from './catalog-view.js';
 import { fillFilterForm, readQueryFromForm } from './filter-form.js';
 import { createLatestRequest } from './latest-request.js';
 import { describeError, toPageState } from './load-state.js';
+import { updateWithTransition } from './motion.js';
 import { readLinkTarget } from './pagination-view.js';
 import { DEFAULT_QUERY } from './types/catalog-query.js';
 function updateAddress(query, action) {
@@ -17,6 +18,20 @@ function updateAddress(query, action) {
         history.replaceState(null, '', url);
     }
 }
+async function showPage(session, page, signal) {
+    const { view, query, isFirstLoad } = session;
+    session.isFirstLoad = false;
+    if (isFirstLoad) {
+        renderCatalogState(view, toPageState(page), query);
+        return;
+    }
+    await updateWithTransition(() => {
+        if (!signal.aborted) {
+            view.list.classList.remove('device-list--entrance');
+            renderCatalogState(view, toPageState(page), query);
+        }
+    });
+}
 async function loadCatalog(session, query, action) {
     const { service, view } = session;
     const signal = session.nextSignal();
@@ -29,7 +44,7 @@ async function loadCatalog(session, query, action) {
         if (page.page !== query.page) {
             updateAddress(session.query, 'replace');
         }
-        renderCatalogState(view, toPageState(page), session.query);
+        await showPage(session, page, signal);
     }
     catch (error) {
         if (signal.aborted) {
@@ -41,7 +56,7 @@ async function loadCatalog(session, query, action) {
 }
 export function openCatalog(service, view) {
     const query = readCatalogQuery(new URLSearchParams(window.location.search));
-    const session = { service, view, nextSignal: createLatestRequest(), query };
+    const session = { service, view, nextSignal: createLatestRequest(), query, isFirstLoad: true };
     fillFilterForm(view.form, query);
     void loadCatalog(session, query, 'replace');
     return session;
