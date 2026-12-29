@@ -82,7 +82,11 @@ export function formatFavoritesCount(count: number): string {
 }
 
 export function formatCompareCount(count: number, limit: number): string {
-  return count === 0 ? '' : `До порівняння вибрано ${count} з ${limit}`;
+  if (count === 0) {
+    return '';
+  }
+  const text = `До порівняння вибрано ${count} з ${limit}`;
+  return count < limit ? text : `${text}. Щоб вибрати інший пристрій, приберіть один із них.`;
 }
 
 export function formatCompareLimit(limit: number): string {

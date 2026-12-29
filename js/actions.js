@@ -24,6 +24,12 @@ function toggleCompare(button, compared, id) {
     toggleSelection(button, compared, id);
     return formatCompareCount(compared.size, COMPARE_LIMIT);
 }
+function updateCompareButtons(list, compared) {
+    for (const button of list.querySelectorAll('.device-card__compare')) {
+        const id = button.closest('.device-card')?.dataset.id ?? '';
+        button.setAttribute('aria-disabled', String(!canCompare(compared, id)));
+    }
+}
 function toggleDescription(button, card) {
     const description = requireElement('.device-card__description', HTMLParagraphElement, card);
     const expanded = button.getAttribute('aria-expanded') === 'true';
@@ -36,7 +42,7 @@ function showText(element, text) {
         element.textContent = text;
     }
 }
-function runAction(action, { button, card, id }, context) {
+function runAction(action, { list, button, card, id }, context) {
     switch (action) {
         case 'favorite':
             toggleSelection(button, context.favorites, id);
@@ -47,6 +53,7 @@ function runAction(action, { button, card, id }, context) {
             break;
         case 'compare':
             showText(context.compareStatus, toggleCompare(button, context.compared, id));
+            updateCompareButtons(list, context.compared);
             break;
         default: {
             const unreachable = action;
@@ -71,6 +78,6 @@ export function handleCatalogClick(event, list, context) {
     if (!id) {
         return;
     }
-    runAction(action, { button, card, id }, context);
+    runAction(action, { list, button, card, id }, context);
 }
 //# sourceMappingURL=actions.js.map

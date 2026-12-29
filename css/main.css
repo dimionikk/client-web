@@ -91,6 +91,10 @@
     --shadow-card:
       0 1px 3px light-dark(rgb(16 24 40 / 0.08), rgb(0 0 0 / 0.5)),
       0 4px 12px light-dark(rgb(16 24 40 / 0.06), rgb(0 0 0 / 0.3));
+    --shadow-card-hover:
+      0 2px 6px light-dark(rgb(16 24 40 / 0.12), rgb(0 0 0 / 0.6)),
+      0 8px 24px light-dark(rgb(16 24 40 / 0.12), rgb(0 0 0 / 0.45));
+    --shadow-pressed: inset 0 2px 5px rgb(0 0 0 / 0.35);
 
     --duration-fast: 150ms;
     --duration-normal: 250ms;
@@ -98,6 +102,7 @@
     --ease-out: cubic-bezier(0.2, 0, 0, 1);
     --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
     --stagger-step: 40ms;
+    --press-scale: 0.97;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -106,6 +111,7 @@
       --duration-normal: 0ms;
       --duration-slow: 0ms;
       --stagger-step: 0ms;
+      --press-scale: 1;
     }
   }
 }
@@ -191,12 +197,18 @@
     color: var(--color-accent);
     text-decoration-thickness: 1px;
     text-underline-offset: 0.15em;
+    transition: color var(--duration-fast) var(--ease-out);
   }
 
   @media (hover: hover) {
     a:hover {
+      color: var(--color-accent-hover);
       text-decoration-thickness: 2px;
     }
+  }
+
+  a:active {
+    text-decoration-thickness: 3px;
   }
 
   /* --- Списки --- */
@@ -286,6 +298,10 @@
 /* ===== Компоненти ===== */
 
 @layer components {
+  [aria-busy="true"] {
+    cursor: progress;
+  }
+
   /* --- Каркас сторінки --- */
 
   .page {
@@ -457,7 +473,7 @@
     align-items: center;
     padding: var(--space-s) var(--space-m);
     color: var(--color-text);
-    text-decoration: none;
+    text-decoration-line: none;
   }
 
   @media (pointer: coarse) {
@@ -491,14 +507,14 @@
   @media (hover: hover) {
     .site-nav__link:hover {
       color: var(--color-accent);
-      text-decoration: underline;
+      text-decoration-line: underline;
     }
   }
 
   .site-nav__link[aria-current="page"] {
     color: var(--color-accent);
     font-weight: 700;
-    text-decoration: underline;
+    text-decoration-line: underline;
     text-decoration-thickness: 2px;
   }
 
@@ -665,7 +681,13 @@
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-s);
     background-color: var(--color-surface);
-    text-decoration: none;
+    text-decoration-line: none;
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out);
   }
 
   @media (pointer: coarse) {
@@ -675,13 +697,18 @@
   }
 
   @media (hover: hover) {
-    .pagination__link:not(.pagination__link--current):hover {
+    .pagination__link:not([aria-current]):hover {
       border-color: var(--color-accent);
       background-color: var(--color-surface-alt);
     }
   }
 
-  .pagination__link--current {
+  .pagination__link:not([aria-current]):active {
+    box-shadow: var(--shadow-pressed);
+    scale: var(--press-scale);
+  }
+
+  .pagination__link[aria-current="page"] {
     border-color: var(--color-accent);
     background-color: var(--color-accent);
     color: var(--color-on-accent);
@@ -723,6 +750,16 @@
     border-radius: var(--radius-m);
     background-color: var(--color-surface);
     box-shadow: var(--shadow-card);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .device-card:hover {
+      border-color: var(--color-border);
+      box-shadow: var(--shadow-card-hover);
+    }
   }
 
   .device-card::before {
@@ -751,13 +788,13 @@
     display: block;
     min-block-size: 1.5rem;
     color: var(--color-text);
-    text-decoration: none;
+    text-decoration-line: none;
   }
 
   @media (hover: hover) {
     .device-card__link:hover {
       color: var(--color-accent);
-      text-decoration: underline;
+      text-decoration-line: underline;
     }
   }
 
@@ -804,6 +841,7 @@
     border-inline-end: var(--border-width-strong) solid currentColor;
     border-block-end: var(--border-width-strong) solid currentColor;
     transform: translateY(-0.2em) rotate(45deg);
+    transition: transform var(--duration-fast) var(--ease-out);
   }
 
   .device-card__toggle[aria-expanded="true"]::after {
@@ -821,19 +859,32 @@
     gap: var(--space-s);
   }
 
-  .device-card__favorite[aria-pressed="true"],
-  .device-card__compare[aria-pressed="true"] {
-    background-color: var(--color-accent);
-    color: var(--color-on-accent);
+  .device-card__favorite::before,
+  .device-card__compare::before {
+    display: inline-block;
+    inline-size: 1em;
+    margin-inline-end: var(--space-xs);
+    text-align: center;
   }
 
-  @media (hover: hover) {
-    .device-card__favorite[aria-pressed="true"]:hover,
-    .device-card__compare[aria-pressed="true"]:hover {
-      border-color: var(--color-accent-hover);
-      background-color: var(--color-accent-hover);
-      color: var(--color-on-accent);
-    }
+  .device-card__favorite::before {
+    content: "♡";
+    content: "♡" / "";
+  }
+
+  .device-card__favorite[aria-pressed="true"]::before {
+    content: "♥\FE0E";
+    content: "♥\FE0E" / "";
+  }
+
+  .device-card__compare::before {
+    content: "☐";
+    content: "☐" / "";
+  }
+
+  .device-card__compare[aria-pressed="true"]::before {
+    content: "☑\FE0E";
+    content: "☑\FE0E" / "";
   }
 
   .device-card__footer {
@@ -871,6 +922,11 @@
 
   .device-card:has([data-in-stock="false"]) .price {
     color: var(--color-text-muted);
+  }
+
+  .device-card:has(:focus-visible) {
+    outline: var(--border-width-strong) solid var(--color-accent);
+    outline-offset: 2px;
   }
 
   @container card (width < 15rem) {
@@ -1245,6 +1301,13 @@
     padding-block: var(--space-xs);
     font-weight: 600;
     cursor: pointer;
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .faq__question:hover {
+      color: var(--color-accent);
+    }
   }
 
   .faq__question::marker {
@@ -1373,11 +1436,20 @@
     border-radius: var(--radius-s);
     background-color: var(--color-surface);
     color: var(--color-text);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out);
   }
 
   @media (pointer: coarse) {
     .form__field {
       min-block-size: 2.75rem;
+    }
+  }
+
+  @media (hover: hover) {
+    .form__field:hover {
+      border-color: var(--color-accent);
     }
   }
 
@@ -1387,8 +1459,8 @@
 
   .form__field:user-invalid,
   .form__field[aria-invalid="true"] {
-    border-width: var(--border-width-strong);
     border-color: var(--color-error);
+    box-shadow: inset 0 0 0 1px var(--color-error);
   }
 
   .form__error {
@@ -1501,6 +1573,28 @@
     color: var(--color-on-accent);
     font-weight: 600;
     cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      opacity var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out);
+  }
+
+  .button--secondary {
+    background-color: var(--color-surface);
+    color: var(--color-accent);
+  }
+
+  .button--danger {
+    border-color: var(--color-error);
+    background-color: var(--color-error);
+  }
+
+  .button[aria-pressed="true"] {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   @media (pointer: coarse) {
@@ -1510,40 +1604,38 @@
   }
 
   @media (hover: hover) {
-    .button:hover {
+    .button:hover:where(:not(:disabled, [aria-disabled="true"])) {
       border-color: var(--color-accent-hover);
       background-color: var(--color-accent-hover);
     }
-  }
 
-  .button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  .button--secondary {
-    background-color: var(--color-surface);
-    color: var(--color-accent);
-  }
-
-  @media (hover: hover) {
-    .button--secondary:hover {
+    .button--secondary:hover:where(:not(:disabled, [aria-disabled="true"])) {
       background-color: var(--color-surface-alt);
       color: var(--color-accent-hover);
     }
-  }
 
-  .button--danger {
-    border-color: var(--color-error);
-    background-color: var(--color-error);
-  }
-
-  @media (hover: hover) {
-    .button--danger:hover {
+    .button--danger:hover:where(:not(:disabled)) {
       border-color: var(--color-error);
       background-color: var(--color-surface);
       color: var(--color-error);
     }
+
+    .button[aria-pressed="true"]:hover {
+      background-color: var(--color-accent-hover);
+      color: var(--color-on-accent);
+    }
+  }
+
+  .button:active:where(:not(:disabled, [aria-disabled="true"])) {
+    box-shadow: var(--shadow-pressed);
+    scale: var(--press-scale);
+  }
+
+  .button:disabled,
+  .button[aria-disabled="true"] {
+    border-style: dashed;
+    opacity: 0.5;
+    cursor: not-allowed;
   }
 
   /* --- Діалог --- */
@@ -1679,6 +1771,26 @@
     color: var(--color-text);
     font-weight: 600;
     cursor: pointer;
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out),
+      box-shadow var(--duration-fast) var(--ease-out),
+      scale var(--duration-fast) var(--ease-out);
+  }
+
+  .chip::before {
+    content: "✓";
+    content: "✓" / "";
+    position: absolute;
+    inset-inline-start: 0.2rem;
+    font-size: 0.75rem;
+    opacity: 0;
+    transition: opacity var(--duration-fast) var(--ease-out);
+  }
+
+  .chip:has(.chip__input:checked)::before {
+    opacity: 1;
   }
 
   @media (pointer: coarse) {
@@ -1705,6 +1817,11 @@
       border-color: var(--color-accent-hover);
       background-color: var(--color-accent-hover);
     }
+  }
+
+  .chip:active {
+    box-shadow: var(--shadow-pressed);
+    scale: var(--press-scale);
   }
 
   .chip:has(.chip__input:focus-visible) {

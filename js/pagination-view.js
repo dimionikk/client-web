@@ -11,7 +11,7 @@ function createLink(text, label, href) {
 }
 function createCurrent(page) {
     const current = document.createElement('span');
-    current.className = 'pagination__link pagination__link--current';
+    current.className = 'pagination__link';
     current.setAttribute('aria-current', 'page');
     current.textContent = String(page);
     return current;

@@ -15,6 +15,7 @@ export interface CardActionContext {
 }
 
 interface CardTarget {
+  list: HTMLElement;
   button: HTMLButtonElement;
   card: HTMLElement;
   id: string;
@@ -45,6 +46,13 @@ function toggleCompare(button: HTMLButtonElement, compared: Set<string>, id: str
   return formatCompareCount(compared.size, COMPARE_LIMIT);
 }
 
+function updateCompareButtons(list: HTMLElement, compared: ReadonlySet<string>): void {
+  for (const button of list.querySelectorAll('.device-card__compare')) {
+    const id = button.closest<HTMLElement>('.device-card')?.dataset.id ?? '';
+    button.setAttribute('aria-disabled', String(!canCompare(compared, id)));
+  }
+}
+
 function toggleDescription(button: HTMLButtonElement, card: HTMLElement): void {
   const description = requireElement('.device-card__description', HTMLParagraphElement, card);
   const expanded = button.getAttribute('aria-expanded') === 'true';
@@ -60,7 +68,7 @@ function showText(element: HTMLElement | null, text: string): void {
   }
 }
 
-function runAction(action: CardAction, { button, card, id }: CardTarget, context: CardActionContext): void {
+function runAction(action: CardAction, { list, button, card, id }: CardTarget, context: CardActionContext): void {
   switch (action) {
     case 'favorite':
       toggleSelection(button, context.favorites, id);
@@ -71,6 +79,7 @@ function runAction(action: CardAction, { button, card, id }: CardTarget, context
       break;
     case 'compare':
       showText(context.compareStatus, toggleCompare(button, context.compared, id));
+      updateCompareButtons(list, context.compared);
       break;
     default: {
       const unreachable: never = action;
@@ -98,5 +107,5 @@ export function handleCatalogClick(event: MouseEvent, list: HTMLElement, context
   if (!id) {
     return;
   }
-  runAction(action, { button, card, id }, context);
+  runAction(action, { list, button, card, id }, context);
 }

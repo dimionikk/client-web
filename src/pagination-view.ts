@@ -17,7 +17,7 @@ function createLink(text: string, label: string, href: string): HTMLAnchorElemen
 
 function createCurrent(page: number): HTMLSpanElement {
   const current = document.createElement('span');
-  current.className = 'pagination__link pagination__link--current';
+  current.className = 'pagination__link';
   current.setAttribute('aria-current', 'page');
   current.textContent = String(page);
   return current;

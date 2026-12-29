@@ -1,3 +1,4 @@
+import { canCompare } from './actions.js';
 import { requireElement } from './dom.js';
 import {
   buildDetailsUrl,
@@ -54,8 +55,9 @@ export function createCard(
 
   card.querySelector('.device-card__favorite')
     ?.setAttribute('aria-pressed', String(view.favorites.has(item.id)));
-  card.querySelector('.device-card__compare')
-    ?.setAttribute('aria-pressed', String(view.compared.has(item.id)));
+  const compareButton = card.querySelector('.device-card__compare');
+  compareButton?.setAttribute('aria-pressed', String(view.compared.has(item.id)));
+  compareButton?.setAttribute('aria-disabled', String(!canCompare(view.compared, item.id)));
 
   const link = requireElement('.device-card__link', HTMLAnchorElement, card);
   link.replaceChildren(...createHighlightedText(item.title, view.query));
