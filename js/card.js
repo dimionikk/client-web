@@ -4,8 +4,8 @@ import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildSrcset, hasImageSet } from './images.js';
 const IMAGE_WIDTH = 640;
 const IMAGE_HEIGHT = 480;
+const FIRST_ROW_SIZE = 3;
 function fillImage(image, item, src) {
-    image.loading = 'lazy';
     image.width = IMAGE_WIDTH;
     image.height = IMAGE_HEIGHT;
     image.alt = item.imageAlt ?? '';
@@ -21,7 +21,7 @@ function nameButtons(card, titleId) {
         button.setAttribute('aria-labelledby', `${button.id} ${titleId}`);
     }
 }
-export function createCard(item, template, view) {
+export function createCard(item, template, view, index) {
     const fragment = document.importNode(template.content, true);
     const listItem = requireElement('.device-list__item', HTMLLIElement, fragment);
     const card = requireElement('.device-card', HTMLElement, listItem);
@@ -40,6 +40,9 @@ export function createCard(item, template, view) {
         image.remove();
     }
     else {
+        const isInFirstRow = index < FIRST_ROW_SIZE;
+        image.loading = isInFirstRow ? 'eager' : 'lazy';
+        image.fetchPriority = isInFirstRow ? view.photoPriority : 'auto';
         fillImage(image, item, item.image);
     }
     const year = requireElement('.device-card__year', HTMLTimeElement, card);

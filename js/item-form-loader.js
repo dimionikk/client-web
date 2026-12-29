@@ -92,6 +92,9 @@ export async function openCreatePage(service, page) {
     catch (error) {
         showLoadError(page, error);
     }
+    finally {
+        page.tableBody.setAttribute('aria-busy', 'false');
+    }
 }
 export async function openEditPage(service, id, page) {
     if (!id) {

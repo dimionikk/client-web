@@ -16,6 +16,7 @@
     <link rel="icon" href="favicon.ico" sizes="32x32">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/main.css">
+    <script type="module" src="js/preload-photo.js"></script>
     <script type="module" src="js/details-page.js"></script>
 </head>
 
@@ -62,7 +63,7 @@
             </div>
             <p><a class="back-link" href="index.html">Повернутися до каталогу</a></p>
         </div>
-        <div id="details" class="details"></div>
+        <div id="details" class="details" aria-busy="true"></div>
 
         <template id="details-template">
             <nav class="toc details__toc" aria-labelledby="toc-title">

@@ -997,6 +997,10 @@
     }
   }
 
+  .details[aria-busy="true"] {
+    min-block-size: 100dvh;
+  }
+
   .details > * {
     grid-column: 1 / -1;
   }
@@ -1167,6 +1171,10 @@
     overflow-x: auto;
   }
 
+  .table-wrap:has([aria-busy="true"]) {
+    min-block-size: 100dvh;
+  }
+
   .table-wrap--pinned table {
     border-collapse: separate;
     border-spacing: 0;
@@ -1247,6 +1255,10 @@
   .load-status {
     margin: 0;
     color: var(--color-text-muted);
+  }
+
+  .load-status--reserved {
+    min-block-size: 1lh;
   }
 
   .save-status:not(:empty) {

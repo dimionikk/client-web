@@ -1,6 +1,7 @@
 import { handleCatalogClick } from './actions.js';
 import type { CardActionContext } from './actions.js';
 import { createCard } from './card.js';
+import type { CardView } from './card.js';
 import type { DetailsData } from './details-loader.js';
 import { requireElement } from './dom.js';
 import {
@@ -74,7 +75,8 @@ function renderSimilar(
     favoritesCounter: null,
     compareStatus: null,
   };
-  list.append(...similar.map((item) => createCard(item, template, { ...context, query: '' })));
+  const cardView: CardView = { ...context, query: '', photoPriority: 'auto' };
+  list.append(...similar.map((item, index) => createCard(item, template, cardView, index)));
   list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
 

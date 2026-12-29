@@ -15,13 +15,14 @@ export interface CardView {
   favorites: ReadonlySet<string>;
   compared: ReadonlySet<string>;
   query: string;
+  photoPriority: 'high' | 'auto';
 }
 
 const IMAGE_WIDTH = 640;
 const IMAGE_HEIGHT = 480;
+const FIRST_ROW_SIZE = 3;
 
 function fillImage(image: HTMLImageElement, item: Gadget, src: string): void {
-  image.loading = 'lazy';
   image.width = IMAGE_WIDTH;
   image.height = IMAGE_HEIGHT;
   image.alt = item.imageAlt ?? '';
@@ -43,6 +44,7 @@ export function createCard(
   item: Gadget,
   template: HTMLTemplateElement,
   view: CardView,
+  index: number,
 ): HTMLLIElement {
   const fragment = document.importNode(template.content, true);
   const listItem = requireElement('.device-list__item', HTMLLIElement, fragment);
@@ -65,6 +67,9 @@ export function createCard(
   if (item.image === null) {
     image.remove();
   } else {
+    const isInFirstRow = index < FIRST_ROW_SIZE;
+    image.loading = isInFirstRow ? 'eager' : 'lazy';
+    image.fetchPriority = isInFirstRow ? view.photoPriority : 'auto';
     fillImage(image, item, item.image);
   }
 

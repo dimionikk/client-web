@@ -9,7 +9,7 @@ import { clearStats, renderStats } from './stats.js';
 import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { Gadget } from './types/gadget.js';
 
-export interface CatalogView extends Omit<CardView, 'query'> {
+export interface CatalogView extends Omit<CardView, 'query' | 'photoPriority'> {
   form: HTMLFormElement;
   searchField: HTMLInputElement;
   title: HTMLElement;
@@ -46,8 +46,8 @@ function renderItemsStats({ statsList }: CatalogView, items: readonly Gadget[]):
 }
 
 function renderPage(view: CatalogView, page: Page<Gadget>, query: CatalogQuery): void {
-  const cardView = { ...view, query: query.query };
-  const cards = page.data.map((item) => createCard(item, view.cardTemplate, cardView));
+  const cardView: CardView = { ...view, query: query.query, photoPriority: 'high' };
+  const cards = page.data.map((item, index) => createCard(item, view.cardTemplate, cardView, index));
   view.list.replaceChildren(...cards);
   view.status.textContent = formatPageStatus(page);
   renderItemsStats(view, page.data);

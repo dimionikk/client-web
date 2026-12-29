@@ -17,8 +17,8 @@ function renderItemsStats({ statsList }, items) {
     renderStats(statsList, calculateStats(items), countByCategory(items));
 }
 function renderPage(view, page, query) {
-    const cardView = { ...view, query: query.query };
-    const cards = page.data.map((item) => createCard(item, view.cardTemplate, cardView));
+    const cardView = { ...view, query: query.query, photoPriority: 'high' };
+    const cards = page.data.map((item, index) => createCard(item, view.cardTemplate, cardView, index));
     view.list.replaceChildren(...cards);
     view.status.textContent = formatPageStatus(page);
     renderItemsStats(view, page.data);

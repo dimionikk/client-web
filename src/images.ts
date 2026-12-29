@@ -7,6 +7,7 @@ export const CARD_SIZES =
   '(width >= 73rem) 13.5rem, (width >= 64rem) 30vw, (width >= 54rem) 26vw, (width >= 36rem) 41vw, 87vw';
 
 const DEFAULT_WIDTH = 640;
+const PHOTO_ID = /^g\d+$/;
 
 export function buildImagePath(id: string, width: number): string {
   return `images/${encodeURIComponent(id)}-${width}.webp`;
@@ -20,6 +21,10 @@ export function buildSrcset(id: string, widths: readonly number[]): string {
 
 export function buildSquareSrcset(id: string): string {
   return buildSrcset(`${id}-square`, SQUARE_WIDTHS);
+}
+
+export function isPhotoId(id: string | null): id is string {
+  return id !== null && PHOTO_ID.test(id);
 }
 
 export function hasImageSet({ id, image }: Pick<Gadget, 'id' | 'image'>): boolean {

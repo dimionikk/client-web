@@ -144,6 +144,8 @@ export async function openCreatePage(service: GadgetService, page: CreateItemPag
     finishLoading(page);
   } catch (error) {
     showLoadError(page, error);
+  } finally {
+    page.tableBody.setAttribute('aria-busy', 'false');
   }
 }
 

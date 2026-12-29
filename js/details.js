@@ -43,7 +43,8 @@ function renderSimilar(root, similar, template) {
         favoritesCounter: null,
         compareStatus: null,
     };
-    list.append(...similar.map((item) => createCard(item, template, { ...context, query: '' })));
+    const cardView = { ...context, query: '', photoPriority: 'auto' };
+    list.append(...similar.map((item, index) => createCard(item, template, cardView, index)));
     list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
 function fillPicture(root, device, src) {
