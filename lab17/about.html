@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Про навчальний каталог GadgetHub: як ним користуватися, відео-огляд, плани розвитку та часті запитання">
+    <title>Про проєкт – GadgetHub</title>
+    <link rel="canonical" href="https://dimionikk.github.io/client-web/lab17/about.html">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body class="page">
+    <a class="skip-link" href="#main">Перейти до змісту</a>
+    <header id="site-header" class="site-header">
+        <p class="site-header__name">GadgetHub</p>
+        <button class="button button--secondary site-header__menu-button" type="button"
+            popovertarget="site-nav">Меню</button>
+        <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">Про проєкт</a></li>
+            </ul>
+        </nav>
+        <search class="site-header__search">
+            <form class="form site-search" action="index.html">
+                <label class="form__label site-search__label" for="site-search">Пошук пристрою</label>
+                <input class="form__field site-search__field" type="search" id="site-search" name="q">
+                <button class="button" type="submit">Знайти</button>
+            </form>
+        </search>
+    </header>
+
+    <main id="main" class="site-main">
+        <h1>Про проєкт</h1>
+        <p>GadgetHub – навчальний каталог гаджетів і техніки: телефонів, ноутбуків і навушників. Тут можна
+            порівняти пристрої за ціною, роком випуску й характеристиками.</p>
+
+        <section id="usage" aria-labelledby="usage-title">
+            <h2 id="usage-title">Як користуватися каталогом</h2>
+            <ol>
+                <li>Відкрийте сторінку «Каталог».</li>
+                <li>Знайдіть пристрій за назвою в полі пошуку або оберіть тип у фільтрах.</li>
+                <li>Відсортуйте список за назвою, ціною чи роком випуску.</li>
+                <li>Натисніть на назву пристрою, щоб відкрити його детальний опис.</li>
+                <li>Порівняйте модифікації пристрою в таблиці на його сторінці.</li>
+            </ol>
+        </section>
+
+        <section id="roadmap" aria-labelledby="roadmap-title">
+            <h2 id="roadmap-title">Що з'явиться далі</h2>
+            <ul>
+                <li>Оформлення сторінок засобами CSS.</li>
+                <li>Адаптивна верстка для телефонів і планшетів.</li>
+                <li>Робочі пошук, фільтри й сортування на JavaScript.</li>
+                <li>Сторінка деталей, що наповнюється даними обраного пристрою.</li>
+                <li>Спільні шапка й підвал, винесені в шаблони.</li>
+            </ul>
+        </section>
+
+        <section id="video" aria-labelledby="video-title">
+            <h2 id="video-title">Відео-огляд</h2>
+            <p>Фрагмент огляду смартфона Samsung Galaxy S24.</p>
+            <video controls width="640" height="360" preload="metadata" poster="media/preview.jpg">
+                <source src="media/overview.webm" type="video/webm">
+                <source src="media/overview.mp4" type="video/mp4">
+                <track kind="captions" src="media/overview.uk.vtt" srclang="uk" label="Українська" default>
+                <p>Ваш браузер не відтворює відео.
+                    <a href="media/overview.mp4">Завантажте відеофайл</a>.
+                </p>
+            </video>
+        </section>
+
+        <section id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Часті запитання</h2>
+            <details class="faq__item" name="faq">
+                <summary class="faq__question">Звідки беруться ціни?</summary>
+                <p class="faq__answer">Ціни орієнтовні й зібрані з відкритих джерел. У магазинах вони можуть відрізнятися залежно від
+                    модифікації та акцій.</p>
+            </details>
+            <details class="faq__item" name="faq">
+                <summary class="faq__question">Що означає «Немає в наявності»?</summary>
+                <p class="faq__answer">Пристрій тимчасово відсутній у продажу. У картці залишається остання відома ціна, щоб його
+                    можна було порівняти з іншими.</p>
+            </details>
+            <details class="faq__item" name="faq">
+                <summary class="faq__question">Чи можна купити пристрій на сайті?</summary>
+                <p class="faq__answer">Ні, GadgetHub – каталог для вибору й порівняння техніки. Купити обраний пристрій можна в
+                    будь-якому магазині електроніки.</p>
+            </details>
+        </section>
+
+        <section id="author" aria-labelledby="author-title">
+            <h2 id="author-title">Автор</h2>
+            <address>
+                <p>Образцов Дмитро, студент групи ІН-41/2, Сумський державний університет</p>
+                <p>Email: <a href="mailto:dimionik952@gmail.com">dimionik952@gmail.com</a></p>
+            </address>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="site-footer__text">&copy; 2026 Образцов Дмитро</p>
+        <p class="site-footer__text"><a class="site-footer__link" href="admin.html">Адміністрування</a></p>
+    </footer>
+</body>
+
+</html>
