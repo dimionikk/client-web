@@ -22,6 +22,7 @@ export interface CardView {
 const IMAGE_WIDTH = 640;
 const IMAGE_HEIGHT = 480;
 const FIRST_ROW_SIZE = 3;
+const MAX_STAGGER_INDEX = 8;
 
 function fillImage(image: HTMLImageElement, item: Gadget, src: string): void {
   image.width = IMAGE_WIDTH;
@@ -51,6 +52,7 @@ export function createCard(
   const listItem = requireElement('.device-list__item', HTMLLIElement, fragment);
   const card = requireElement('.device-card', HTMLElement, listItem);
 
+  listItem.style.setProperty('--index', String(Math.min(index, MAX_STAGGER_INDEX)));
   card.dataset.id = item.id;
 
   card.querySelector('.device-card__favorite')

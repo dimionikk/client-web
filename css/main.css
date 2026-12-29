@@ -60,6 +60,8 @@
     --color-error: light-dark(#c62828, #ff7070);
     --color-success: light-dark(#23743b, #55c784);
     --color-image-bg: #ffffff;
+    --color-skeleton: light-dark(#dde1e6, #323844);
+    --color-shine: light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.12));
     --color-mark-bg: light-dark(#ffe066, #f2c94c);
     --color-mark-text: light-dark(#1c2129, #121419);
 
@@ -651,6 +653,18 @@
     margin: 0;
   }
 
+  .device-list__item:not([aria-hidden="true"]) {
+    animation: card-in var(--duration-normal) var(--ease-out) both;
+    animation-delay: calc(var(--index, 0) * var(--stagger-step));
+  }
+
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
   /* --- Сторінки каталогу --- */
 
   .pagination {
@@ -973,14 +987,38 @@
 
   /* --- Скелетна картка --- */
 
+  .device-card--skeleton {
+    overflow: hidden;
+  }
+
   .device-card--skeleton::before {
-    background-color: var(--color-border-subtle);
+    background-color: var(--color-skeleton);
+  }
+
+  .device-card--skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, transparent, var(--color-shine), transparent);
+    translate: -100% 0;
+    animation: shimmer 1.2s linear infinite;
+  }
+
+  @keyframes shimmer {
+    to {
+      translate: 100% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .device-card--skeleton::after {
+      animation: none;
+    }
   }
 
   .skeleton {
     border-radius: var(--radius-s);
-    background-color: var(--color-border-subtle);
-    animation: skeleton-pulse 1.5s ease-in-out infinite;
+    background-color: var(--color-skeleton);
   }
 
   .skeleton--title {
@@ -994,7 +1032,7 @@
   .skeleton--specs {
     block-size: calc(3 * (var(--font-size-s) * var(--line-height) + var(--space-s)) + 8 * var(--font-size-m) * var(--line-height));
     background-color: transparent;
-    background-image: repeating-linear-gradient(var(--color-border-subtle) 0 1rem, transparent 1rem 2rem);
+    background-image: repeating-linear-gradient(var(--color-skeleton) 0 1rem, transparent 1rem 2rem);
   }
 
   .skeleton--toggle {
@@ -1020,18 +1058,6 @@
   .skeleton--button {
     inline-size: 7.5rem;
     block-size: 2.625rem;
-  }
-
-  @keyframes skeleton-pulse {
-    50% {
-      opacity: 0.5;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .skeleton {
-      animation: none;
-    }
   }
 
   /* --- Сторінка деталей --- */
