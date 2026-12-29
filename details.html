@@ -56,7 +56,7 @@
         </noscript>
 
         <p id="details-status" class="load-status" role="status" tabindex="-1"></p>
-        <div id="details-error" hidden>
+        <div id="details-error" class="reveal" hidden>
             <div class="notice notice--error" role="alert">
                 <p id="details-error-message" class="notice__message"></p>
                 <button id="details-retry" class="button" type="button">Спробувати ще раз</button>
@@ -165,7 +165,7 @@
             <section id="review" class="details__review" aria-labelledby="review-title">
                 <h2 id="review-title">Написати відгук</h2>
                 <p>Поділіться враженнями про <span class="details__review-name"></span>.</p>
-                <section id="review-form-summary" class="error-summary" tabindex="-1" aria-labelledby="review-form-summary-title" hidden>
+                <section id="review-form-summary" class="error-summary reveal" tabindex="-1" aria-labelledby="review-form-summary-title" hidden>
                     <h3 id="review-form-summary-title" class="error-summary__title">У формі є помилки</h3>
                     <ul class="error-summary__list"></ul>
                 </section>
