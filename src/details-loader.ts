@@ -51,12 +51,10 @@ export async function openDetailsPage(
     renderDetailsState(view, { status: 'not-found' });
     return;
   }
-  const startedAt = performance.now();
   renderDetailsState(view, { status: 'loading' });
   try {
     renderDetailsState(view, { status: 'success', data: await loadDetails(service, id) });
     connectReviewForm();
-    console.log(`Сторінку деталей завантажено за ${Math.round(performance.now() - startedAt)} мс`);
   } catch (error) {
     if (error instanceof NotFoundError) {
       renderDetailsState(view, { status: 'not-found' });
