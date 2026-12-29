@@ -10,6 +10,8 @@ export const RETRY_ATTEMPTS = 3;
 
 export const RETRY_BASE_DELAY_MS = 500;
 
+export const COMPARE_LIMIT = 3;
+
 const LOCAL_HOSTS: readonly string[] = ['localhost', '127.0.0.1'];
 
 export function readDataSource(url: URL): DataSource {

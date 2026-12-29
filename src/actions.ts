@@ -1,11 +1,10 @@
+import { COMPARE_LIMIT } from './config.js';
 import { requireElement } from './dom.js';
 import { formatCompareCount, formatCompareLimit, formatFavoritesCount } from './format.js';
 
 export const CARD_ACTIONS = ['favorite', 'toggle-description', 'compare'] as const;
 
 export type CardAction = (typeof CARD_ACTIONS)[number];
-
-export const COMPARE_LIMIT = 3;
 
 export interface CardActionContext {
   favorites: Set<string>;

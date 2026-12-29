@@ -1,7 +1,7 @@
+import { COMPARE_LIMIT } from './config.js';
 import { requireElement } from './dom.js';
 import { formatCompareCount, formatCompareLimit, formatFavoritesCount } from './format.js';
 export const CARD_ACTIONS = ['favorite', 'toggle-description', 'compare'];
-export const COMPARE_LIMIT = 3;
 export function isCardAction(value) {
     return CARD_ACTIONS.some((action) => action === value);
 }
