@@ -765,6 +765,7 @@
     .pagination__link:not([aria-current]):hover {
       border-color: var(--color-accent);
       background-color: var(--color-surface-alt);
+      box-shadow: var(--shadow-card-hover);
     }
   }
 
@@ -1408,6 +1409,7 @@
   @media (hover: hover) {
     .faq__question:hover {
       color: var(--color-accent);
+      text-decoration-line: underline;
     }
   }
 
@@ -1551,6 +1553,7 @@
   @media (hover: hover) {
     .form__field:hover {
       border-color: var(--color-accent);
+      box-shadow: inset 0 0 0 1px var(--color-accent);
     }
   }
 
@@ -1723,6 +1726,7 @@
     .button:hover:where(:not(:disabled, [aria-disabled="true"])) {
       border-color: var(--color-accent-hover);
       background-color: var(--color-accent-hover);
+      box-shadow: var(--shadow-card-hover);
     }
 
     .button--secondary:hover:where(:not(:disabled, [aria-disabled="true"])) {
@@ -1921,6 +1925,9 @@
     color: var(--color-text);
     font-weight: 600;
     cursor: pointer;
+  }
+
+  .filters:is(:hover, :focus-within) .chip {
     transition:
       color var(--duration-fast) var(--ease-out),
       background-color var(--duration-fast) var(--ease-out),
@@ -1936,6 +1943,9 @@
     inset-inline-start: 0.2rem;
     font-size: 0.75rem;
     opacity: 0;
+  }
+
+  .filters:is(:hover, :focus-within) .chip::before {
     transition: opacity var(--duration-fast) var(--ease-out);
   }
 
@@ -1953,6 +1963,7 @@
     .chip:hover {
       border-color: var(--color-accent);
       background-color: var(--color-surface-alt);
+      box-shadow: var(--shadow-card-hover);
     }
   }
 
