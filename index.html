@@ -150,7 +150,7 @@
                 <button class="button" type="submit">Знайти</button>
             </form>
         </search>
-        <p id="favorites-counter" class="site-header__favorites" aria-live="polite">У вибраному 0 пристроїв</p>
+        <p id="favorites-counter" class="site-header__favorites" aria-live="polite"></p>
     </header>
 
     <main id="main" class="site-main">
@@ -250,7 +250,12 @@
                 <nav id="pagination" class="pagination" aria-label="Сторінки каталогу" hidden>
                     <ul class="pagination__list"></ul>
                 </nav>
-                <p id="compare-status" class="compare-status" aria-live="polite"></p>
+                <div class="selection-panel selection-panel--sticky">
+                    <p id="compare-status" class="selection-panel__status" aria-live="polite" tabindex="-1"></p>
+                    <button class="button button--secondary selection-panel__clear" type="button"
+                        data-action="clear-compared" aria-label="Очистити порівняння" hidden>Очистити</button>
+                    <p class="selection-panel__error" role="status"></p>
+                </div>
                 <template id="skeleton-card-template">
                     <li class="device-list__item" aria-hidden="true">
                         <div class="device-card device-card--skeleton">
@@ -296,9 +301,9 @@
                                 </p>
                                 <p class="price device-card__price"><data value=""></data></p>
                                 <div class="device-card__actions">
-                                    <button class="button button--secondary device-card__favorite" type="button"
+                                    <button class="button button--secondary button--favorite" type="button"
                                         data-action="favorite" aria-pressed="false">У вибране</button>
-                                    <button class="button button--secondary device-card__compare" type="button"
+                                    <button class="button button--secondary button--compare" type="button"
                                         data-action="compare" aria-pressed="false" aria-describedby="compare-status">Порівняти</button>
                                 </div>
                             </div>

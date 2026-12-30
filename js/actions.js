@@ -1,57 +1,52 @@
 import { COMPARE_LIMIT } from './config.js';
 import { requireElement } from './dom.js';
-import { formatCompareCount, formatCompareLimit, formatFavoritesCount } from './format.js';
-import { canCompare } from './selection.js';
-export const CARD_ACTIONS = ['favorite', 'toggle-description', 'compare'];
-export function isCardAction(value) {
-    return CARD_ACTIONS.some((action) => action === value);
+import { formatCompareLimit } from './format.js';
+import { readSelectedId, showCompareStatus, showSaveResult } from './selection-view.js';
+import { canCompare, clearCompared, toggleCompared, toggleFavorite } from './selection.js';
+export const PAGE_ACTIONS = ['favorite', 'compare', 'clear-compared', 'toggle-description'];
+const CLEARED_TEXT = 'Список порівняння очищено';
+export function isPageAction(value) {
+    return PAGE_ACTIONS.some((action) => action === value);
 }
-function toggleSelection(button, selected, id) {
-    if (selected.has(id)) {
-        selected.delete(id);
-    }
-    else {
-        selected.add(id);
-    }
-    button.setAttribute('aria-pressed', String(selected.has(id)));
+function changeFavorite(root, store, id) {
+    showSaveResult(root, store.change(toggleFavorite(store.getSelection(), id)));
 }
-function toggleCompare(button, compared, id) {
-    if (!canCompare(compared, id)) {
-        return formatCompareLimit(COMPARE_LIMIT);
+function changeCompared(root, store, id) {
+    const selection = store.getSelection();
+    if (!canCompare(selection.compared, id)) {
+        showCompareStatus(root, formatCompareLimit(COMPARE_LIMIT));
+        return;
     }
-    toggleSelection(button, compared, id);
-    return formatCompareCount(compared.size, COMPARE_LIMIT);
+    showSaveResult(root, store.change(toggleCompared(selection, id)));
 }
-function updateCompareButtons(list, compared) {
-    for (const button of list.querySelectorAll('.device-card__compare')) {
-        const id = button.closest('.device-card')?.dataset.id ?? '';
-        button.setAttribute('aria-disabled', String(!canCompare(compared, id)));
+function emptyCompared(root, store) {
+    showSaveResult(root, store.change(clearCompared(store.getSelection())));
+    showCompareStatus(root, CLEARED_TEXT).focus();
+}
+function toggleDescription(button) {
+    const card = button.closest('.device-card');
+    if (card === null) {
+        return;
     }
-}
-function toggleDescription(button, card) {
     const description = requireElement('.device-card__description', HTMLParagraphElement, card);
     const expanded = button.getAttribute('aria-expanded') === 'true';
     button.setAttribute('aria-expanded', String(!expanded));
     button.textContent = expanded ? 'Показати опис' : 'Сховати опис';
     description.hidden = expanded;
 }
-function showText(element, text) {
-    if (element !== null) {
-        element.textContent = text;
-    }
-}
-function runAction(action, { list, button, card, id }, context) {
+function runAction(action, button, root, store) {
     switch (action) {
         case 'favorite':
-            toggleSelection(button, context.favorites, id);
-            showText(context.favoritesCounter, formatFavoritesCount(context.favorites.size));
-            break;
-        case 'toggle-description':
-            toggleDescription(button, card);
+            changeFavorite(root, store, readSelectedId(button));
             break;
         case 'compare':
-            showText(context.compareStatus, toggleCompare(button, context.compared, id));
-            updateCompareButtons(list, context.compared);
+            changeCompared(root, store, readSelectedId(button));
+            break;
+        case 'clear-compared':
+            emptyCompared(root, store);
+            break;
+        case 'toggle-description':
+            toggleDescription(button);
             break;
         default: {
             const unreachable = action;
@@ -59,23 +54,17 @@ function runAction(action, { list, button, card, id }, context) {
         }
     }
 }
-export function handleCatalogClick(event, list, context) {
+export function handleActionClick(event, root, store) {
     if (!(event.target instanceof Element)) {
         return;
     }
     const button = event.target.closest('[data-action]');
-    if (!(button instanceof HTMLButtonElement) || !list.contains(button)) {
+    if (!(button instanceof HTMLButtonElement) || !root.contains(button)) {
         return;
     }
-    const card = button.closest('.device-card');
     const action = button.dataset.action;
-    if (!(card instanceof HTMLElement) || !isCardAction(action)) {
-        return;
+    if (isPageAction(action)) {
+        runAction(action, button, root, store);
     }
-    const id = card.dataset.id;
-    if (!id) {
-        return;
-    }
-    runAction(action, { list, button, card, id }, context);
 }
 //# sourceMappingURL=actions.js.map

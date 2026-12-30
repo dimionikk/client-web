@@ -3,7 +3,6 @@ import { buildDetailsUrl, formatCategory, formatDate, formatPrice, formatStock, 
 import { createHighlightedText } from './highlight.js';
 import { CARD_SIZES, IMAGE_WIDTHS, buildSrcset, hasImageSet } from './images.js';
 import { setTransitionName } from './motion.js';
-import { canCompare } from './selection.js';
 const IMAGE_WIDTH = 640;
 const IMAGE_HEIGHT = 480;
 const FIRST_ROW_SIZE = 3;
@@ -31,11 +30,6 @@ export function createCard(item, template, view, index) {
     const card = requireElement('.device-card', HTMLElement, listItem);
     listItem.style.setProperty('--index', String(Math.min(index, MAX_STAGGER_INDEX)));
     card.dataset.id = item.id;
-    card.querySelector('.device-card__favorite')
-        ?.setAttribute('aria-pressed', String(view.favorites.has(item.id)));
-    const compareButton = card.querySelector('.device-card__compare');
-    compareButton?.setAttribute('aria-pressed', String(view.compared.has(item.id)));
-    compareButton?.setAttribute('aria-disabled', String(!canCompare(view.compared, item.id)));
     const link = requireElement('.device-card__link', HTMLAnchorElement, card);
     link.replaceChildren(...createHighlightedText(item.title, view.query));
     link.href = buildDetailsUrl(item.id, document.baseURI);

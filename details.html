@@ -42,6 +42,7 @@
                 <button class="button" type="submit">Знайти</button>
             </form>
         </search>
+        <p id="favorites-counter" class="site-header__favorites" aria-live="polite"></p>
     </header>
 
     <main id="main" class="site-main">
@@ -127,6 +128,18 @@
                                 <dd class="specs__value"><span class="badge details__stock"></span></dd>
                             </div>
                         </dl>
+                        <div class="product__actions" data-id="">
+                            <button class="button button--secondary button--favorite" type="button"
+                                data-action="favorite" aria-pressed="false">У вибране</button>
+                            <button class="button button--secondary button--compare" type="button"
+                                data-action="compare" aria-pressed="false" aria-describedby="compare-status">Порівняти</button>
+                        </div>
+                        <div class="selection-panel">
+                            <p id="compare-status" class="selection-panel__status" aria-live="polite" tabindex="-1"></p>
+                            <button class="button button--secondary selection-panel__clear" type="button"
+                                data-action="clear-compared" aria-label="Очистити порівняння" hidden>Очистити</button>
+                            <p class="selection-panel__error" role="status"></p>
+                        </div>
                     </section>
                 </div>
 

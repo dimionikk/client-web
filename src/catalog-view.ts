@@ -5,11 +5,13 @@ import { calculateStats, countByCategory } from './collection.js';
 import { formatNoResults, formatPageStatus } from './format.js';
 import type { ErrorInfo, LoadState } from './load-state.js';
 import { renderPagination } from './pagination-view.js';
+import { showPressedButtons } from './selection-view.js';
 import { clearStats, renderStats } from './stats.js';
 import type { CatalogQuery, Page } from './types/catalog-query.js';
 import type { Gadget } from './types/gadget.js';
+import type { Selection } from './types/selection.js';
 
-export interface CatalogView extends Omit<CardView, 'query' | 'photoPriority'> {
+export interface CatalogView {
   form: HTMLFormElement;
   searchField: HTMLInputElement;
   title: HTMLElement;
@@ -25,6 +27,7 @@ export interface CatalogView extends Omit<CardView, 'query' | 'photoPriority'> {
   error: HTMLElement;
   errorMessage: HTMLElement;
   retryButton: HTMLButtonElement;
+  getSelection: () => Selection;
 }
 
 const SKELETON_COUNT = 6;
@@ -66,9 +69,10 @@ function renderItemsStats({ statsList }: CatalogView, items: readonly Gadget[]):
 }
 
 function renderPage(view: CatalogView, page: Page<Gadget>, query: CatalogQuery): void {
-  const cardView: CardView = { ...view, query: query.query, photoPriority: 'high' };
+  const cardView: CardView = { query: query.query, photoPriority: 'high' };
   const cards = page.data.map((item, index) => createCard(item, view.cardTemplate, cardView, index));
   renderCards(view.list, cards);
+  showPressedButtons(view.list, view.getSelection());
   view.status.textContent = formatPageStatus(page);
   renderItemsStats(view, page.data);
   renderPagination(

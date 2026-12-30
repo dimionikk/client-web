@@ -3,6 +3,7 @@ import { buildCatalogUrl, buildWhere } from './catalog-query.js';
 import { calculateStats, countByCategory } from './collection.js';
 import { formatNoResults, formatPageStatus } from './format.js';
 import { renderPagination } from './pagination-view.js';
+import { showPressedButtons } from './selection-view.js';
 import { clearStats, renderStats } from './stats.js';
 const SKELETON_COUNT = 6;
 const LOADING_TEXT = 'Завантаження…';
@@ -35,9 +36,10 @@ function renderItemsStats({ statsList }, items) {
     renderStats(statsList, calculateStats(items), countByCategory(items));
 }
 function renderPage(view, page, query) {
-    const cardView = { ...view, query: query.query, photoPriority: 'high' };
+    const cardView = { query: query.query, photoPriority: 'high' };
     const cards = page.data.map((item, index) => createCard(item, view.cardTemplate, cardView, index));
     renderCards(view.list, cards);
+    showPressedButtons(view.list, view.getSelection());
     view.status.textContent = formatPageStatus(page);
     renderItemsStats(view, page.data);
     renderPagination(view.pagination, page, (number) => buildCatalogUrl({ ...query, page: number }, window.location.href).href);

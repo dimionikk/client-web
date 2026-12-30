@@ -1,5 +1,4 @@
-import { handleCatalogClick } from './actions.js';
-import type { CardActionContext } from './actions.js';
+import { handleActionClick } from './actions.js';
 import {
   filterCatalog,
   handlePaginationClick,
@@ -13,18 +12,17 @@ import type { CatalogView } from './catalog-view.js';
 import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
+import { connectHeader } from './header.js';
 import { showNotice } from './notice.js';
+import { showSelection } from './selection-view.js';
+import { getLocalStorage } from './storage.js';
 
 const SEARCH_DELAY_MS = 250;
 
 const form = requireElement('#filter-form', HTMLFormElement);
 
-const cardActions: CardActionContext = {
-  favorites: new Set(),
-  compared: new Set(),
-  favoritesCounter: requireElement('#favorites-counter', HTMLParagraphElement),
-  compareStatus: requireElement('#compare-status', HTMLParagraphElement),
-};
+const catalog = requireElement('#catalog', HTMLElement);
+const store = connectHeader(getLocalStorage());
 
 const view: CatalogView = {
   form,
@@ -42,8 +40,7 @@ const view: CatalogView = {
   error: requireElement('#catalog-error', HTMLDivElement),
   errorMessage: requireElement('#catalog-error-message', HTMLParagraphElement),
   retryButton: requireElement('#catalog-retry', HTMLButtonElement),
-  favorites: cardActions.favorites,
-  compared: cardActions.compared,
+  getSelection: store.getSelection,
 };
 
 showNotice(requireElement('#page-notice', HTMLParagraphElement));
@@ -67,5 +64,6 @@ form.addEventListener('submit', (event) => event.preventDefault());
 form.addEventListener('reset', () => resetCatalog(session));
 view.retryButton.addEventListener('click', () => retryCatalog(session));
 view.pagination.addEventListener('click', (event) => handlePaginationClick(event, session));
-view.list.addEventListener('click', (event) => handleCatalogClick(event, view.list, cardActions));
+catalog.addEventListener('click', (event) => handleActionClick(event, catalog, store));
+store.subscribe((selection) => showSelection(catalog, selection));
 window.addEventListener('popstate', () => restoreCatalog(session));

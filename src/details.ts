@@ -1,5 +1,3 @@
-import { handleCatalogClick } from './actions.js';
-import type { CardActionContext } from './actions.js';
 import { createCard } from './card.js';
 import type { CardView } from './card.js';
 import type { DetailsData } from './details-loader.js';
@@ -71,15 +69,8 @@ function renderSimilar(
   }
 
   message.remove();
-  const context: CardActionContext = {
-    favorites: new Set(),
-    compared: new Set(),
-    favoritesCounter: null,
-    compareStatus: null,
-  };
-  const cardView: CardView = { ...context, query: '', photoPriority: 'auto' };
+  const cardView: CardView = { query: '', photoPriority: 'auto' };
   list.append(...similar.map((item, index) => createCard(item, template, cardView, index)));
-  list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
 
 function renderPhoto(root: ParentNode, device: Gadget, src: string, shownFigure: Element | null): void {
@@ -135,6 +126,8 @@ export function renderDetails(
   const stock = requireElement('.details__stock', HTMLSpanElement, fragment);
   stock.dataset.inStock = String(device.inStock);
   stock.textContent = formatStock(device.inStock);
+
+  requireElement('.product__actions', HTMLDivElement, fragment).dataset.id = device.id;
 
   requireElement('.details__description', HTMLParagraphElement, fragment)
     .textContent = device.description;

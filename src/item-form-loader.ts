@@ -11,6 +11,8 @@ import { describeError } from './load-state.js';
 import { openPage } from './navigation.js';
 import { addNotice } from './notice.js';
 import { updatePageTitle } from './page-meta.js';
+import type { SelectionStore } from './selection-store.js';
+import { removeFromSelection } from './selection.js';
 import type { Gadget, NewGadget } from './types/gadget.js';
 
 interface ItemPage extends ItemFormElements {
@@ -94,8 +96,9 @@ async function updateItem(
   return SAVED_TEXT;
 }
 
-async function removeItem(service: GadgetService, id: string): Promise<string> {
+async function removeItem(service: GadgetService, store: SelectionStore, id: string): Promise<string> {
   await service.deleteGadget(id);
+  store.change(removeFromSelection(store.getSelection(), id));
   await openPage(addNotice(buildCatalogPageUrl(document.baseURI), 'deleted'));
   return '';
 }
@@ -117,6 +120,7 @@ function connectDeleteDialog(
   service: GadgetService,
   page: EditItemPage,
   session: EditItemSession,
+  store: SelectionStore,
 ): void {
   const { deleteButton, dialog, dialogName } = page;
   deleteButton.addEventListener('click', () => {
@@ -129,7 +133,7 @@ function connectDeleteDialog(
       void runOperation(
         page,
         DELETING_TEXT,
-        () => catchNotFound(page, removeItem(service, session.device.id)),
+        () => catchNotFound(page, removeItem(service, store, session.device.id)),
       );
     }
   });
@@ -153,6 +157,7 @@ export async function openEditPage(
   service: GadgetService,
   id: string | null,
   page: EditItemPage,
+  store: SelectionStore,
 ): Promise<void> {
   if (!id) {
     showNotFound(page);
@@ -168,7 +173,7 @@ export async function openEditPage(
       session,
       (item) => catchNotFound(page, updateItem(service, page, session, item)),
     );
-    connectDeleteDialog(service, page, session);
+    connectDeleteDialog(service, page, session, store);
     finishLoading(page);
   } catch (error) {
     if (error instanceof NotFoundError) {

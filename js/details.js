@@ -1,4 +1,3 @@
-import { handleCatalogClick } from './actions.js';
 import { createCard } from './card.js';
 import { requireElement } from './dom.js';
 import { formatCategory, formatDate, formatPrice, formatStock, splitSpecs, } from './format.js';
@@ -39,15 +38,8 @@ function renderSimilar(root, similar, template) {
         return;
     }
     message.remove();
-    const context = {
-        favorites: new Set(),
-        compared: new Set(),
-        favoritesCounter: null,
-        compareStatus: null,
-    };
-    const cardView = { ...context, query: '', photoPriority: 'auto' };
+    const cardView = { query: '', photoPriority: 'auto' };
     list.append(...similar.map((item, index) => createCard(item, template, cardView, index)));
-    list.addEventListener('click', (event) => handleCatalogClick(event, list, context));
 }
 function renderPhoto(root, device, src, shownFigure) {
     const image = requireElement('.details__image', HTMLImageElement, root);
@@ -94,6 +86,7 @@ export function renderDetails({ item: device, reviews, sameCategory, similar }, 
     const stock = requireElement('.details__stock', HTMLSpanElement, fragment);
     stock.dataset.inStock = String(device.inStock);
     stock.textContent = formatStock(device.inStock);
+    requireElement('.product__actions', HTMLDivElement, fragment).dataset.id = device.id;
     requireElement('.details__description', HTMLParagraphElement, fragment)
         .textContent = device.description;
     requireElement('.details__caption', HTMLTableCaptionElement, fragment)

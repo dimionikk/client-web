@@ -1,55 +1,43 @@
 import { COMPARE_LIMIT } from './config.js';
 import { requireElement } from './dom.js';
-import { formatCompareCount, formatCompareLimit, formatFavoritesCount } from './format.js';
-import { canCompare } from './selection.js';
+import { formatCompareLimit } from './format.js';
+import type { SelectionStore } from './selection-store.js';
+import { readSelectedId, showCompareStatus, showSaveResult } from './selection-view.js';
+import { canCompare, clearCompared, toggleCompared, toggleFavorite } from './selection.js';
 
-export const CARD_ACTIONS = ['favorite', 'toggle-description', 'compare'] as const;
+export const PAGE_ACTIONS = ['favorite', 'compare', 'clear-compared', 'toggle-description'] as const;
 
-export type CardAction = (typeof CARD_ACTIONS)[number];
+export type PageAction = (typeof PAGE_ACTIONS)[number];
 
-export interface CardActionContext {
-  favorites: Set<string>;
-  compared: Set<string>;
-  favoritesCounter: HTMLElement | null;
-  compareStatus: HTMLElement | null;
+const CLEARED_TEXT = 'Список порівняння очищено';
+
+export function isPageAction(value: string | undefined): value is PageAction {
+  return PAGE_ACTIONS.some((action) => action === value);
 }
 
-interface CardTarget {
-  list: HTMLElement;
-  button: HTMLButtonElement;
-  card: HTMLElement;
-  id: string;
+function changeFavorite(root: HTMLElement, store: SelectionStore, id: string): void {
+  showSaveResult(root, store.change(toggleFavorite(store.getSelection(), id)));
 }
 
-export function isCardAction(value: string | undefined): value is CardAction {
-  return CARD_ACTIONS.some((action) => action === value);
-}
-
-function toggleSelection(button: HTMLButtonElement, selected: Set<string>, id: string): void {
-  if (selected.has(id)) {
-    selected.delete(id);
-  } else {
-    selected.add(id);
+function changeCompared(root: HTMLElement, store: SelectionStore, id: string): void {
+  const selection = store.getSelection();
+  if (!canCompare(selection.compared, id)) {
+    showCompareStatus(root, formatCompareLimit(COMPARE_LIMIT));
+    return;
   }
-  button.setAttribute('aria-pressed', String(selected.has(id)));
+  showSaveResult(root, store.change(toggleCompared(selection, id)));
 }
 
-function toggleCompare(button: HTMLButtonElement, compared: Set<string>, id: string): string {
-  if (!canCompare(compared, id)) {
-    return formatCompareLimit(COMPARE_LIMIT);
+function emptyCompared(root: HTMLElement, store: SelectionStore): void {
+  showSaveResult(root, store.change(clearCompared(store.getSelection())));
+  showCompareStatus(root, CLEARED_TEXT).focus();
+}
+
+function toggleDescription(button: HTMLButtonElement): void {
+  const card = button.closest('.device-card');
+  if (card === null) {
+    return;
   }
-  toggleSelection(button, compared, id);
-  return formatCompareCount(compared.size, COMPARE_LIMIT);
-}
-
-function updateCompareButtons(list: HTMLElement, compared: ReadonlySet<string>): void {
-  for (const button of list.querySelectorAll('.device-card__compare')) {
-    const id = button.closest<HTMLElement>('.device-card')?.dataset.id ?? '';
-    button.setAttribute('aria-disabled', String(!canCompare(compared, id)));
-  }
-}
-
-function toggleDescription(button: HTMLButtonElement, card: HTMLElement): void {
   const description = requireElement('.device-card__description', HTMLParagraphElement, card);
   const expanded = button.getAttribute('aria-expanded') === 'true';
 
@@ -58,24 +46,24 @@ function toggleDescription(button: HTMLButtonElement, card: HTMLElement): void {
   description.hidden = expanded;
 }
 
-function showText(element: HTMLElement | null, text: string): void {
-  if (element !== null) {
-    element.textContent = text;
-  }
-}
-
-function runAction(action: CardAction, { list, button, card, id }: CardTarget, context: CardActionContext): void {
+function runAction(
+  action: PageAction,
+  button: HTMLButtonElement,
+  root: HTMLElement,
+  store: SelectionStore,
+): void {
   switch (action) {
     case 'favorite':
-      toggleSelection(button, context.favorites, id);
-      showText(context.favoritesCounter, formatFavoritesCount(context.favorites.size));
-      break;
-    case 'toggle-description':
-      toggleDescription(button, card);
+      changeFavorite(root, store, readSelectedId(button));
       break;
     case 'compare':
-      showText(context.compareStatus, toggleCompare(button, context.compared, id));
-      updateCompareButtons(list, context.compared);
+      changeCompared(root, store, readSelectedId(button));
+      break;
+    case 'clear-compared':
+      emptyCompared(root, store);
+      break;
+    case 'toggle-description':
+      toggleDescription(button);
       break;
     default: {
       const unreachable: never = action;
@@ -84,24 +72,16 @@ function runAction(action: CardAction, { list, button, card, id }: CardTarget, c
   }
 }
 
-export function handleCatalogClick(event: MouseEvent, list: HTMLElement, context: CardActionContext): void {
+export function handleActionClick(event: MouseEvent, root: HTMLElement, store: SelectionStore): void {
   if (!(event.target instanceof Element)) {
     return;
   }
   const button = event.target.closest('[data-action]');
-  if (!(button instanceof HTMLButtonElement) || !list.contains(button)) {
+  if (!(button instanceof HTMLButtonElement) || !root.contains(button)) {
     return;
   }
-
-  const card = button.closest('.device-card');
   const action = button.dataset.action;
-  if (!(card instanceof HTMLElement) || !isCardAction(action)) {
-    return;
+  if (isPageAction(action)) {
+    runAction(action, button, root, store);
   }
-
-  const id = card.dataset.id;
-  if (!id) {
-    return;
-  }
-  runAction(action, { list, button, card, id }, context);
 }

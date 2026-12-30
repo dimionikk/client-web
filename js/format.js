@@ -62,10 +62,10 @@ export function formatCompareCount(count, limit) {
         return '';
     }
     const text = `До порівняння вибрано ${count} з ${limit}`;
-    return count < limit ? text : `${text}. Щоб вибрати інший пристрій, приберіть один із них.`;
+    return count < limit ? text : `${text}, це максимум`;
 }
 export function formatCompareLimit(limit) {
-    return `Можна порівняти не більше ${limit} пристроїв. Спершу приберіть один із вибраних.`;
+    return `Не більше ${limit} пристроїв. Спершу приберіть один із вибраних.`;
 }
 export function formatCharCount(count) {
     return `${count} ${pluralize(count, charForms)}`;

@@ -449,6 +449,8 @@
   }
 
   .site-header__favorites {
+    min-inline-size: 11.5rem;
+    min-block-size: 1lh;
     margin: 0;
     color: var(--color-text-muted);
     font-size: var(--font-size-s);
@@ -670,15 +672,41 @@
     color: var(--color-text-muted);
   }
 
-  .compare-status {
-    position: sticky;
-    inset-block-end: var(--space-m);
+  .selection-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-m);
     inline-size: fit-content;
-    margin: 0 auto;
+    max-inline-size: 100%;
   }
 
-  .compare-status:not(:empty) {
-    view-transition-name: compare-status;
+  .selection-panel--sticky {
+    position: sticky;
+    inset-block-end: var(--space-m);
+    margin-inline: auto;
+  }
+
+  .selection-panel > p {
+    margin: 0;
+  }
+
+  .selection-panel > p:empty {
+    position: absolute;
+  }
+
+  .selection-panel__status:not(:empty) {
+    flex: 1 1 0;
+    min-inline-size: 8rem;
+  }
+
+  .selection-panel__error:not(:empty) {
+    flex-basis: 100%;
+    color: var(--color-error);
+  }
+
+  .selection-panel:has(> p:not(:empty)) {
+    view-transition-name: selection-panel;
     margin-block-start: var(--space-l);
     padding: var(--space-s) var(--space-m);
     border: var(--border-width) solid var(--color-accent);
@@ -948,34 +976,6 @@
     gap: var(--space-s);
   }
 
-  .device-card__favorite::before,
-  .device-card__compare::before {
-    display: inline-block;
-    inline-size: 1em;
-    margin-inline-end: var(--space-xs);
-    text-align: center;
-  }
-
-  .device-card__favorite::before {
-    content: "♡";
-    content: "♡" / "";
-  }
-
-  .device-card__favorite[aria-pressed="true"]::before {
-    content: "♥\FE0E";
-    content: "♥\FE0E" / "";
-  }
-
-  .device-card__compare::before {
-    content: "☐";
-    content: "☐" / "";
-  }
-
-  .device-card__compare[aria-pressed="true"]::before {
-    content: "☑\FE0E";
-    content: "☑\FE0E" / "";
-  }
-
   .device-card__footer {
     grid-row: 5;
     display: flex;
@@ -1231,6 +1231,13 @@
 
   .product__title {
     margin-block-start: 0;
+  }
+
+  .product__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-block-start: var(--space-m);
   }
 
   .specs {
@@ -1632,7 +1639,7 @@
   .page-notice:not(:empty),
   .review-status:not(:empty),
   .save-status:not(:empty),
-  .compare-status:not(:empty),
+  .selection-panel:has(> p:not(:empty)),
   .form__error:not(:empty) {
     animation: message-in var(--duration-normal) var(--ease-out);
   }
@@ -1709,6 +1716,34 @@
   .button--danger {
     border-color: var(--color-error);
     background-color: var(--color-error);
+  }
+
+  .button--favorite::before,
+  .button--compare::before {
+    display: inline-block;
+    inline-size: 1em;
+    margin-inline-end: var(--space-xs);
+    text-align: center;
+  }
+
+  .button--favorite::before {
+    content: "♡";
+    content: "♡" / "";
+  }
+
+  .button--favorite[aria-pressed="true"]::before {
+    content: "♥\FE0E";
+    content: "♥\FE0E" / "";
+  }
+
+  .button--compare::before {
+    content: "☐";
+    content: "☐" / "";
+  }
+
+  .button--compare[aria-pressed="true"]::before {
+    content: "☑\FE0E";
+    content: "☑\FE0E" / "";
   }
 
   .button[aria-pressed="true"] {

@@ -9,6 +9,7 @@ import { describeError } from './load-state.js';
 import { openPage } from './navigation.js';
 import { addNotice } from './notice.js';
 import { updatePageTitle } from './page-meta.js';
+import { removeFromSelection } from './selection.js';
 const LOADING_TEXT = 'Завантаження…';
 const DELETING_TEXT = 'Видалення…';
 const SAVED_TEXT = 'Зміни збережено';
@@ -50,8 +51,9 @@ async function updateItem(service, page, session, item) {
     showItem(page, session.device);
     return SAVED_TEXT;
 }
-async function removeItem(service, id) {
+async function removeItem(service, store, id) {
     await service.deleteGadget(id);
+    store.change(removeFromSelection(store.getSelection(), id));
     await openPage(addNotice(buildCatalogPageUrl(document.baseURI), 'deleted'));
     return '';
 }
@@ -68,7 +70,7 @@ async function catchNotFound(page, operation) {
         throw error;
     }
 }
-function connectDeleteDialog(service, page, session) {
+function connectDeleteDialog(service, page, session, store) {
     const { deleteButton, dialog, dialogName } = page;
     deleteButton.addEventListener('click', () => {
         dialogName.textContent = session.device.title;
@@ -77,7 +79,7 @@ function connectDeleteDialog(service, page, session) {
     });
     dialog.addEventListener('close', () => {
         if (dialog.returnValue === 'confirm') {
-            void runOperation(page, DELETING_TEXT, () => catchNotFound(page, removeItem(service, session.device.id)));
+            void runOperation(page, DELETING_TEXT, () => catchNotFound(page, removeItem(service, store, session.device.id)));
         }
     });
 }
@@ -96,7 +98,7 @@ export async function openCreatePage(service, page) {
         page.tableBody.setAttribute('aria-busy', 'false');
     }
 }
-export async function openEditPage(service, id, page) {
+export async function openEditPage(service, id, page, store) {
     if (!id) {
         showNotFound(page);
         return;
@@ -107,7 +109,7 @@ export async function openEditPage(service, id, page) {
         const session = { items, device };
         showItem(page, device);
         connectItemForm(page, session, (item) => catchNotFound(page, updateItem(service, page, session, item)));
-        connectDeleteDialog(service, page, session);
+        connectDeleteDialog(service, page, session, store);
         finishLoading(page);
     }
     catch (error) {
