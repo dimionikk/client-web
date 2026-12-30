@@ -9,3 +9,9 @@ export function requireElement<T extends Element>(
   }
   return element;
 }
+
+export function updateText(element: HTMLElement, text: string): void {
+  if (element.textContent !== text) {
+    element.textContent = text;
+  }
+}

@@ -107,6 +107,14 @@
     --press-scale: 0.97;
   }
 
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     :root {
       --duration-fast: 0ms;
@@ -466,9 +474,44 @@
     }
 
     .site-header__search {
-      flex: 0 1 22rem;
+      flex: 1 1 14rem;
+      max-inline-size: 22rem;
       margin-inline-start: auto;
     }
+  }
+
+  .theme-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: var(--font-size-s);
+  }
+
+  @media (width >= 48rem) {
+    .theme-switch {
+      margin-inline-start: auto;
+    }
+  }
+
+  .theme-switch__legend {
+    margin-block-end: var(--space-xs);
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .theme-status {
+    flex-basis: 100%;
+    margin: 0;
+    color: var(--color-error);
+    font-size: var(--font-size-s);
+  }
+
+  .theme-status:empty {
+    position: absolute;
   }
 
   .site-nav[popover] {

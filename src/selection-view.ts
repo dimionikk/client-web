@@ -1,5 +1,5 @@
 import { COMPARE_LIMIT } from './config.js';
-import { requireElement } from './dom.js';
+import { requireElement, updateText } from './dom.js';
 import { formatCompareCount } from './format.js';
 import { canCompare } from './selection.js';
 import type { Selection } from './types/selection.js';
@@ -8,12 +8,6 @@ const NOT_SAVED_TEXT = 'Браузер не дав зберегти вибір, 
 
 export function readSelectedId(button: Element): string {
   return button.closest<HTMLElement>('[data-id]')?.dataset.id ?? '';
-}
-
-export function updateText(element: HTMLElement, text: string): void {
-  if (element.textContent !== text) {
-    element.textContent = text;
-  }
 }
 
 export function showPressedButtons(root: ParentNode, { favorites, compared }: Selection): void {

@@ -1,8 +1,9 @@
-import { requireElement } from './dom.js';
+import { requireElement, updateText } from './dom.js';
 import { formatFavoritesCount } from './format.js';
 import { createSelectionStore, syncWithOtherTabs } from './selection-store.js';
-import { updateText } from './selection-view.js';
+import { connectThemeSwitch } from './theme.js';
 export function connectHeader(storage) {
+    connectThemeSwitch(storage);
     const counter = requireElement('#favorites-counter', HTMLParagraphElement);
     const store = createSelectionStore(storage);
     store.subscribe(({ favorites }) => {

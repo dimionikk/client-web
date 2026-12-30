@@ -5,4 +5,9 @@ export function requireElement(selector, type, root = document) {
     }
     return element;
 }
+export function updateText(element, text) {
+    if (element.textContent !== text) {
+        element.textContent = text;
+    }
+}
 //# sourceMappingURL=dom.js.map
