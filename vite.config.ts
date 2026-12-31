@@ -3,6 +3,11 @@ import { defineConfig } from 'vitest/config';
 import { htmlPartials } from './html-partials.js';
 import { renderBlocking } from './render-blocking.js';
 
+const DATA_MODULES =
+  'catalog-query,collection,errors,form-data,form-values,format,guards,images,item-diff,paginate,parse,selection,validators';
+const STORAGE_MODULES = 'selection-store,storage';
+const API_MODULES = 'delay,http-service,latest-request,load-state,mock-service,retry,retry-service';
+
 export default defineConfig({
   base: './',
   appType: 'mpa',
@@ -24,5 +29,15 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     pool: 'vmThreads',
+    coverage: {
+      include: ['src/**/*.ts'],
+      exclude: ['src/types/**', 'src/data.ts', 'src/reviews-data.ts'],
+      reporter: [['text', { skipFull: false, maxCols: 100 }], 'html'],
+      thresholds: {
+        [`src/{${DATA_MODULES}}.ts`]: { lines: 80 },
+        [`src/{${STORAGE_MODULES}}.ts`]: { lines: 80 },
+        [`src/{${API_MODULES}}.ts`]: { lines: 80 },
+      },
+    },
   },
 });
