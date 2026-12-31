@@ -13,6 +13,7 @@ import { createService } from './create-service.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { connectHeader } from './header.js';
+import { loadHeader } from './load-header.js';
 import { showNotice } from './notice.js';
 import { showSelection } from './selection-view.js';
 import { getLocalStorage } from './storage.js';
@@ -22,6 +23,7 @@ const SEARCH_DELAY_MS = 250;
 const form = requireElement('#filter-form', HTMLFormElement);
 
 const catalog = requireElement('#catalog', HTMLElement);
+await loadHeader();
 const store = connectHeader(getLocalStorage());
 
 const view: CatalogView = {
