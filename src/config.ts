@@ -4,7 +4,7 @@ export const SITE_URL = 'https://dimionikk.github.io/client-web/lab19/';
 
 export const API_BASE_URL = 'http://localhost:3000/';
 
-export const REQUEST_TIMEOUT_MS = 5000;
+export const REQUEST_TIMEOUT_MS: string = 5000;
 
 export const RETRY_ATTEMPTS = 3;
 
