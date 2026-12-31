@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dimionikk.github.io/client-web/lab19/sitemap.xml
+Sitemap: https://dimionikk.github.io/client-web/lab20/sitemap.xml

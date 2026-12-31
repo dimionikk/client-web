@@ -1,6 +1,6 @@
 export type DataSource = 'api' | 'mock';
 
-export const SITE_URL = 'https://dimionikk.github.io/client-web/lab19/';
+export const SITE_URL = 'https://dimionikk.github.io/client-web/lab20/';
 
 export const API_BASE_URL = 'http://localhost:3000/';
 
