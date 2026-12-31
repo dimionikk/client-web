@@ -17,7 +17,15 @@ const review = {
 describe('isGadget', () => {
   it('приймає коректний пристрій', () => {
     expect(isGadget(gadget)).toBe(true);
-    expect(isGadget({ ...gadget, image: null, imageAlt: null, description: null })).toBe(true);
+    expect(
+      isGadget({
+        ...gadget,
+        image: null,
+        imageAlt: null,
+        description: null,
+        manufacturerUrl: null,
+      }),
+    ).toBe(true);
   });
 
   it.each([
@@ -27,6 +35,7 @@ describe('isGadget', () => {
     ['ціна рядком', { ...gadget, price: '13000' }],
     ['невідомий тип', { ...gadget, category: 'fridge' }],
     ['некоректна дата', { ...gadget, addedAt: 'вчора' }],
+    ['сайт виробника числом', { ...gadget, manufacturerUrl: 1 }],
     ['модифікація без ціни', { ...gadget, variants: [{ name: 'A', keySpec: 'B' }] }],
   ])('відхиляє дані: %s', (_label, value) => {
     expect(isGadget(value)).toBe(false);

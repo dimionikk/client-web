@@ -52,6 +52,7 @@ describe('formDataToItem', () => {
         imageAlt: null,
         specs: 'Bluetooth 5.2\nВага 250 г',
         description: null,
+        manufacturerUrl: null,
         inStock: false,
         variants: [],
       },
@@ -66,10 +67,17 @@ describe('formDataToItem', () => {
     expect(formDataToItem(createFormData({ [field]: value }))).toEqual({ ok: false, field });
   });
 
-  it('зберігає фото й модифікації, якщо нового файлу немає', () => {
+  it('зберігає фото, сайт виробника й модифікації, яких немає у формі', () => {
     const variants = [{ name: 'Black', keySpec: '256 ГБ', price: 13000 }];
     const result = formDataToItem(createFormData(), createGadget({ variants }));
-    expect(result).toMatchObject({ ok: true, item: { image: 'images/g1-640.webp', variants } });
+    expect(result).toMatchObject({
+      ok: true,
+      item: {
+        image: 'images/g1-640.webp',
+        manufacturerUrl: 'https://www.sony.ua/',
+        variants,
+      },
+    });
   });
 
   it('бере шлях із вибраного файлу', () => {

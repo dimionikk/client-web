@@ -52,6 +52,7 @@ export function formDataToItem(data: FormData, existing: Gadget | null = null): 
       imageAlt: toOptionalText(readText(data, 'imageAlt')),
       specs: toLines(readText(data, 'specs')).join('\n'),
       description: toOptionalText(readText(data, 'description')),
+      manufacturerUrl: existing?.manufacturerUrl ?? null,
       inStock: data.has('inStock'),
       variants: existing?.variants ?? [],
     },

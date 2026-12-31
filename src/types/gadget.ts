@@ -20,6 +20,7 @@ export interface Gadget {
   imageAlt: string | null;
   specs: string;
   description: string | null;
+  manufacturerUrl: string | null;
   inStock: boolean;
   variants: readonly Variant[];
 }

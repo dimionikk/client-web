@@ -12,6 +12,7 @@ export const EDITABLE_FIELDS: readonly (keyof NewGadget)[] = [
   'imageAlt',
   'specs',
   'description',
+  'manufacturerUrl',
   'inStock',
   'variants',
 ];

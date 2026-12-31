@@ -47,6 +47,36 @@ describe('renderDetails', () => {
     expect(target.container.querySelector('.product__figure')).toBeNull();
   });
 
+  it('додає посилання на сайт виробника', () => {
+    renderItem();
+    const link = requireElement('.details__manufacturer a', HTMLAnchorElement, target.container);
+    expect(link.href).toBe('https://www.sony.ua/');
+    expect(link.textContent).toBe('www.sony.ua');
+  });
+
+  it.each(['javascript:alert(1)', ' JavaScript:alert(1)', 'data:text/html,1'])(
+    'виводить небезпечну адресу виробника текстом: %s',
+    (manufacturerUrl) => {
+      renderItem({ item: createGadget({ manufacturerUrl }) });
+      const value = requireElement('.details__manufacturer', HTMLElement, target.container);
+      expect(value.textContent).toBe(manufacturerUrl);
+      expect(value.children).toHaveLength(0);
+    },
+  );
+
+  it('прибирає рядок виробника, якщо сайту немає', () => {
+    renderItem({ item: createGadget({ manufacturerUrl: null }) });
+    expect(target.container.querySelector('.details__manufacturer-row')).toBeNull();
+  });
+
+  it('виводить розмітку в характеристиках як текст', () => {
+    const specs = '<img src=x onerror=alert(1)>';
+    renderItem({ item: createGadget({ specs }) });
+    const list = requireElement('.details__specs', HTMLUListElement, target.container);
+    expect(list.textContent).toBe(specs);
+    expect(list.querySelector('img')).toBeNull();
+  });
+
   it('показує картки схожих пристроїв', () => {
     renderItem({ similar: [createGadget({ id: 'g4' }), createGadget({ id: 'g5' })] });
     expect(target.container.querySelectorAll('.device-card')).toHaveLength(2);

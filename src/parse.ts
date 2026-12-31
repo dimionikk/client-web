@@ -52,6 +52,7 @@ export function isGadget(value: unknown): value is Gadget {
     isStringOrNull(value.imageAlt) &&
     isString(value.specs) &&
     isStringOrNull(value.description) &&
+    isStringOrNull(value.manufacturerUrl) &&
     typeof value.inStock === 'boolean' &&
     Array.isArray(value.variants) &&
     value.variants.every(isVariant)

@@ -7,6 +7,7 @@ import { getPhotoUrl, hasImageSet } from './images.js';
 import { setTransitionName } from './motion.js';
 import { fillPhoto } from './photo.js';
 import { renderReviews } from './reviews.js';
+import { toSafeUrl } from './safe-url.js';
 import type { Gadget, Variant } from './types/gadget.js';
 
 export interface DetailsTarget {
@@ -87,6 +88,27 @@ function renderPhoto(
   requireElement('.details__image', HTMLImageElement, root).alt = device.imageAlt ?? '';
 }
 
+function createManufacturerContent(address: string): HTMLAnchorElement | string {
+  const href = toSafeUrl(address, document.baseURI);
+  if (href === null) {
+    return address;
+  }
+  const link = document.createElement('a');
+  link.href = href;
+  link.textContent = link.hostname;
+  return link;
+}
+
+function renderManufacturer(root: ParentNode, address: string | null): void {
+  if (address === null) {
+    requireElement('.details__manufacturer-row', HTMLDivElement, root).remove();
+    return;
+  }
+  requireElement('.details__manufacturer', HTMLElement, root).append(
+    createManufacturerContent(address),
+  );
+}
+
 export function renderDetails(
   { item: device, reviews, sameCategory, similar }: DetailsData,
   { container, detailsTemplate, reviewTemplate, cardTemplate }: DetailsTarget,
@@ -104,6 +126,7 @@ export function renderDetails(
     device.category,
   );
   requireElement('.details__model', HTMLElement, fragment).textContent = device.model;
+  renderManufacturer(fragment, device.manufacturerUrl);
 
   const price = requireElement('.details__price', HTMLDataElement, fragment);
   price.value = String(device.price);

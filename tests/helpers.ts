@@ -15,6 +15,7 @@ export function createGadget(fields: Partial<Gadget> = {}): Gadget {
     imageAlt: 'Чорні навушники',
     specs: 'Bluetooth 5.2\nВага 250 г',
     description: 'Навушники з шумозаглушенням.',
+    manufacturerUrl: 'https://www.sony.ua/',
     inStock: true,
     variants: [],
     ...fields,

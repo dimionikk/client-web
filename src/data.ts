@@ -13,6 +13,7 @@ export const devices: readonly Gadget[] = [
     imageAlt: 'Повнорозмірні бездротові навушники Sony WH-1000XM5 чорного кольору',
     specs: 'Bluetooth 5.2\nАктивне шумозаглушення\nДо 30 годин роботи\nВага 250 г',
     description: 'Повнорозмірні бездротові навушники з одним із найкращих шумозаглушень у класі.',
+    manufacturerUrl: 'https://www.sony.ua/',
     inStock: true,
     variants: [
       { name: 'WH-1000XM4', keySpec: 'Процесор QN1, Bluetooth 5.0', price: 9000 },
@@ -32,6 +33,7 @@ export const devices: readonly Gadget[] = [
     specs: 'Екран 6,2" AMOLED 120 Гц\nПроцесор Exynos 2400\nКамера 50 Мп\nПам’ять 8/256 ГБ',
     description:
       'Найкомпактніший смартфон лінійки: з екраном 6,2 дюйма його зручно тримати однією рукою. AMOLED-екран на 120 Гц робить прокрутку плавною, основну камеру на 50 Мп доповнюють ширококутна камера й телекамера з триразовим наближенням, а Samsung обіцяє сім років оновлень Android і безпеки.',
+    manufacturerUrl: 'https://www.samsung.com/ua/',
     inStock: true,
     variants: [
       { name: 'Galaxy S24', keySpec: 'Екран 6,2", 4000 мА·год', price: 30000 },
@@ -52,6 +54,7 @@ export const devices: readonly Gadget[] = [
     specs: 'Екран 13,6" Liquid Retina\nПроцесор Apple M3\nПам’ять 8/256 ГБ\nВага 1,24 кг',
     description:
       'Тонкий і тихий ноутбук без вентилятора, якого вистачає на цілий день роботи від батареї.',
+    manufacturerUrl: 'https://www.apple.com/ua/',
     inStock: true,
     variants: [
       { name: 'Air 13 M3, 8/256 ГБ', keySpec: '8-ядерна графіка', price: 45000 },
@@ -73,6 +76,7 @@ export const devices: readonly Gadget[] = [
       'Bluetooth 5.3\nАктивне шумозаглушення\nДо 6 годин роботи, до 30 з кейсом\nВага навушника 5,3 г',
     description:
       'Компактні вкладки з шумозаглушенням і режимом прозорості для розмов без знімання навушників.',
+    manufacturerUrl: 'https://www.apple.com/ua/',
     inStock: false,
     variants: [
       { name: 'Кейс із Lightning', keySpec: 'Бездротова зарядка MagSafe', price: 10000 },
@@ -91,6 +95,7 @@ export const devices: readonly Gadget[] = [
     imageAlt: 'Смартфон Google Pixel 8, вигляд спереду і ззаду',
     specs: 'Екран 6,2" OLED 120 Гц\nПроцесор Google Tensor G3\nКамера 50 Мп\nПам’ять 8/128 ГБ',
     description: 'Чистий Android і сильна камера.',
+    manufacturerUrl: 'https://store.google.com/',
     inStock: true,
     variants: [
       { name: 'Pixel 8a', keySpec: 'Екран 6,1", 4492 мА·год', price: 17000 },
@@ -110,6 +115,7 @@ export const devices: readonly Gadget[] = [
     imageAlt: 'Ноутбук ASUS Zenbook 14 OLED з відкритою кришкою',
     specs: 'Екран 14" OLED\nПроцесор Intel Core Ultra 7 155H\nПам’ять 16 ГБ / 1 ТБ\nВага 1,2 кг',
     description: 'Легкий ультрабук з OLED-екраном для роботи з текстом, кодом і фото в дорозі.',
+    manufacturerUrl: 'https://www.asus.com/ua-ua/',
     inStock: true,
     variants: [
       { name: 'Core Ultra 5 125H', keySpec: '16 ГБ / 512 ГБ, екран FHD+', price: 40000 },
@@ -130,6 +136,7 @@ export const devices: readonly Gadget[] = [
       'Екран 6,67" AMOLED 120 Гц\nПроцесор Dimensity 7200-Ultra\nКамера 200 Мп\nПам’ять 8/256 ГБ',
     description:
       'Смартфон середнього класу з вигнутим AMOLED-екраном, камерою на 200 Мп, захистом IP68 і зарядкою на 120 Вт.',
+    manufacturerUrl: 'https://www.mi.com/ua/',
     inStock: true,
     variants: [
       { name: 'Redmi Note 13 Pro 5G', keySpec: 'Snapdragon 7s Gen 2, зарядка 67 Вт', price: 12000 },
@@ -154,6 +161,7 @@ export const devices: readonly Gadget[] = [
       'Екран 14,5" IPS 120 Гц\nПроцесор Snapdragon X Plus\nПам’ять 16 ГБ / 512 ГБ\nВага 1,32 кг',
     description:
       'Легкий ноутбук на ARM-процесорі з нейроблоком для функцій Copilot+ і батареєю на понад 16 годин роботи.',
+    manufacturerUrl: 'https://www.acer.com/ua-uk/',
     inStock: true,
     variants: [
       { name: '16 ГБ / 512 ГБ', keySpec: 'Екран WUXGA 1920×1200', price: 38000 },
@@ -174,6 +182,7 @@ export const devices: readonly Gadget[] = [
       'Екран 15,6" IPS 144 Гц\nПроцесор Intel Core i5-13450HX\nВідеокарта GeForce RTX 4050\nВага 2,38 кг',
     description:
       'Недорогий ігровий ноутбук з дискретною відеокартою й екраном 144 Гц для сучасних ігор на середніх і високих налаштуваннях.',
+    manufacturerUrl: 'https://www.lenovo.com/ua/uk/',
     inStock: true,
     variants: [
       { name: 'Core i5-13450HX, RTX 4050', keySpec: '16 ГБ / 512 ГБ', price: 38000 },
@@ -194,6 +203,7 @@ export const devices: readonly Gadget[] = [
     specs: 'Екран 6,5" IPS 90 Гц\nЗахист IP68 і IP69K\nАкумулятор 10 000 мА·год\nВага 340 г',
     description:
       'Захищений смартфон для роботи надворі: витримує падіння, пил і воду, а батареї вистачає на кілька днів.',
+    manufacturerUrl: null,
     inStock: true,
     variants: [
       { name: 'Їжак R1, 8/128 ГБ', keySpec: 'Камера 50 Мп', price: 12000 },
@@ -213,6 +223,7 @@ export const devices: readonly Gadget[] = [
     specs: 'Bluetooth 5.3\nЗахист IPX4\nДо 8 годин роботи, до 32 з кейсом\nВага навушника 3,6 г',
     description:
       'Крихітні вкладки розміром з ґудзик для музики й дзвінків, які майже не відчуваються у вухах.',
+    manufacturerUrl: null,
     inStock: true,
     variants: [
       { name: 'Ґудзик Mini', keySpec: 'Bluetooth 5.3, IPX4', price: 2500 },
@@ -232,6 +243,7 @@ export const devices: readonly Gadget[] = [
     specs: 'Bluetooth 5.4\nНакладні, складаються\nДо 60 годин роботи\nВага 190 г',
     description:
       'Легкі накладні навушники з великою автономністю, які складаються й поміщаються в кишеню рюкзака.',
+    manufacturerUrl: null,
     inStock: false,
     variants: [
       { name: 'Єнот H2', keySpec: 'Bluetooth 5.4, до 60 годин', price: 4000 },
@@ -251,6 +263,7 @@ export const devices: readonly Gadget[] = [
     specs: 'Екран 11" Liquid Retina\nПроцесор Apple M3\nПам’ять 8/128 ГБ\nВага 460 г',
     description:
       'Легкий планшет із процесором від ноутбука: вистачає для навчання, малювання стилусом і монтажу відео.',
+    manufacturerUrl: 'https://www.apple.com/ua/',
     inStock: true,
     variants: [
       { name: 'Air 11 M3, 8/128 ГБ', keySpec: 'Екран 11"', price: 28000 },
@@ -271,6 +284,7 @@ export const devices: readonly Gadget[] = [
     specs: 'Екран 10,9" IPS 90 Гц\nПроцесор Exynos 1580\nПам’ять 8/128 ГБ\nВага 497 г',
     description:
       'Планшет для конспектів і фільмів: стилус S Pen у комплекті, а корпус захищено від води й пилу за стандартом IP68.',
+    manufacturerUrl: 'https://www.samsung.com/ua/',
     inStock: false,
     variants: [
       { name: 'Tab S10 FE, 8/128 ГБ', keySpec: 'Екран 10,9", 8000 мА·год', price: 24000 },
