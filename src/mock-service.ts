@@ -75,8 +75,8 @@ function selectItems(items: readonly Gadget[], query: CatalogQuery): Gadget[] {
 }
 
 export function createMockService(options: MockOptions = DEFAULT_MOCK_OPTIONS): GadgetService {
-  let items: readonly Gadget[] = devices;
-  let itemReviews: readonly Review[] = reviews;
+  let items = devices;
+  let itemReviews = reviews;
 
   function findItem(id: string): Gadget {
     const result = lookupItem(items, id);

@@ -69,7 +69,7 @@ function describeStep(field: FormField): string {
   const [, fraction = ''] = field.step.split('.');
   return fraction === ''
     ? 'Введіть ціле число'
-    : `Введіть число, що має не більше ${fraction.length} знаків після коми`;
+    : `Введіть число, що має не більше ${String(fraction.length)} знаків після коми`;
 }
 
 function describeTooShort(field: FormField): string {

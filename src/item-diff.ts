@@ -20,7 +20,11 @@ function isSameValue(a: unknown, b: unknown): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
-function copyField<K extends keyof NewGadget>(patch: GadgetPatch, source: NewGadget, key: K): void {
+function copyField<K extends keyof NewGadget>(
+  patch: Partial<Pick<NewGadget, K>>,
+  source: Pick<NewGadget, K>,
+  key: K,
+): void {
   patch[key] = source[key];
 }
 

@@ -33,7 +33,7 @@ export function validateTitleUnique(value: string, context: ValidationContext): 
 export function validateYearNotInFuture(value: string, context: ValidationContext): string {
   const currentYear = Number(context.today.slice(0, 4));
   return value !== '' && Number(value) > currentYear
-    ? `Вкажіть рік не пізніше поточного (${currentYear})`
+    ? `Вкажіть рік не пізніше поточного (${String(currentYear)})`
     : '';
 }
 

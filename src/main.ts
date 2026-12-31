@@ -46,7 +46,9 @@ const view: CatalogView = {
 showNotice(requireElement('#page-notice', HTMLParagraphElement));
 
 const session = openCatalog(createService(new URL(window.location.href)), view);
-const searchLater = debounce(() => searchCatalog(session), SEARCH_DELAY_MS);
+const searchLater = debounce(() => {
+  searchCatalog(session);
+}, SEARCH_DELAY_MS);
 
 form.addEventListener('input', (event) => {
   if (event.target === view.searchField) {
@@ -60,10 +62,24 @@ form.addEventListener('change', (event) => {
   }
 });
 
-form.addEventListener('submit', (event) => event.preventDefault());
-form.addEventListener('reset', () => resetCatalog(session));
-view.retryButton.addEventListener('click', () => retryCatalog(session));
-view.pagination.addEventListener('click', (event) => handlePaginationClick(event, session));
-catalog.addEventListener('click', (event) => handleActionClick(event, catalog, store));
-store.subscribe((selection) => showSelection(catalog, selection));
-window.addEventListener('popstate', () => restoreCatalog(session));
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+});
+form.addEventListener('reset', () => {
+  resetCatalog(session);
+});
+view.retryButton.addEventListener('click', () => {
+  retryCatalog(session);
+});
+view.pagination.addEventListener('click', (event) => {
+  handlePaginationClick(event, session);
+});
+catalog.addEventListener('click', (event) => {
+  handleActionClick(event, catalog, store);
+});
+store.subscribe((selection) => {
+  showSelection(catalog, selection);
+});
+window.addEventListener('popstate', () => {
+  restoreCatalog(session);
+});

@@ -62,7 +62,7 @@ export function formatDate(isoDate: string): string {
 export function toIsoDate(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, '0');
   const day = String(date.getDate()).padStart(2, '0');
-  return `${date.getFullYear()}-${month}-${day}`;
+  return `${String(date.getFullYear())}-${month}-${day}`;
 }
 
 export function pluralize(count: number, forms: PluralForms): string {
@@ -78,28 +78,28 @@ export function pluralize(count: number, forms: PluralForms): string {
 }
 
 export function formatFavoritesCount(count: number): string {
-  return `У вибраному ${count} ${pluralize(count, deviceForms)}`;
+  return `У вибраному ${String(count)} ${pluralize(count, deviceForms)}`;
 }
 
 export function formatCompareCount(count: number, limit: number): string {
   if (count === 0) {
     return '';
   }
-  const text = `До порівняння вибрано ${count} з ${limit}`;
+  const text = `До порівняння вибрано ${String(count)} з ${String(limit)}`;
   return count < limit ? text : `${text}, це максимум`;
 }
 
 export function formatCompareLimit(limit: number): string {
-  return `Не більше ${limit} пристроїв. Спершу приберіть один із вибраних.`;
+  return `Не більше ${String(limit)} пристроїв. Спершу приберіть один із вибраних.`;
 }
 
 export function formatCharCount(count: number): string {
-  return `${count} ${pluralize(count, charForms)}`;
+  return `${String(count)} ${pluralize(count, charForms)}`;
 }
 
 export function formatPageStatus({ total, page, pages }: Omit<Page<unknown>, 'data'>): string {
-  const found = `Знайдено ${total} ${pluralize(total, deviceForms)}`;
-  return pages > 1 ? `${found}, сторінка ${page} з ${pages}` : found;
+  const found = `Знайдено ${String(total)} ${pluralize(total, deviceForms)}`;
+  return pages > 1 ? `${found}, сторінка ${String(page)} з ${String(pages)}` : found;
 }
 
 export function formatCategory(category: DeviceType): string {
@@ -114,7 +114,7 @@ export function formatCategory(category: DeviceType): string {
       return 'Планшет';
     default: {
       const unexpected: never = category;
-      throw new Error(`Невідомий тип пристрою: ${unexpected}`);
+      throw new Error(`Невідомий тип пристрою: ${String(unexpected)}`);
     }
   }
 }
@@ -149,7 +149,7 @@ export function splitSpecs(specs: string): string[] {
 }
 
 export function formatRating(rating: number): string {
-  return `Оцінка ${rating} з 5`;
+  return `Оцінка ${String(rating)} з 5`;
 }
 
 export function formatStock(inStock: boolean): string {

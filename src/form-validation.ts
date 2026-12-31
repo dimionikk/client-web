@@ -70,12 +70,16 @@ function findErrorElement(field: FormField): HTMLParagraphElement {
 
 export function showFieldError(field: FormField, message: string): void {
   findErrorElement(field).textContent = message;
-  getGroupControls(field).forEach((control) => control.setAttribute('aria-invalid', 'true'));
+  getGroupControls(field).forEach((control) => {
+    control.setAttribute('aria-invalid', 'true');
+  });
 }
 
 export function clearFieldError(field: FormField): void {
   findErrorElement(field).textContent = '';
-  getGroupControls(field).forEach((control) => control.removeAttribute('aria-invalid'));
+  getGroupControls(field).forEach((control) => {
+    control.removeAttribute('aria-invalid');
+  });
 }
 
 function checkField(field: FormField, rules: RuleMap, context: ValidationContext): string {
@@ -125,7 +129,9 @@ export function showUnknownValue(form: HTMLFormElement, name: string): FieldErro
   const errors = getValidatableFields(form)
     .filter((field) => field.name === name)
     .map((field) => ({ field, message: UNKNOWN_VALUE_MESSAGE }));
-  errors.forEach(({ field, message }) => showFieldError(field, message));
+  errors.forEach(({ field, message }) => {
+    showFieldError(field, message);
+  });
   return errors;
 }
 
@@ -151,7 +157,7 @@ function createSummaryItem({ field, message }: FieldError): HTMLLIElement {
 
 export function renderErrorSummary(summary: HTMLElement, errors: readonly FieldError[]): void {
   requireElement('.error-summary__title', HTMLHeadingElement, summary).textContent =
-    `У формі є помилки: ${errors.length}`;
+    `У формі є помилки: ${String(errors.length)}`;
   requireElement('.error-summary__list', HTMLUListElement, summary).replaceChildren(
     ...errors.map(createSummaryItem),
   );

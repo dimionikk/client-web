@@ -38,7 +38,7 @@ export function renderPagination(
   const parts = Array.from({ length: pages }, (_, index) => index + 1).map((number) =>
     number === page
       ? createCurrent(number)
-      : createLink(String(number), `Сторінка ${number}`, buildHref(number)),
+      : createLink(String(number), `Сторінка ${String(number)}`, buildHref(number)),
   );
   if (page > 1) {
     parts.unshift(createLink(PREVIOUS_TEXT, `${PREVIOUS_TEXT} сторінка`, buildHref(page - 1)));

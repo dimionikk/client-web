@@ -19,7 +19,7 @@ export class HttpError extends ServiceError {
   readonly status: number;
 
   constructor(status: number, path: string) {
-    super(`Сервер відповів ${status} на запит ${path}`);
+    super(`Сервер відповів ${String(status)} на запит ${path}`);
     this.name = 'HttpError';
     this.status = status;
   }
@@ -37,6 +37,11 @@ export class ParseError extends ServiceError {
     super('Сервер повернув некоректні дані', options);
     this.name = 'ParseError';
   }
+}
+
+export function toAbortError(signal?: AbortSignal): Error {
+  const reason: unknown = signal?.reason;
+  return reason instanceof Error ? reason : new DOMException('Операцію скасовано', 'AbortError');
 }
 
 export function isTimeoutError(error: unknown): boolean {

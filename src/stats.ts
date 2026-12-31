@@ -14,7 +14,7 @@ function formatOrDash(value: number | null, format: (value: number) => string): 
 
 function formatCategoryCounts(counts: Record<DeviceType, number>): string {
   const parts = DEVICE_TYPES.filter((category) => counts[category] > 0).map(
-    (category) => `${formatCategory(category)}: ${counts[category]}`,
+    (category) => `${formatCategory(category)}: ${String(counts[category])}`,
   );
   return parts.length === 0 ? EMPTY_VALUE : parts.join(', ');
 }

@@ -27,7 +27,7 @@ export async function runOperation(
   operation: () => Promise<string>,
 ): Promise<void> {
   const focused = document.activeElement;
-  let result = '';
+  let result: string;
   setPending(form, true);
   saveStatus.textContent = pendingText;
   try {

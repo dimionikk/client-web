@@ -36,7 +36,7 @@ function fillImage(image: HTMLImageElement, item: Gadget, src: string): void {
 
 function nameButtons(card: HTMLElement, titleId: string): void {
   for (const button of card.querySelectorAll('button')) {
-    button.id = `${button.dataset.action}-${titleId}`;
+    button.id = `${button.dataset.action ?? 'button'}-${titleId}`;
     button.setAttribute('aria-labelledby', `${button.id} ${titleId}`);
   }
 }

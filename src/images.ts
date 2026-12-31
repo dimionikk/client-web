@@ -10,11 +10,11 @@ export const DEFAULT_WIDTH = 640;
 const PHOTO_ID = /^g\d+$/;
 
 export function buildImagePath(id: string, width: number): string {
-  return `images/${encodeURIComponent(id)}-${width}.webp`;
+  return `images/${encodeURIComponent(id)}-${String(width)}.webp`;
 }
 
 export function buildSrcset(id: string, widths: readonly number[]): string {
-  return widths.map((width) => `${buildImagePath(id, width)} ${width}w`).join(', ');
+  return widths.map((width) => `${buildImagePath(id, width)} ${String(width)}w`).join(', ');
 }
 
 export function buildSquareSrcset(id: string): string {
