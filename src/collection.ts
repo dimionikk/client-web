@@ -18,8 +18,7 @@ export interface PriceRange {
 }
 
 export type LookupResult =
-  | { status: 'found'; item: Gadget }
-  | { status: 'not-found'; id: string | null };
+  { status: 'found'; item: Gadget } | { status: 'not-found'; id: string | null };
 
 const SIMILAR_PRICE_RANGE = 0.2;
 
@@ -41,7 +40,10 @@ export function filterByQuery(items: readonly Gadget[], query: string): Gadget[]
   return items.filter((item) => matchesQuery(item, query));
 }
 
-export function filterByCategory(items: readonly Gadget[], category: CatalogQuery['category']): Gadget[] {
+export function filterByCategory(
+  items: readonly Gadget[],
+  category: CatalogQuery['category'],
+): Gadget[] {
   return items.filter((item) => category === 'all' || item.category === category);
 }
 
@@ -82,13 +84,16 @@ export function applyFilters(
 
 export function calculateStats(items: readonly Gadget[]): CatalogStats {
   const initial = { count: 0, total: 0, min: Infinity, max: -Infinity, inStock: 0 };
-  const acc = items.reduce((result, item) => ({
-    count: result.count + 1,
-    total: result.total + item.price,
-    min: Math.min(result.min, item.price),
-    max: Math.max(result.max, item.price),
-    inStock: result.inStock + (item.inStock ? 1 : 0),
-  }), initial);
+  const acc = items.reduce(
+    (result, item) => ({
+      count: result.count + 1,
+      total: result.total + item.price,
+      min: Math.min(result.min, item.price),
+      max: Math.max(result.max, item.price),
+      inStock: result.inStock + (item.inStock ? 1 : 0),
+    }),
+    initial,
+  );
 
   return {
     count: acc.count,
@@ -104,10 +109,13 @@ function createEmptyCounts(): Record<DeviceType, number> {
 }
 
 export function countByCategory(items: readonly Gadget[]): Record<DeviceType, number> {
-  return items.reduce((counts, item) => ({
-    ...counts,
-    [item.category]: counts[item.category] + 1,
-  }), createEmptyCounts());
+  return items.reduce(
+    (counts, item) => ({
+      ...counts,
+      [item.category]: counts[item.category] + 1,
+    }),
+    createEmptyCounts(),
+  );
 }
 
 export function findById<T extends { id: string }>(items: readonly T[], id: string): T | undefined {
@@ -116,9 +124,7 @@ export function findById<T extends { id: string }>(items: readonly T[], id: stri
 
 export function lookupItem(items: readonly Gadget[], id: string | null): LookupResult {
   const item = id === null ? undefined : findById(items, id);
-  return item === undefined
-    ? { status: 'not-found', id }
-    : { status: 'found', item };
+  return item === undefined ? { status: 'not-found', id } : { status: 'found', item };
 }
 
 export function getSimilarPriceRange(price: number): PriceRange {
@@ -130,11 +136,7 @@ export function filterByPrice(items: readonly Gadget[], { min, max }: PriceRange
   return items.filter((item) => item.price >= min && item.price <= max);
 }
 
-export function findSimilar(
-  items: readonly Gadget[],
-  target: Gadget,
-  limit: number,
-): Gadget[] {
+export function findSimilar(items: readonly Gadget[], target: Gadget, limit: number): Gadget[] {
   const getDifference = (item: Gadget): number => Math.abs(item.price - target.price);
   return items
     .filter((item) => item.id !== target.id)

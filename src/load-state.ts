@@ -11,7 +11,7 @@ export type LoadState<T> =
   | { status: 'loading' }
   | { status: 'success'; data: T }
   | { status: 'empty' }
-  | { status: 'error' } & ErrorInfo;
+  | ({ status: 'error' } & ErrorInfo);
 
 const UNKNOWN_ERROR_TEXT = 'Не вдалося виконати запит.';
 

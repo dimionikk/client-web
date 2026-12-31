@@ -2,9 +2,7 @@ import { parseOptionalNumber, readText } from './form-values.js';
 import { isDeviceType } from './guards.js';
 import type { Gadget, NewGadget } from './types/gadget.js';
 
-export type ParseResult =
-  | { ok: true; item: NewGadget }
-  | { ok: false; field: keyof NewGadget };
+export type ParseResult = { ok: true; item: NewGadget } | { ok: false; field: keyof NewGadget };
 
 const IMAGE_FOLDER = 'images/';
 

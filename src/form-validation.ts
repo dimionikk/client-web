@@ -18,14 +18,22 @@ export interface FieldError {
 const UNKNOWN_VALUE_MESSAGE = 'Невідоме значення. Оберіть або введіть його ще раз';
 
 const CHOICE_TYPES: ReadonlySet<string> = new Set([
-  'select-one', 'select-multiple', 'radio', 'checkbox', 'file',
+  'select-one',
+  'select-multiple',
+  'radio',
+  'checkbox',
+  'file',
 ]);
 
 export function getRules(rules: RuleMap, name: string): readonly Validator[] {
   return rules.get(name) ?? [];
 }
 
-export function validateField(field: FormField, rules: RuleMap, context: ValidationContext): string {
+export function validateField(
+  field: FormField,
+  rules: RuleMap,
+  context: ValidationContext,
+): string {
   field.setCustomValidity('');
   const nativeMessage = getNativeMessage(field);
   if (nativeMessage !== '') {
@@ -142,10 +150,11 @@ function createSummaryItem({ field, message }: FieldError): HTMLLIElement {
 }
 
 export function renderErrorSummary(summary: HTMLElement, errors: readonly FieldError[]): void {
-  requireElement('.error-summary__title', HTMLHeadingElement, summary)
-    .textContent = `У формі є помилки: ${errors.length}`;
-  requireElement('.error-summary__list', HTMLUListElement, summary)
-    .replaceChildren(...errors.map(createSummaryItem));
+  requireElement('.error-summary__title', HTMLHeadingElement, summary).textContent =
+    `У формі є помилки: ${errors.length}`;
+  requireElement('.error-summary__list', HTMLUListElement, summary).replaceChildren(
+    ...errors.map(createSummaryItem),
+  );
   summary.hidden = errors.length === 0;
 }
 
@@ -174,9 +183,11 @@ export function handleInput(target: EventTarget | null, validation: FormValidati
 }
 
 function isFormAction(target: EventTarget | null, form: HTMLFormElement | null): boolean {
-  return target instanceof HTMLButtonElement
-    && target.form === form
-    && (target.type === 'submit' || target.type === 'reset');
+  return (
+    target instanceof HTMLButtonElement &&
+    target.form === form &&
+    (target.type === 'submit' || target.type === 'reset')
+  );
 }
 
 export function handleFocusOut(

@@ -1,8 +1,4 @@
-import {
-  buildCatalogUrl,
-  hasSameFilters,
-  readCatalogQuery,
-} from './catalog-query.js';
+import { buildCatalogUrl, hasSameFilters, readCatalogQuery } from './catalog-query.js';
 import { renderCatalogState } from './catalog-view.js';
 import type { CatalogView } from './catalog-view.js';
 import { fillFilterForm, readQueryFromForm } from './filter-form.js';
@@ -37,7 +33,11 @@ function updateAddress(query: CatalogQuery, action: HistoryAction): void {
   }
 }
 
-async function showPage(session: CatalogSession, page: Page<Gadget>, signal: AbortSignal): Promise<void> {
+async function showPage(
+  session: CatalogSession,
+  page: Page<Gadget>,
+  signal: AbortSignal,
+): Promise<void> {
   const { view, query, isFirstLoad } = session;
   session.isFirstLoad = false;
   if (isFirstLoad) {

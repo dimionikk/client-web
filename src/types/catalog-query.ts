@@ -1,7 +1,11 @@
 import type { DeviceType } from './gadget.js';
 
 export const SORT_KEYS = [
-  'title-asc', 'price-asc', 'price-desc', 'year-desc', 'date-desc',
+  'title-asc',
+  'price-asc',
+  'price-desc',
+  'year-desc',
+  'date-desc',
 ] as const;
 
 export type SortKey = (typeof SORT_KEYS)[number];

@@ -96,7 +96,11 @@ async function updateItem(
   return SAVED_TEXT;
 }
 
-async function removeItem(service: GadgetService, store: SelectionStore, id: string): Promise<string> {
+async function removeItem(
+  service: GadgetService,
+  store: SelectionStore,
+  id: string,
+): Promise<string> {
   await service.deleteGadget(id);
   store.change(removeFromSelection(store.getSelection(), id));
   await openPage(addNotice(buildCatalogPageUrl(document.baseURI), 'deleted'));
@@ -130,10 +134,8 @@ function connectDeleteDialog(
   });
   dialog.addEventListener('close', () => {
     if (dialog.returnValue === 'confirm') {
-      void runOperation(
-        page,
-        DELETING_TEXT,
-        () => catchNotFound(page, removeItem(service, store, session.device.id)),
+      void runOperation(page, DELETING_TEXT, () =>
+        catchNotFound(page, removeItem(service, store, session.device.id)),
       );
     }
   });
@@ -168,10 +170,8 @@ export async function openEditPage(
     const [device, items] = await Promise.all([service.getGadget(id), service.getGadgets()]);
     const session = { items, device };
     showItem(page, device);
-    connectItemForm(
-      page,
-      session,
-      (item) => catchNotFound(page, updateItem(service, page, session, item)),
+    connectItemForm(page, session, (item) =>
+      catchNotFound(page, updateItem(service, page, session, item)),
     );
     connectDeleteDialog(service, page, session, store);
     finishLoading(page);

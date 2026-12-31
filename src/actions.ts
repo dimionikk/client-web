@@ -5,7 +5,12 @@ import type { SelectionStore } from './selection-store.js';
 import { readSelectedId, showCompareStatus, showSaveResult } from './selection-view.js';
 import { canCompare, clearCompared, toggleCompared, toggleFavorite } from './selection.js';
 
-export const PAGE_ACTIONS = ['favorite', 'compare', 'clear-compared', 'toggle-description'] as const;
+export const PAGE_ACTIONS = [
+  'favorite',
+  'compare',
+  'clear-compared',
+  'toggle-description',
+] as const;
 
 export type PageAction = (typeof PAGE_ACTIONS)[number];
 
@@ -72,7 +77,11 @@ function runAction(
   }
 }
 
-export function handleActionClick(event: MouseEvent, root: HTMLElement, store: SelectionStore): void {
+export function handleActionClick(
+  event: MouseEvent,
+  root: HTMLElement,
+  store: SelectionStore,
+): void {
   if (!(event.target instanceof Element)) {
     return;
   }

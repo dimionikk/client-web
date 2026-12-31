@@ -110,28 +110,40 @@ export function createMockService(options: MockOptions = DEFAULT_MOCK_OPTIONS): 
       return paginate(parseList(json, isGadget), query.page, PER_PAGE);
     },
     async createGadget(item, signal): Promise<Gadget> {
-      const json = await respond(() => {
-        const created: Gadget = { ...item, id: options.createId() };
-        items = [...items, created];
-        return created;
-      }, options, signal);
+      const json = await respond(
+        () => {
+          const created: Gadget = { ...item, id: options.createId() };
+          items = [...items, created];
+          return created;
+        },
+        options,
+        signal,
+      );
       return parseOne(json, isGadget);
     },
     async updateGadget(id, patch, signal): Promise<Gadget> {
-      const json = await respond(() => {
-        const updated: Gadget = { ...findItem(id), ...patch };
-        items = items.map((item) => (item.id === id ? updated : item));
-        return updated;
-      }, options, signal);
+      const json = await respond(
+        () => {
+          const updated: Gadget = { ...findItem(id), ...patch };
+          items = items.map((item) => (item.id === id ? updated : item));
+          return updated;
+        },
+        options,
+        signal,
+      );
       return parseOne(json, isGadget);
     },
     async deleteGadget(id, signal): Promise<void> {
-      await respond(() => {
-        const deleted = findItem(id);
-        items = items.filter((item) => item !== deleted);
-        itemReviews = itemReviews.filter((review) => review.gadgetId !== id);
-        return deleted;
-      }, options, signal);
+      await respond(
+        () => {
+          const deleted = findItem(id);
+          items = items.filter((item) => item !== deleted);
+          itemReviews = itemReviews.filter((review) => review.gadgetId !== id);
+          return deleted;
+        },
+        options,
+        signal,
+      );
     },
     async getReviews(gadgetId, signal): Promise<readonly Review[]> {
       const json = await respond(

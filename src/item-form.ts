@@ -29,10 +29,7 @@ export type SaveItem = (item: NewGadget) => Promise<string>;
 
 const SAVING_TEXT = 'Збереження…';
 
-function createItemValidation(
-  form: HTMLFormElement,
-  session: ItemFormSession,
-): FormValidation {
+function createItemValidation(form: HTMLFormElement, session: ItemFormSession): FormValidation {
   const titleField = requireElement('[name="title"]', HTMLInputElement, form);
   const imageField = requireElement('[name="image"]', HTMLInputElement, form);
   return {
@@ -83,7 +80,9 @@ export function connectItemForm(
   form.noValidate = true;
 
   form.addEventListener('input', (event) => handleInput(event.target, validation));
-  form.addEventListener('focusout', (event) => handleFocusOut(event.target, validation, event.relatedTarget));
+  form.addEventListener('focusout', (event) =>
+    handleFocusOut(event.target, validation, event.relatedTarget),
+  );
   form.addEventListener('change', (event) => handleChange(event.target, validation));
 
   form.addEventListener('submit', (event) => {

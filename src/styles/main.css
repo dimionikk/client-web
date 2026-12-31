@@ -1148,9 +1148,15 @@
   }
 
   .skeleton--specs {
-    block-size: calc(3 * (var(--font-size-s) * var(--line-height) + var(--space-s)) + 8 * var(--font-size-m) * var(--line-height));
+    block-size: calc(
+      3 * (var(--font-size-s) * var(--line-height) + var(--space-s)) + 8 * var(--font-size-m) *
+        var(--line-height)
+    );
     background-color: transparent;
-    background-image: repeating-linear-gradient(var(--color-skeleton) 0 1rem, transparent 1rem 2rem);
+    background-image: repeating-linear-gradient(
+      var(--color-skeleton) 0 1rem,
+      transparent 1rem 2rem
+    );
   }
 
   .skeleton--toggle {

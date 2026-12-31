@@ -57,9 +57,8 @@ function renderLoading({ list, skeletonTemplate, status }: CatalogView): void {
   if (list.querySelector('[data-id]') !== null) {
     return;
   }
-  const skeletons = Array.from(
-    { length: SKELETON_COUNT },
-    () => document.importNode(skeletonTemplate.content, true),
+  const skeletons = Array.from({ length: SKELETON_COUNT }, () =>
+    document.importNode(skeletonTemplate.content, true),
   );
   list.replaceChildren(...skeletons);
 }
@@ -70,7 +69,9 @@ function renderItemsStats({ statsList }: CatalogView, items: readonly Gadget[]):
 
 function renderPage(view: CatalogView, page: Page<Gadget>, query: CatalogQuery): void {
   const cardView: CardView = { query: query.query, photoPriority: 'high' };
-  const cards = page.data.map((item, index) => createCard(item, view.cardTemplate, cardView, index));
+  const cards = page.data.map((item, index) =>
+    createCard(item, view.cardTemplate, cardView, index),
+  );
   renderCards(view.list, cards);
   showPressedButtons(view.list, view.getSelection());
   view.status.textContent = formatPageStatus(page);

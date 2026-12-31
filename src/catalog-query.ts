@@ -76,9 +76,10 @@ export function hasSameFilters(a: CatalogQuery, b: CatalogQuery): boolean {
   return writeCatalogQuery({ ...a, page: 1 }) === writeCatalogQuery({ ...b, page: 1 });
 }
 
-function buildPriceCondition(
-  { priceMin, priceMax }: Pick<CatalogQuery, 'priceMin' | 'priceMax'>,
-): Record<string, number> | null {
+function buildPriceCondition({
+  priceMin,
+  priceMax,
+}: Pick<CatalogQuery, 'priceMin' | 'priceMax'>): Record<string, number> | null {
   const condition: Record<string, number> = {};
   if (priceMin !== null) {
     condition.gte = priceMin;
@@ -100,18 +101,12 @@ export function buildWhere(query: CatalogQuery): Record<string, unknown> | null 
   }
   const needle = normalize(query.query);
   if (needle !== '') {
-    where.or = [
-      { title: { contains: needle } },
-      { specs: { contains: needle } },
-    ];
+    where.or = [{ title: { contains: needle } }, { specs: { contains: needle } }];
   }
   return Object.keys(where).length === 0 ? null : where;
 }
 
-export function buildCatalogParams(
-  query: CatalogQuery,
-  perPage: number,
-): Record<string, string> {
+export function buildCatalogParams(query: CatalogQuery, perPage: number): Record<string, string> {
   const params: Record<string, string> = {
     _sort: SORT_PARAMS[query.sort],
     _page: String(query.page),

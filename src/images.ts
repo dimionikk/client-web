@@ -14,9 +14,7 @@ export function buildImagePath(id: string, width: number): string {
 }
 
 export function buildSrcset(id: string, widths: readonly number[]): string {
-  return widths
-    .map((width) => `${buildImagePath(id, width)} ${width}w`)
-    .join(', ');
+  return widths.map((width) => `${buildImagePath(id, width)} ${width}w`).join(', ');
 }
 
 export function buildSquareSrcset(id: string): string {

@@ -1,0 +1,5 @@
+dist/
+coverage/
+docs/audit/
+package-lock.json
+api/db.json

@@ -29,7 +29,9 @@ export function htmlPartials(directory: string): Plugin {
     transformIndexHtml: {
       order: 'pre',
       handler(html, context) {
-        return includePartials(html, basename(context.filename), (name) => readPartial(directory, name));
+        return includePartials(html, basename(context.filename), (name) =>
+          readPartial(directory, name),
+        );
       },
     },
     configureServer(server) {

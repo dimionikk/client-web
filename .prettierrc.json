@@ -1,0 +1,8 @@
+{
+  "singleQuote": true,
+  "printWidth": 100,
+  "overrides": [
+    { "files": "*.html", "options": { "tabWidth": 4, "printWidth": 120 } },
+    { "files": "*.css", "options": { "singleQuote": false } }
+  ]
+}

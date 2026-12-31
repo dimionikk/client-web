@@ -16,8 +16,7 @@ export interface DetailsView extends DetailsTarget {
 }
 
 export type DetailsState =
-  | Exclude<LoadState<DetailsData>, { status: 'empty' }>
-  | { status: 'not-found' };
+  Exclude<LoadState<DetailsData>, { status: 'empty' }> | { status: 'not-found' };
 
 const LOADING_TEXT = 'Завантаження…';
 const LOADING_TITLE = 'Пристрій з каталогу';

@@ -1,7 +1,8 @@
 <header id="site-header" class="site-header">
     <p class="site-header__name">GadgetHub</p>
-    <button class="button button--secondary site-header__menu-button" type="button"
-        popovertarget="site-nav">Меню</button>
+    <button class="button button--secondary site-header__menu-button" type="button" popovertarget="site-nav">
+        Меню
+    </button>
     <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
         <ul class="site-nav__list">
             <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
@@ -11,16 +12,18 @@
     <search class="site-header__search">
         <form class="form site-search" action="index.html">
             <label class="form__label site-search__label" for="site-search">Пошук пристрою</label>
-            <input class="form__field site-search__field" type="search" id="site-search" name="q">
+            <input class="form__field site-search__field" type="search" id="site-search" name="q" />
             <button class="button" type="submit">Знайти</button>
         </form>
     </search>
     <p id="favorites-counter" class="site-header__favorites" aria-live="polite"></p>
     <fieldset id="theme-switch" class="theme-switch">
         <legend class="theme-switch__legend">Тема</legend>
-        <label class="chip"><input class="chip__input" type="radio" name="theme" value="system" checked> Як у системі</label>
-        <label class="chip"><input class="chip__input" type="radio" name="theme" value="light"> Світла</label>
-        <label class="chip"><input class="chip__input" type="radio" name="theme" value="dark"> Темна</label>
+        <label class="chip"
+            ><input class="chip__input" type="radio" name="theme" value="system" checked /> Як у системі</label
+        >
+        <label class="chip"><input class="chip__input" type="radio" name="theme" value="light" /> Світла</label>
+        <label class="chip"><input class="chip__input" type="radio" name="theme" value="dark" /> Темна</label>
     </fieldset>
     <p id="theme-status" class="theme-status" role="status"></p>
 </header>

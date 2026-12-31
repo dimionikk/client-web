@@ -35,7 +35,9 @@ view.retryButton.addEventListener('click', () => {
   view.status.focus();
   void open();
 });
-view.container.addEventListener('click', (event) => handleActionClick(event, view.container, store));
+view.container.addEventListener('click', (event) =>
+  handleActionClick(event, view.container, store),
+);
 store.subscribe((selection) => showSelection(view.container, selection));
 
 showNotice(requireElement('#page-notice', HTMLParagraphElement));

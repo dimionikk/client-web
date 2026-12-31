@@ -36,11 +36,7 @@ export function createRequestInit(
   return { method, headers, body: JSON.stringify(body), signal };
 }
 
-export async function requestText(
-  fetchFn: FetchFn,
-  url: URL,
-  init: RequestInit,
-): Promise<string> {
+export async function requestText(fetchFn: FetchFn, url: URL, init: RequestInit): Promise<string> {
   let response: Response;
   let text: string;
   try {

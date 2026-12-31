@@ -44,6 +44,5 @@ export function isTimeoutError(error: unknown): boolean {
 }
 
 export function isAbortError(error: unknown): boolean {
-  return isTimeoutError(error)
-    || (error instanceof DOMException && error.name === 'AbortError');
+  return isTimeoutError(error) || (error instanceof DOMException && error.name === 'AbortError');
 }

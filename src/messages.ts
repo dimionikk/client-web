@@ -85,12 +85,15 @@ function describeTooLong(field: FormField): string {
 }
 
 const MESSAGES: Record<Problem, (field: FormField) => string> = {
-  valueMissing: (field) => field.dataset.missingMessage ?? MISSING_MESSAGES[field.type] ?? 'Заповніть це поле',
+  valueMissing: (field) =>
+    field.dataset.missingMessage ?? MISSING_MESSAGES[field.type] ?? 'Заповніть це поле',
   badInput: (field) => BAD_INPUT_MESSAGES[field.type] ?? DEFAULT_MESSAGE,
-  typeMismatch: (field) => field.type === 'email'
-    ? 'Введіть адресу у форматі name@example.com'
-    : 'Введіть значення у правильному форматі',
-  patternMismatch: (field) => field.dataset.patternMessage ?? 'Введіть значення у потрібному форматі',
+  typeMismatch: (field) =>
+    field.type === 'email'
+      ? 'Введіть адресу у форматі name@example.com'
+      : 'Введіть значення у правильному форматі',
+  patternMismatch: (field) =>
+    field.dataset.patternMessage ?? 'Введіть значення у потрібному форматі',
   tooShort: describeTooShort,
   tooLong: describeTooLong,
   rangeUnderflow: describeRange,

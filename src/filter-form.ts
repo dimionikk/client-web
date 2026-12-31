@@ -22,5 +22,6 @@ export function fillFilterForm(form: HTMLFormElement, query: CatalogQuery): void
   requireElement('[name="priceMin"]', HTMLInputElement, form).value = toFieldText(query.priceMin);
   requireElement('[name="priceMax"]', HTMLInputElement, form).value = toFieldText(query.priceMax);
   requireElement('[name="sort"]', HTMLSelectElement, form).value = query.sort;
-  requireElement(`[name="category"][value="${query.category}"]`, HTMLInputElement, form).checked = true;
+  requireElement(`[name="category"][value="${query.category}"]`, HTMLInputElement, form).checked =
+    true;
 }

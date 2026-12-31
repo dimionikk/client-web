@@ -119,9 +119,10 @@ export function formatCategory(category: DeviceType): string {
   }
 }
 
-function formatPriceRange(
-  { priceMin, priceMax }: Pick<CatalogQuery, 'priceMin' | 'priceMax'>,
-): string {
+function formatPriceRange({
+  priceMin,
+  priceMax,
+}: Pick<CatalogQuery, 'priceMin' | 'priceMax'>): string {
   const from = priceMin === null ? [] : [`від ${formatPrice(priceMin)}`];
   const to = priceMax === null ? [] : [`до ${formatPrice(priceMax)}`];
   return [...from, ...to].join(' ');
@@ -159,9 +160,12 @@ export function formatPageTitle(name: string): string {
   return `${name} – GadgetHub`;
 }
 
-export function formatPageDescription(
-  { title, price, specs, description }: Pick<Gadget, 'title' | 'price' | 'specs' | 'description'>,
-): string {
+export function formatPageDescription({
+  title,
+  price,
+  specs,
+  description,
+}: Pick<Gadget, 'title' | 'price' | 'specs' | 'description'>): string {
   return `${title}, ${formatPrice(price)}. ${description ?? splitSpecs(specs).join(', ')}`;
 }
 

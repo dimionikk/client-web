@@ -16,9 +16,10 @@ export interface FeedbackRuleOptions {
 }
 
 export function minLengthAfterTrim(min: number): Validator {
-  return (value) => value !== '' && value.trim().length < min
-    ? `Введіть щонайменше ${formatCharCount(min)} без урахування пробілів на краях`
-    : '';
+  return (value) =>
+    value !== '' && value.trim().length < min
+      ? `Введіть щонайменше ${formatCharCount(min)} без урахування пробілів на краях`
+      : '';
 }
 
 export function validateTitleUnique(value: string, context: ValidationContext): string {

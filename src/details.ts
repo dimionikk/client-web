@@ -2,13 +2,7 @@ import { createCard } from './card.js';
 import type { CardView } from './card.js';
 import type { DetailsData } from './details-loader.js';
 import { requireElement } from './dom.js';
-import {
-  formatCategory,
-  formatDate,
-  formatPrice,
-  formatStock,
-  splitSpecs,
-} from './format.js';
+import { formatCategory, formatDate, formatPrice, formatStock, splitSpecs } from './format.js';
 import { hasImageSet } from './images.js';
 import { setTransitionName } from './motion.js';
 import { fillPhoto } from './photo.js';
@@ -73,7 +67,12 @@ function renderSimilar(
   list.append(...similar.map((item, index) => createCard(item, template, cardView, index)));
 }
 
-function renderPhoto(root: ParentNode, device: Gadget, src: string, shownFigure: Element | null): void {
+function renderPhoto(
+  root: ParentNode,
+  device: Gadget,
+  src: string,
+  shownFigure: Element | null,
+): void {
   const image = requireElement('.details__image', HTMLImageElement, root);
   if (!hasImageSet(device)) {
     requireElement('.details__source-wide', HTMLSourceElement, root).remove();
@@ -100,8 +99,9 @@ export function renderDetails(
     renderPhoto(fragment, device, device.image, container.querySelector('.product__figure'));
   }
 
-  requireElement('.details__category', HTMLSpanElement, fragment)
-    .textContent = formatCategory(device.category);
+  requireElement('.details__category', HTMLSpanElement, fragment).textContent = formatCategory(
+    device.category,
+  );
   requireElement('.details__model', HTMLElement, fragment).textContent = device.model;
 
   const price = requireElement('.details__price', HTMLDataElement, fragment);
@@ -129,13 +129,14 @@ export function renderDetails(
 
   requireElement('.product__actions', HTMLDivElement, fragment).dataset.id = device.id;
 
-  requireElement('.details__description', HTMLParagraphElement, fragment)
-    .textContent = device.description;
+  requireElement('.details__description', HTMLParagraphElement, fragment).textContent =
+    device.description;
 
-  requireElement('.details__caption', HTMLTableCaptionElement, fragment)
-    .textContent = `Порівняння модифікацій ${device.title}`;
-  requireElement('.details__variants', HTMLTableSectionElement, fragment)
-    .append(...device.variants.map(createVariantRow));
+  requireElement('.details__caption', HTMLTableCaptionElement, fragment).textContent =
+    `Порівняння модифікацій ${device.title}`;
+  requireElement('.details__variants', HTMLTableSectionElement, fragment).append(
+    ...device.variants.map(createVariantRow),
+  );
 
   requireElement('.details__review-name', HTMLSpanElement, fragment).textContent = device.title;
 

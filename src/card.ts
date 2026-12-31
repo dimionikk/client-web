@@ -88,11 +88,14 @@ export function createCard(
   const description = requireElement('.device-card__description', HTMLParagraphElement, card);
   description.id = `description-${item.id}`;
   description.textContent = item.description;
-  requireElement('.device-card__toggle', HTMLButtonElement, card)
-    .setAttribute('aria-controls', description.id);
+  requireElement('.device-card__toggle', HTMLButtonElement, card).setAttribute(
+    'aria-controls',
+    description.id,
+  );
 
-  requireElement('.device-card__category', HTMLSpanElement, card)
-    .textContent = formatCategory(item.category);
+  requireElement('.device-card__category', HTMLSpanElement, card).textContent = formatCategory(
+    item.category,
+  );
 
   const stock = requireElement('.device-card__stock', HTMLSpanElement, card);
   stock.dataset.inStock = String(item.inStock);

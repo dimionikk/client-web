@@ -35,10 +35,10 @@ export function renderPagination(
   { page, pages }: PagePosition,
   buildHref: (page: number) => string,
 ): void {
-  const parts = Array.from({ length: pages }, (_, index) => index + 1).map(
-    (number) => (number === page
+  const parts = Array.from({ length: pages }, (_, index) => index + 1).map((number) =>
+    number === page
       ? createCurrent(number)
-      : createLink(String(number), `Сторінка ${number}`, buildHref(number))),
+      : createLink(String(number), `Сторінка ${number}`, buildHref(number)),
   );
   if (page > 1) {
     parts.unshift(createLink(PREVIOUS_TEXT, `${PREVIOUS_TEXT} сторінка`, buildHref(page - 1)));
@@ -46,7 +46,9 @@ export function renderPagination(
   if (page < pages) {
     parts.push(createLink(NEXT_TEXT, `${NEXT_TEXT} сторінка`, buildHref(page + 1)));
   }
-  requireElement('.pagination__list', HTMLUListElement, nav).replaceChildren(...parts.map(createItem));
+  requireElement('.pagination__list', HTMLUListElement, nav).replaceChildren(
+    ...parts.map(createItem),
+  );
   nav.hidden = pages <= 1;
 }
 

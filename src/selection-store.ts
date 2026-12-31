@@ -22,10 +22,10 @@ function loadSelection(storage: Storage | null): Selection {
 }
 
 function saveSelection(storage: Storage | null, previous: Selection, next: Selection): boolean {
-  const areFavoritesSaved = next.favorites === previous.favorites
-    || saveFavorites(storage, next.favorites);
-  const isComparedSaved = next.compared === previous.compared
-    || saveCompared(storage, next.compared);
+  const areFavoritesSaved =
+    next.favorites === previous.favorites || saveFavorites(storage, next.favorites);
+  const isComparedSaved =
+    next.compared === previous.compared || saveCompared(storage, next.compared);
   return areFavoritesSaved && isComparedSaved;
 }
 
