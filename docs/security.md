@@ -46,10 +46,10 @@
 ## Пошук небезпечних конструкцій
 
 ```sh
-git grep -nE "innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|setTimeout\([^(]" -- . ":!docs" ":!tests" ":!eslint.config.js"
+git grep -nE "innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function|setTimeout\([^(]" -- "*.ts" "*.html" ":!docs" ":!tests"
 ```
 
-Команда нічого не знаходить. Файл `eslint.config.js` виключено, бо в ньому самі правила містять ці назви. У тестах `innerHTML` готує сталу розмітку й читає результат, дані користувача туди не потрапляють.
+Команда шукає в коді й розмітці та нічого не знаходить. У `docs` лежать збережені звіти Lighthouse зі своїм кодом. У тестах `innerHTML` готує сталу розмітку й читає результат, дані користувача туди не потрапляють.
 
 Нові такі конструкції не пропустить лінтер, який працює і перед публікацією:
 
