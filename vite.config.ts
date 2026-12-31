@@ -1,7 +1,9 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vitest/config';
+import { contentSecurityPolicy } from './csp-plugin.js';
 import { htmlPartials } from './html-partials.js';
 import { renderBlocking } from './render-blocking.js';
+import { API_BASE_URL } from './src/config.js';
 
 const DATA_MODULES =
   'catalog-query,collection,errors,form-data,form-values,format,guards,images,item-diff,paginate,parse,safe-url,selection,validators';
@@ -14,6 +16,7 @@ export default defineConfig({
   plugins: [
     htmlPartials(resolve(import.meta.dirname, 'partials')),
     renderBlocking(['details.html']),
+    contentSecurityPolicy(new URL(API_BASE_URL).origin),
   ],
   build: {
     rolldownOptions: {

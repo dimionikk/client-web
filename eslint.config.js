@@ -36,7 +36,13 @@ export default defineConfig(
     },
   },
   {
-    files: ['vite.config.ts', 'html-partials.ts', 'render-blocking.ts', 'tests/node/**/*.ts'],
+    files: [
+      'vite.config.ts',
+      'csp-plugin.ts',
+      'html-partials.ts',
+      'render-blocking.ts',
+      'tests/node/**/*.ts',
+    ],
     languageOptions: {
       globals: globals.node,
       parserOptions: {
