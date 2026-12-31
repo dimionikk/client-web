@@ -5,7 +5,7 @@ import { includePartials, markCurrentPage, readPartial } from '../../html-partia
 
 const PARTIALS: Record<string, string> = {
   'site-header.html':
-    '<nav><a class="link" href="index.html">Каталог</a><a class="link" href="about.html">Про проєкт</a></nav>',
+    '<nav><a class="link" href="%BASE_URL%index.html">Каталог</a><a class="link" href="%BASE_URL%about.html">Про проєкт</a></nav>',
 };
 
 function load(name: string): string {
@@ -19,7 +19,7 @@ function load(name: string): string {
 describe('markCurrentPage', () => {
   it('позначає лише посилання на поточну сторінку', () => {
     expect(markCurrentPage(load('site-header.html'), 'about.html')).toBe(
-      '<nav><a class="link" href="index.html">Каталог</a><a class="link" href="about.html" aria-current="page">Про проєкт</a></nav>',
+      '<nav><a class="link" href="%BASE_URL%index.html">Каталог</a><a class="link" href="%BASE_URL%about.html" aria-current="page">Про проєкт</a></nav>',
     );
   });
 
@@ -32,7 +32,7 @@ describe('includePartials', () => {
   it('підставляє фрагмент і позначає поточну сторінку', () => {
     const html = '<body><!-- include: site-header.html --></body>';
     expect(includePartials(html, 'index.html', load)).toBe(
-      '<body><nav><a class="link" href="index.html" aria-current="page">Каталог</a><a class="link" href="about.html">Про проєкт</a></nav></body>',
+      '<body><nav><a class="link" href="%BASE_URL%index.html" aria-current="page">Каталог</a><a class="link" href="%BASE_URL%about.html">Про проєкт</a></nav></body>',
     );
   });
 
@@ -59,6 +59,15 @@ describe('readPartial', () => {
   it('читає справжній фрагмент проєкту', () => {
     expect(readPartial(directory, 'site-footer.html')).toMatch(/^<footer/);
   });
+
+  it.each(['site-header.html', 'site-footer.html'])(
+    'посилання й форми в %s починаються з базової адреси',
+    (name) => {
+      const addresses = [...readPartial(directory, name).matchAll(/ (?:href|action)="([^"]*)"/g)];
+      expect(addresses.length).toBeGreaterThan(0);
+      expect(addresses.filter(([, address]) => !address?.startsWith('%BASE_URL%'))).toEqual([]);
+    },
+  );
 
   it('повідомляє шлях до відсутнього файлу', () => {
     expect(() => readPartial(directory, 'nope.html')).toThrow(/ENOENT.*nope\.html/);

@@ -26,6 +26,7 @@ export default defineConfig({
         about: 'about.html',
         admin: 'admin.html',
         adminEdit: 'admin-edit.html',
+        notFound: '404.html',
       },
     },
   },

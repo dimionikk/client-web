@@ -11,7 +11,7 @@ export function readPartial(directory: string, name: string): string {
 
 export function markCurrentPage(html: string, page: string): string {
   return html.replace(LINK, (link) =>
-    link.includes(` href="${page}"`) ? link.replace(/>$/, ' aria-current="page">') : link,
+    link.includes(` href="%BASE_URL%${page}"`) ? link.replace(/>$/, ' aria-current="page">') : link,
   );
 }
 
