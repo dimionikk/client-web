@@ -8,7 +8,7 @@ import {
   splitSpecs,
 } from './format.js';
 import { createHighlightedText } from './highlight.js';
-import { CARD_SIZES, IMAGE_WIDTHS, buildSrcset, hasImageSet } from './images.js';
+import { CARD_SIZES, IMAGE_WIDTHS, buildSrcset, getPhotoUrl, hasImageSet } from './images.js';
 import { setTransitionName } from './motion.js';
 import type { Gadget } from './types/gadget.js';
 
@@ -61,13 +61,14 @@ export function createCard(
   nameButtons(card, link.id);
 
   const image = requireElement('.device-card__image', HTMLImageElement, card);
-  if (item.image === null) {
+  const photoUrl = getPhotoUrl(item, document.baseURI);
+  if (photoUrl === null) {
     image.remove();
   } else {
     const isInFirstRow = index < FIRST_ROW_SIZE;
     image.loading = isInFirstRow ? 'eager' : 'lazy';
     image.fetchPriority = isInFirstRow ? view.photoPriority : 'auto';
-    fillImage(image, item, item.image);
+    fillImage(image, item, photoUrl);
   }
 
   const year = requireElement('.device-card__year', HTMLTimeElement, card);

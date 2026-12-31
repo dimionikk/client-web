@@ -49,8 +49,8 @@ describe('createCard', () => {
     expect(link.children).toHaveLength(0);
   });
 
-  it('прибирає зображення, якщо фото немає', () => {
-    expect(renderCard({ image: null }).querySelector('img')).toBeNull();
+  it.each([null, 'http://', 'javascript:alert(1)'])('прибирає зображення з адресою %s', (image) => {
+    expect(renderCard({ image }).querySelector('img')).toBeNull();
   });
 
   it.each([

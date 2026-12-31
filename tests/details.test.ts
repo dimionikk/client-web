@@ -42,8 +42,8 @@ describe('renderDetails', () => {
     expect(readText('.details__variants')).toContain('WH-1000XM4');
   });
 
-  it('прибирає блок фото, якщо фото немає', () => {
-    renderItem({ item: createGadget({ image: null }) });
+  it.each([null, 'http://', 'javascript:alert(1)'])('прибирає фото з адресою %s', (image) => {
+    renderItem({ item: createGadget({ image }) });
     expect(target.container.querySelector('.product__figure')).toBeNull();
   });
 

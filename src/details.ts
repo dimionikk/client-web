@@ -3,7 +3,7 @@ import type { CardView } from './card.js';
 import type { DetailsData } from './details-loader.js';
 import { requireElement } from './dom.js';
 import { formatCategory, formatDate, formatPrice, formatStock, splitSpecs } from './format.js';
-import { hasImageSet } from './images.js';
+import { getPhotoUrl, hasImageSet } from './images.js';
 import { setTransitionName } from './motion.js';
 import { fillPhoto } from './photo.js';
 import { renderReviews } from './reviews.js';
@@ -93,10 +93,11 @@ export function renderDetails(
 ): void {
   const fragment = document.importNode(detailsTemplate.content, true);
 
-  if (device.image === null) {
+  const photoUrl = getPhotoUrl(device, document.baseURI);
+  if (photoUrl === null) {
     requireElement('.product__figure', HTMLElement, fragment).remove();
   } else {
-    renderPhoto(fragment, device, device.image, container.querySelector('.product__figure'));
+    renderPhoto(fragment, device, photoUrl, container.querySelector('.product__figure'));
   }
 
   requireElement('.details__category', HTMLSpanElement, fragment).textContent = formatCategory(

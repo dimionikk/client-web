@@ -1,5 +1,6 @@
 import { SITE_URL } from './config.js';
 import { buildDetailsUrl, formatCategory } from './format.js';
+import { getPhotoUrl } from './images.js';
 import type { Gadget } from './types/gadget.js';
 
 export function createProductData(item: Gadget): Record<string, unknown> {
@@ -11,7 +12,7 @@ export function createProductData(item: Gadget): Record<string, unknown> {
     model: item.model,
     category: formatCategory(item.category),
     description: item.description ?? undefined,
-    image: item.image === null ? undefined : new URL(item.image, SITE_URL).href,
+    image: getPhotoUrl(item, SITE_URL) ?? undefined,
     releaseDate: String(item.releaseYear),
     url,
     offers: {

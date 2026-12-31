@@ -1,3 +1,4 @@
+import { toSafeUrl } from './safe-url.js';
 import type { Gadget } from './types/gadget.js';
 
 export const IMAGE_WIDTHS = [320, 480, 640, 800] as const;
@@ -23,6 +24,10 @@ export function buildSquareSrcset(id: string): string {
 
 export function isPhotoId(id: string | null): id is string {
   return id !== null && PHOTO_ID.test(id);
+}
+
+export function getPhotoUrl({ image }: Pick<Gadget, 'image'>, baseUrl: string): string | null {
+  return image === null ? null : toSafeUrl(image, baseUrl);
 }
 
 export function hasImageSet({ id, image }: Pick<Gadget, 'id' | 'image'>): boolean {

@@ -4,7 +4,7 @@ import { htmlPartials } from './html-partials.js';
 import { renderBlocking } from './render-blocking.js';
 
 const DATA_MODULES =
-  'catalog-query,collection,errors,form-data,form-values,format,guards,images,item-diff,paginate,parse,selection,validators';
+  'catalog-query,collection,errors,form-data,form-values,format,guards,images,item-diff,paginate,parse,safe-url,selection,validators';
 const STORAGE_MODULES = 'selection-store,storage';
 const API_MODULES = 'delay,http-service,latest-request,load-state,mock-service,retry,retry-service';
 
