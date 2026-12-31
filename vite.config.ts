@@ -1,10 +1,15 @@
+import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
+import { htmlPartials } from './html-partials.js';
 import { renderBlocking } from './render-blocking.js';
 
 export default defineConfig({
   base: './',
   appType: 'mpa',
-  plugins: [renderBlocking(['details.html'])],
+  plugins: [
+    htmlPartials(resolve(import.meta.dirname, 'partials')),
+    renderBlocking(['details.html']),
+  ],
   build: {
     rolldownOptions: {
       input: {

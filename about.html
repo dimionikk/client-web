@@ -4,14 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script>
-        try {
-            const theme = localStorage.getItem('gadget-hub:theme:v1');
-            if (theme === 'light' || theme === 'dark') {
-                document.documentElement.dataset.theme = theme;
-            }
-        } catch {}
-    </script>
+    <!-- include: theme-script.html -->
     <meta name="description"
         content="Про навчальний каталог GadgetHub: як ним користуватися, відео-огляд, плани розвитку та часті запитання">
     <title>Про проєкт – GadgetHub</title>
@@ -24,32 +17,7 @@
 
 <body class="page">
     <a class="skip-link" href="#main">Перейти до змісту</a>
-    <header id="site-header" class="site-header">
-        <p class="site-header__name">GadgetHub</p>
-        <button class="button button--secondary site-header__menu-button" type="button"
-            popovertarget="site-nav">Меню</button>
-        <nav id="site-nav" class="site-nav" popover aria-label="Основна навігація">
-            <ul class="site-nav__list">
-                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Каталог</a></li>
-                <li class="site-nav__item"><a class="site-nav__link" href="about.html" aria-current="page">Про проєкт</a></li>
-            </ul>
-        </nav>
-        <search class="site-header__search">
-            <form class="form site-search" action="index.html">
-                <label class="form__label site-search__label" for="site-search">Пошук пристрою</label>
-                <input class="form__field site-search__field" type="search" id="site-search" name="q">
-                <button class="button" type="submit">Знайти</button>
-            </form>
-        </search>
-        <p id="favorites-counter" class="site-header__favorites" aria-live="polite"></p>
-        <fieldset id="theme-switch" class="theme-switch">
-            <legend class="theme-switch__legend">Тема</legend>
-            <label class="chip"><input class="chip__input" type="radio" name="theme" value="system" checked> Як у системі</label>
-            <label class="chip"><input class="chip__input" type="radio" name="theme" value="light"> Світла</label>
-            <label class="chip"><input class="chip__input" type="radio" name="theme" value="dark"> Темна</label>
-        </fieldset>
-        <p id="theme-status" class="theme-status" role="status"></p>
-    </header>
+    <!-- include: site-header.html -->
 
     <main id="main" class="site-main">
         <h1>Про проєкт</h1>
@@ -119,10 +87,7 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-        <p class="site-footer__text">&copy; 2026 Образцов Дмитро</p>
-        <p class="site-footer__text"><a class="site-footer__link" href="admin.html">Адміністрування</a></p>
-    </footer>
+    <!-- include: site-footer.html -->
 </body>
 
 </html>
