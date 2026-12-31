@@ -20,6 +20,19 @@ export default defineConfig(
       '@typescript-eslint/consistent-type-imports': 'error',
       eqeqeq: 'error',
       'no-console': ['warn', { allow: ['error', 'warn'] }],
+      'no-eval': 'error',
+      'no-restricted-syntax': [
+        'error',
+        {
+          selector:
+            'AssignmentExpression > MemberExpression.left[property.name=/^(innerHTML|outerHTML)$/]',
+          message: 'Використовуйте textContent або створення елементів.',
+        },
+        {
+          selector: 'CallExpression[callee.property.name=/^(insertAdjacentHTML|write|writeln)$/]',
+          message: 'Вставлення HTML з рядка заборонено.',
+        },
+      ],
     },
   },
   {
@@ -30,6 +43,13 @@ export default defineConfig(
         projectService: false,
         project: './tsconfig.node.json',
       },
+    },
+  },
+  {
+    // Тести готують через innerHTML сталу розмітку, це не вивід даних.
+    files: ['tests/**/*.ts'],
+    rules: {
+      'no-restricted-syntax': 'off',
     },
   },
   {
