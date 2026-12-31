@@ -135,6 +135,7 @@
     font-family: var(--font-body);
     font-size: var(--font-size-m);
     line-height: var(--line-height);
+    overflow-wrap: break-word;
   }
 
   ::selection {
@@ -154,7 +155,6 @@
   h3 {
     margin-block: var(--space-l) var(--space-s);
     line-height: var(--line-height-tight);
-    overflow-wrap: break-word;
   }
 
   h1 {
@@ -660,6 +660,7 @@
 
   .breadcrumbs__item {
     margin: 0;
+    overflow-wrap: anywhere;
   }
 
   .breadcrumbs__item > a {
@@ -1377,6 +1378,7 @@
     border: var(--border-width) solid var(--color-border-subtle);
     border-radius: var(--radius-m);
     background-color: var(--color-surface);
+    overflow-wrap: anywhere;
   }
 
   .review__header {
