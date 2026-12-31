@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { delay } from '../src/delay.js';
 import { createLatestRequest, withTimeout } from '../src/latest-request.js';
 
@@ -19,10 +19,25 @@ describe('withTimeout', () => {
     controller.abort();
     expect(signal.aborted).toBe(true);
   });
+
+  it('скасовується через тайм-аут і не чіпає сигнал сторінки', async () => {
+    const { signal } = new AbortController();
+    const limited = withTimeout(signal, 5);
+    await vi.waitFor(() => {
+      expect(limited.aborted).toBe(true);
+    });
+    expect(limited.reason).toMatchObject({ name: 'TimeoutError' });
+    expect(signal.aborted).toBe(false);
+  });
 });
 
 describe('delay', () => {
   it('не починає чекати, якщо запит уже скасовано', async () => {
     await expect(delay(60_000, AbortSignal.abort())).rejects.toMatchObject({ name: 'AbortError' });
+  });
+
+  it('передає причину скасування далі', async () => {
+    const reason = new Error('Сторінку закрито');
+    await expect(delay(60_000, AbortSignal.abort(reason))).rejects.toBe(reason);
   });
 });

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { handleActionClick } from '../src/actions.js';
+import { handleActionClick, isPageAction } from '../src/actions.js';
 import { renderCatalogState } from '../src/catalog-view.js';
 import { requireElement } from '../src/dom.js';
 import { connectHeader } from '../src/header.js';
@@ -41,6 +41,16 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+});
+
+describe('isPageAction', () => {
+  it.each([
+    ['compare', true],
+    ['Compare', false],
+    [undefined, false],
+  ])('перевіряє дію %s', (action, expected) => {
+    expect(isPageAction(action)).toBe(expected);
+  });
 });
 
 describe('вибране', () => {

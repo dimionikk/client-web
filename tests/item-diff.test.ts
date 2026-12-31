@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { diffItem, isEmptyPatch } from '../src/item-diff.js';
+import { EDITABLE_FIELDS, diffItem, isEmptyPatch } from '../src/item-diff.js';
 import { createGadget } from './helpers.js';
 
 describe('diffItem', () => {
@@ -16,6 +16,13 @@ describe('diffItem', () => {
     const original = createGadget({ variants });
     const patch = diffItem(original, { ...original, variants: structuredClone(variants) });
     expect(isEmptyPatch(patch)).toBe(true);
+  });
+});
+
+describe('EDITABLE_FIELDS', () => {
+  it('містить усі поля пристрою, крім id', () => {
+    const fields = Object.keys(createGadget()).filter((name) => name !== 'id');
+    expect(EDITABLE_FIELDS.toSorted()).toEqual(fields.toSorted());
   });
 });
 

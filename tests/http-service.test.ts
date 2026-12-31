@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { HttpError, NetworkError, NotFoundError, ParseError } from '../src/errors.js';
-import { createHttpService } from '../src/http-service.js';
+import { HttpError, NotFoundError, ParseError } from '../src/errors.js';
+import { buildUrl, createHttpService } from '../src/http-service.js';
 import type { FetchFn } from '../src/http-service.js';
 import { createRetryingService } from '../src/retry-service.js';
 import { createGadget, createQuery } from './helpers.js';
@@ -27,11 +27,25 @@ beforeEach(() => {
   fetchMock.mockReset();
 });
 
+describe('buildUrl', () => {
+  it('додає параметри до адреси', () => {
+    expect(buildUrl(BASE_URL, 'gadgets', { category: 'phone' }).href).toBe(
+      'http://localhost:3000/gadgets?category=phone',
+    );
+  });
+});
+
 describe('читання', () => {
   it('повертає пристрій з відповіді сервера', async () => {
     respondWith(gadget);
     await expect(service.getGadget('g1')).resolves.toEqual(gadget);
     expect(readLastRequest().url.href).toBe('http://localhost:3000/gadgets/g1');
+  });
+
+  it('кодує ідентифікатор в адресі', async () => {
+    respondWith(gadget);
+    await service.getGadget('g 1');
+    expect(readLastRequest().url.pathname).toBe('/gadgets/g%201');
   });
 
   it('передає сторінку й фільтри в адресі', async () => {
@@ -59,9 +73,13 @@ describe('читання', () => {
 });
 
 describe('помилки', () => {
-  it('перетворює 404 на NotFoundError', async () => {
+  it.each<[string, () => Promise<unknown>]>([
+    ['читання', () => service.getGadget('g99')],
+    ['зміни', () => service.updateGadget('g99', { price: 1 })],
+    ['видалення', () => service.deleteGadget('g99')],
+  ])('перетворює 404 на NotFoundError під час %s', async (_label, request) => {
     respondWith({}, 404);
-    await expect(service.getGadget('g99')).rejects.toThrow(NotFoundError);
+    await expect(request()).rejects.toThrow(NotFoundError);
   });
 
   it('зберігає код інших відповідей', async () => {
@@ -69,9 +87,10 @@ describe('помилки', () => {
     await expect(service.getGadgets()).rejects.toMatchObject({ name: 'HttpError', status: 500 });
   });
 
-  it('перетворює збій мережі на NetworkError', async () => {
-    fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
-    await expect(service.getGadget('g1')).rejects.toThrow(NetworkError);
+  it('перетворює збій мережі на NetworkError і зберігає причину', async () => {
+    const cause = new TypeError('Failed to fetch');
+    fetchMock.mockRejectedValueOnce(cause);
+    await expect(service.getGadget('g1')).rejects.toMatchObject({ name: 'NetworkError', cause });
   });
 
   it('не приховує скасування запиту', async () => {
@@ -112,7 +131,8 @@ describe('зміни', () => {
     respondWith({});
     await service.deleteGadget('g1');
     const { url, init } = readLastRequest();
-    expect(init?.method).toBe('DELETE');
+    expect(init).toMatchObject({ method: 'DELETE', headers: { Accept: 'application/json' } });
+    expect(init?.body).toBeUndefined();
     expect(url.search).toBe('?_dependent=reviews');
   });
 });
