@@ -9,6 +9,7 @@ const STORAGE_MODULES = 'selection-store,storage';
 const API_MODULES = 'delay,http-service,latest-request,load-state,mock-service,retry,retry-service';
 
 export default defineConfig({
+  base: './',
   appType: 'mpa',
   plugins: [
     htmlPartials(resolve(import.meta.dirname, 'partials')),
